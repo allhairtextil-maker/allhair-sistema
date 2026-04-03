@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #222222;
+    --border: #2e2e2e;
+    --accent: #c9a84c;
+    --accent2: #e8c97a;
+    --text: #f0ece4;
+    --text2: #888;
+    --red: #e05555;
+    --green: #4caf7d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 2px; color: var(--accent); }
+  .logo span { color: var(--text); font-weight: 400; }
+  .module-title { font-family: 'Syne', sans-serif; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--text2); }
+
+  /* MAIN */
+  main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+
+  /* TOP BAR */
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+  .topbar h1 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; }
+  .topbar h1 span { color: var(--accent); }
+
+  .search-wrap { position: relative; flex: 1; max-width: 360px; }
+  .search-wrap input {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 16px 10px 40px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+
+  .btn {
+    background: var(--accent); color: #0f0f0f; border: none; border-radius: 8px;
+    padding: 10px 20px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 1px; cursor: pointer; transition: background .2s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--accent2); }
+  .btn-outline {
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 16px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; cursor: pointer; transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover { background: #c94444; }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
+  .stat-value { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--accent); }
+
+  /* TABLE */
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--surface2); }
+  th { padding: 12px 16px; text-align: left; font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text2); font-weight: 600; }
+  td { padding: 14px 16px; border-top: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+  tr:hover td { background: rgba(201,168,76,0.04); }
+
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .badge-ativo { background: rgba(76,175,125,0.15); color: var(--green); border: 1px solid rgba(76,175,125,0.3); }
+  .badge-inativo { background: rgba(224,85,85,0.15); color: var(--red); border: 1px solid rgba(224,85,85,0.3); }
+
+  .action-btns { display: flex; gap: 8px; }
+
+  /* EMPTY */
+  .empty { text-align: center; padding: 60px 24px; color: var(--text2); }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty p { font-size: 15px; }
+
+  /* MODAL */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200;
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 24px 16px; overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    width: 100%; max-width: 720px; padding: 32px; animation: slideUp .3s ease;
+    margin: auto;
+  }
+  @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .modal-header h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+  .close-btn { background: none; border: none; color: var(--text2); font-size: 24px; cursor: pointer; padding: 4px; }
+  .close-btn:hover { color: var(--text); }
+
+  /* FORM */
+  .section-label {
+    font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent); margin: 24px 0 16px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .section-label:first-of-type { margin-top: 0; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; color: var(--text2); letter-spacing: 0.5px; }
+  .field input, .field select, .field textarea {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 14px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s; width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .field select option { background: var(--surface2); }
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .modal-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+  /* DETAIL MODAL */
+  .detail-section { margin-bottom: 20px; }
+  .detail-section h4 { font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .detail-item { }
+  .detail-item .key { font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .detail-item .val { font-size: 14px; }
+
+  /* HISTORICO */
+  .hist-empty { color: var(--text2); font-size: 13px; padding: 12px 0; }
+
+  @media (max-width: 640px) {
+    .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    th:nth-child(3), td:nth-child(3),
+    th:nth-child(4), td:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ALL<span>HAIR</span></div>
+  <div class="module-title">Módulo de Clientes</div>
+</header>
+
+<main>
+  <div class="topbar">
+    <h1>Clientes <span>·</span></h1>
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Buscar por nome, CNPJ..." oninput="renderTable()">
+    </div>
+    <button class="btn" onclick="openModal()">+ Novo Cliente</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Total</div><div class="stat-value" id="stat-total">0</div></div>
+    <div class="stat"><div class="stat-label">Ativos</div><div class="stat-value" id="stat-ativos">0</div></div>
+    <div class="stat"><div class="stat-label">Inativos</div><div class="stat-value" id="stat-inativos">0</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>CNPJ</th>
+          <th>WhatsApp</th>
+          <th>Responsável</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div id="empty" class="empty" style="display:none">
+      <div class="empty-icon">👥</div>
+      <p>Nenhum cliente cadastrado ainda.<br>Clique em "+ Novo Cliente" para começar.</p>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL CADASTRO / EDIÇÃO -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Novo Cliente</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+
+    <div class="section-label">Dados Principais</div>
+    <div class="form-grid">
+      <div class="field form-full"><label>Nome / Razão Social *</label><input type="text" id="f-nome" placeholder="Ex: Distribuidora JK Ltda"></div>
+      <div class="field"><label>CNPJ</label><input type="text" id="f-cnpj" placeholder="00.000.000/0001-00" oninput="maskCNPJ(this)"></div>
+      <div class="field"><label>Inscrição Estadual</label><input type="text" id="f-ie" placeholder="000.000.000.000"></div>
+      <div class="field"><label>Status</label>
+        <select id="f-status"><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select>
+      </div>
+      <div class="field"><label>Responsável Interno</label><input type="text" id="f-responsavel" placeholder="Quem cuida desse cliente"></div>
+    </div>
+
+    <div class="section-label">Contato</div>
+    <div class="form-grid">
+      <div class="field"><label>Telefone</label><input type="text" id="f-telefone" placeholder="(11) 0000-0000" oninput="maskPhone(this)"></div>
+      <div class="field"><label>WhatsApp</label><input type="text" id="f-whatsapp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+      <div class="field form-full"><label>Email Geral</label><input type="email" id="f-email" placeholder="contato@empresa.com"></div>
+      <div class="field form-full"><label>Email para Nota Fiscal e Boleto</label><input type="email" id="f-email-nf" placeholder="financeiro@empresa.com"></div>
+      <div class="field form-full"><label>Contato Financeiro (nome da pessoa)</label><input type="text" id="f-contato-fin" placeholder="Ex: Maria — Financeiro"></div>
+    </div>
+
+    <div class="section-label">Representante / Vendedor</div>
+    <div class="form-grid">
+      <div class="field"><label>Nome do Representante</label><input type="text" id="f-rep-nome" placeholder="Ex: João Silva"></div>
+      <div class="field"><label>WhatsApp do Representante</label><input type="text" id="f-rep-wpp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+    </div>
+
+    <div class="section-label">Endereço de Entrega</div>
+    <div class="form-grid">
+      <div class="field form-full"><label>Endereço completo</label><input type="text" id="f-end" placeholder="Rua, número, complemento"></div>
+      <div class="field"><label>Cidade</label><input type="text" id="f-cidade" placeholder="São Paulo"></div>
+      <div class="field"><label>Estado</label><input type="text" id="f-estado" placeholder="SP"></div>
+      <div class="field"><label>CEP</label><input type="text" id="f-cep" placeholder="00000-000"></div>
+    </div>
+
+    <div class="section-label">Transportadora</div>
+    <div class="form-grid">
+      <div class="field"><label>Nome da Transportadora</label><input type="text" id="f-transp-nome" placeholder="Ex: Jadlog"></div>
+      <div class="field"><label>CNPJ da Transportadora</label><input type="text" id="f-transp-cnpj" placeholder="00.000.000/0001-00" oninput="maskCNPJ(this)"></div>
+      <div class="field form-full"><label>Endereço da Transportadora</label><input type="text" id="f-transp-end" placeholder="Endereço da transportadora"></div>
+    </div>
+
+    <div class="section-label">Observações</div>
+    <div class="form-grid">
+      <div class="field form-full"><label>Observações Gerais</label><textarea id="f-obs" placeholder="Informações adicionais sobre o cliente..."></textarea></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal()">Cancelar</button>
+      <button class="btn" onclick="saveCliente()">Salvar Cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALHES -->
+<div class="overlay" id="overlay-detail" onclick="handleDetailOverlayClick(event)">
+  <div class="modal" id="modal-detail">
+    <div class="modal-header">
+      <h2 id="detail-nome">—</h2>
+      <button class="close-btn" onclick="closeDetail()">×</button>
+    </div>
+    <div id="detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeDetail()">Fechar</button>
+      <button class="btn" id="btn-edit-detail" onclick="">Editar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let clientes = JSON.parse(localStorage.getItem('allhair_clientes') || '[]');
+  let editingId = null;
+
+  function save() { localStorage.setItem('allhair_clientes', JSON.stringify(clientes)); }
+
+  function renderTable() {
+    const q = document.getElementById('search').value.toLowerCase();
+    const filtered = clientes.filter(c =>
+      c.nome.toLowerCase().includes(q) ||
+      (c.cnpj||'').toLowerCase().includes(q) ||
+      (c.whatsapp||'').includes(q)
+    );
+
+    document.getElementById('stat-total').textContent = clientes.length;
+    document.getElementById('stat-ativos').textContent = clientes.filter(c=>c.status==='ativo').length;
+    document.getElementById('stat-inativos').textContent = clientes.filter(c=>c.status==='inativo').length;
+
+    const tbody = document.getElementById('tbody');
+    const empty = document.getElementById('empty');
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    tbody.innerHTML = filtered.map(c => `
+      <tr>
+        <td><strong>${c.nome}</strong></td>
+        <td style="color:var(--text2)">${c.cnpj||'—'}</td>
+        <td>${c.whatsapp||'—'}</td>
+        <td>${c.responsavel||'—'}</td>
+        <td><span class="badge badge-${c.status}">${c.status}</span></td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-outline" style="padding:6px 12px;font-size:12px" onclick="openDetail('${c.id}')">Ver</button>
+            <button class="btn-outline" style="padding:6px 12px;font-size:12px" onclick="openModal('${c.id}')">Editar</button>
+            <button class="btn-outline btn-danger" style="padding:6px 12px;font-size:12px;background:rgba(224,85,85,0.1);color:var(--red);border-color:rgba(224,85,85,0.3)" onclick="deleteCliente('${c.id}')">✕</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function openModal(id=null) {
+    editingId = id;
+    const fields = ['nome','cnpj','ie','status','responsavel','telefone','whatsapp','email','email-nf','contato-fin','rep-nome','rep-wpp','end','cidade','estado','cep','transp-nome','transp-cnpj','transp-end','obs'];
+    fields.forEach(f => { const el = document.getElementById('f-'+f); if(el) el.value = ''; });
+    document.getElementById('f-status').value = 'ativo';
+
+    if (id) {
+      const c = clientes.find(x => x.id === id);
+      if (c) {
+        document.getElementById('modal-title').textContent = 'Editar Cliente';
+        document.getElementById('f-nome').value = c.nome||'';
+        document.getElementById('f-cnpj').value = c.cnpj||'';
+        document.getElementById('f-ie').value = c.ie||'';
+        document.getElementById('f-status').value = c.status||'ativo';
+        document.getElementById('f-responsavel').value = c.responsavel||'';
+        document.getElementById('f-telefone').value = c.telefone||'';
+        document.getElementById('f-whatsapp').value = c.whatsapp||'';
+        document.getElementById('f-email').value = c.email||'';
+        document.getElementById('f-email-nf').value = c['email-nf']||'';
+        document.getElementById('f-contato-fin').value = c['contato-fin']||'';
+        document.getElementById('f-rep-nome').value = c['rep-nome']||'';
+        document.getElementById('f-rep-wpp').value = c['rep-wpp']||'';
+        document.getElementById('f-end').value = c.end||'';
+        document.getElementById('f-cidade').value = c.cidade||'';
+        document.getElementById('f-estado').value = c.estado||'';
+        document.getElementById('f-cep').value = c.cep||'';
+        document.getElementById('f-transp-nome').value = c['transp-nome']||'';
+        document.getElementById('f-transp-cnpj').value = c['transp-cnpj']||'';
+        document.getElementById('f-transp-end').value = c['transp-end']||'';
+        document.getElementById('f-obs').value = c.obs||'';
+      }
+    } else {
+      document.getElementById('modal-title').textContent = 'Novo Cliente';
+    }
+    document.getElementById('overlay').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('overlay').classList.remove('open'); editingId = null; }
+  function handleOverlayClick(e) { if(e.target.id==='overlay') closeModal(); }
+
+  function saveCliente() {
+    const nome = document.getElementById('f-nome').value.trim();
+    if (!nome) { alert('O nome do cliente é obrigatório!'); return; }
+
+    const data = {
+      nome, cnpj: document.getElementById('f-cnpj').value,
+      ie: document.getElementById('f-ie').value,
+      status: document.getElementById('f-status').value,
+      responsavel: document.getElementById('f-responsavel').value,
+      telefone: document.getElementById('f-telefone').value,
+      whatsapp: document.getElementById('f-whatsapp').value,
+      email: document.getElementById('f-email').value,
+      'email-nf': document.getElementById('f-email-nf').value,
+      'contato-fin': document.getElementById('f-contato-fin').value,
+      'rep-nome': document.getElementById('f-rep-nome').value,
+      'rep-wpp': document.getElementById('f-rep-wpp').value,
+      end: document.getElementById('f-end').value,
+      cidade: document.getElementById('f-cidade').value,
+      estado: document.getElementById('f-estado').value,
+      cep: document.getElementById('f-cep').value,
+      'transp-nome': document.getElementById('f-transp-nome').value,
+      'transp-cnpj': document.getElementById('f-transp-cnpj').value,
+      'transp-end': document.getElementById('f-transp-end').value,
+      obs: document.getElementById('f-obs').value,
+      historico: []
+    };
+
+    if (editingId) {
+      const idx = clientes.findIndex(x => x.id === editingId);
+      data.id = editingId;
+      data.historico = clientes[idx].historico || [];
+      data.criadoEm = clientes[idx].criadoEm;
+      clientes[idx] = data;
+    } else {
+      data.id = 'c_' + Date.now();
+      data.criadoEm = new Date().toLocaleDateString('pt-BR');
+      data.historico = [];
+      clientes.push(data);
+    }
+
+    save(); renderTable(); closeModal();
+  }
+
+  function deleteCliente(id) {
+    if (!confirm('Tem certeza que deseja excluir este cliente?')) return;
+    clientes = clientes.filter(x => x.id !== id);
+    save(); renderTable();
+  }
+
+  function openDetail(id) {
+    const c = clientes.find(x => x.id === id);
+    if (!c) return;
+    document.getElementById('detail-nome').textContent = c.nome;
+    document.getElementById('btn-edit-detail').onclick = () => { closeDetail(); openModal(id); };
+
+    const row = (label, val) => `<div class="detail-item"><div class="key">${label}</div><div class="val">${val||'—'}</div></div>`;
+
+    document.getElementById('detail-body').innerHTML = `
+      <div class="detail-section">
+        <h4>Dados Principais</h4>
+        <div class="detail-grid">
+          ${row('CNPJ', c.cnpj)} ${row('Inscrição Estadual', c.ie)}
+          ${row('Status', `<span class="badge badge-${c.status}">${c.status}</span>`)}
+          ${row('Responsável Interno', c.responsavel)}
+          ${row('Cadastrado em', c.criadoEm)}
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Contato</h4>
+        <div class="detail-grid">
+          ${row('Telefone', c.telefone)} ${row('WhatsApp', c.whatsapp)}
+          ${row('Email Geral', c.email)} ${row('Email NF / Boleto', c['email-nf'])}
+          ${row('Contato Financeiro', c['contato-fin'])}
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Representante / Vendedor</h4>
+        <div class="detail-grid">
+          ${row('Nome', c['rep-nome'])} ${row('WhatsApp', c['rep-wpp'])}
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Endereço de Entrega</h4>
+        <div class="detail-grid">
+          ${row('Endereço', c.end)} ${row('Cidade', c.cidade)}
+          ${row('Estado', c.estado)} ${row('CEP', c.cep)}
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Transportadora</h4>
+        <div class="detail-grid">
+          ${row('Nome', c['transp-nome'])} ${row('CNPJ', c['transp-cnpj'])}
+          ${row('Endereço', c['transp-end'])}
+        </div>
+      </div>
+      ${c.obs ? `<div class="detail-section"><h4>Observações</h4><p style="font-size:14px;color:var(--text2)">${c.obs}</p></div>` : ''}
+    `;
+    document.getElementById('overlay-detail').classList.add('open');
+  }
+
+  function closeDetail() { document.getElementById('overlay-detail').classList.remove('open'); }
+  function handleDetailOverlayClick(e) { if(e.target.id==='overlay-detail') closeDetail(); }
+
+  function maskCNPJ(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,14);
+    v = v.replace(/^(\d{2})(\d)/,'$1.$2');
+    v = v.replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3');
+    v = v.replace(/\.(\d{3})(\d)/,'.$1/$2');
+    v = v.replace(/(\d{4})(\d)/,'$1-$2');
+    el.value = v;
+  }
+
+  function maskPhone(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,11);
+    if (v.length <= 10) v = v.replace(/^(\d{2})(\d{4})(\d)/,'($1) $2-$3');
+    else v = v.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3');
+    el.value = v;
+  }
+
+  renderTable();
+</script>
+</body>
+</html>

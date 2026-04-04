@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Melhorias & Manutenção</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;
+    --pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;
+    --yellow:#f5c400;--yellow-light:#fffbe6;--teal:#00b8c4;--teal-light:#e5fafc;
+    --text:#1a1020;--text2:#6b5f78;--text3:#a090b0;
+    --red:#dc4a3d;--red-light:#fdecea;
+    --green:#16a34a;--green-light:#dcfce7;
+    --orange:#ea580c;--orange-light:#fff1e6;
+    --blue:#2563eb;--blue-light:#eff6ff;
+    --shadow-sm:0 1px 3px rgba(120,0,80,0.07);
+    --shadow-lg:0 20px 48px rgba(120,0,80,0.15),0 8px 16px rgba(120,0,80,0.08);
+    --radius:14px;--radius-sm:9px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+  .nav-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;overflow-x:auto;}
+  .nav-item{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .nav-item:hover{color:rgba(255,255,255,0.8);}
+  .nav-item.active{color:#fff;border-bottom-color:var(--pink);}
+  .tabs-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:2px;overflow-x:auto;}
+  .tab{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--pink);border-bottom-color:var(--pink);}
+  .tab-count{background:var(--bg);color:var(--text2);font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;}
+  .tab.active .tab-count{background:var(--pink-light);color:var(--pink);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  main{padding:28px 32px;max-width:1200px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .spacer{flex:1;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 20px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,25,122,0.4);}
+  .btn-cancel{background:var(--white);border:1.5px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:9px 18px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+  .btn-icon{background:var(--bg);border:1px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:6px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .btn-icon:hover{border-color:var(--pink);color:var(--pink);background:var(--white);}
+  .btn-icon.ok{border-color:var(--green);color:var(--green);background:var(--green-light);}
+  .btn-icon.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-light);}
+
+  /* KANBAN */
+  .kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .kanban-col{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  .kanban-col-header{padding:14px 16px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+  .kanban-col-header-left{display:flex;align-items:center;gap:8px;}
+  .col-count{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+  .kanban-cards{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:100px;}
+
+  /* CARD */
+  .item-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;cursor:pointer;transition:all .2s;position:relative;}
+  .item-card:hover{border-color:var(--pink);background:var(--white);box-shadow:0 2px 8px rgba(120,0,80,0.08);}
+  .item-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;}
+  .item-tipo{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.3px;}
+  .tipo-melhoria{background:var(--blue-light);color:var(--blue);}
+  .tipo-manutencao{background:var(--orange-light);color:var(--orange);}
+  .tipo-ideia{background:var(--purple-light);color:var(--purple);}
+  .item-prio{font-size:11px;}
+  .item-titulo{font-size:13px;font-weight:800;margin-bottom:4px;line-height:1.3;}
+  .item-desc{font-size:11px;color:var(--text2);line-height:1.4;margin-bottom:8px;}
+  .item-footer{display:flex;align-items:center;justify-content:space-between;}
+  .item-setor{font-size:10px;font-weight:600;color:var(--text3);background:var(--white);padding:2px 7px;border-radius:20px;border:1px solid var(--border);}
+  .item-data{font-size:10px;color:var(--text3);}
+
+  /* STATS */
+  .stats{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+  .stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-sm);flex:1;min-width:110px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;}
+  .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .stat-card.s1::before{background:linear-gradient(90deg,var(--blue),var(--purple));}
+  .stat-card.s2::before{background:linear-gradient(90deg,var(--orange),var(--yellow));}
+  .stat-card.s3::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+  .stat-card.s4::before{background:linear-gradient(90deg,var(--green),var(--teal));}
+  .stat-num{font-size:24px;font-weight:800;letter-spacing:-1px;}
+  .stat-label{font-size:11px;font-weight:600;color:var(--text2);}
+
+  /* FILTROS */
+  .filtros{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .filtro-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border2);background:var(--white);color:var(--text2);transition:all .15s;}
+  .filtro-btn:hover{border-color:var(--pink);color:var(--pink);}
+  .filtro-btn.active{border-color:var(--pink);background:var(--pink-light);color:var(--pink);}
+
+  /* MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(15,5,30,0.6);backdrop-filter:blur(4px);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--white);border:1px solid var(--border);border-radius:16px;width:100%;max-width:580px;animation:slideUp .2s ease;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;}
+  @keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .modal-header{padding:20px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:10;}
+  .modal-header h2{font-size:18px;font-weight:800;}
+  .close-btn{width:32px;height:32px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text2);cursor:pointer;transition:all .15s;}
+  .close-btn:hover{background:var(--red-light);border-color:var(--red);color:var(--red);}
+  .modal-body{padding:22px 28px;}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin:20px 0 14px;padding-bottom:8px;border-bottom:1.5px solid var(--pink-light);}
+  .section-label:first-child{margin-top:0;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-full{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:12px;font-weight:600;color:var(--text2);}
+  .field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:9px 13px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:500;outline:none;transition:all .15s;width:100%;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);background:var(--white);box-shadow:0 0 0 3px rgba(232,25,122,0.08);}
+  .field textarea{resize:vertical;min-height:80px;}
+  .modal-footer{padding:16px 28px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);}
+
+  /* DETALHE */
+  .det-campo{display:flex;gap:6px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--border);}
+  .det-campo:last-child{border-bottom:none;}
+  .det-label{font-weight:600;color:var(--text2);min-width:120px;flex-shrink:0;}
+  .det-val{font-weight:500;flex:1;}
+
+  .empty{padding:48px 24px;text-align:center;color:var(--text3);}
+  .empty-emoji{font-size:44px;margin-bottom:12px;}
+
+  @media(max-width:900px){.kanban{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){
+    .kanban{grid-template-columns:1fr;}
+    main{padding:20px 16px;}
+    header,.nav-bar,.tabs-bar{padding-left:16px;padding-right:16px;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s&&window.location.pathname.indexOf("login")===-1&&window.location.pathname.indexOf("backup")===-1){window.location.href="login.html";}})();</script>
+<script src="acesso.js"></script>
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar">
+  <a class="nav-item" href="dashboard.html">🏠 Início</a>
+  <a class="nav-item" href="pedidos.html">📋 Pedidos</a>
+  <a class="nav-item" href="producao.html">⚙️ Produção</a>
+  <a class="nav-item" href="estoque.html">📦 Estoque</a>
+  <a class="nav-item" href="financeiro.html">💰 Financeiro</a><a class="nav-item" href="socios.html">👥 Sócios</a>
+  <a class="nav-item" href="representantes.html">🤝 Reps</a><a class="nav-item" href="socios.html">👥 Sócios</a>
+  <a class="nav-item active" href="melhorias.html">💡 Melhorias</a>
+  <a class="nav-item" href="configuracoes.html">⚙️ Config</a>
+</div>
+<div class="tabs-bar">
+  <div class="tab active" onclick="switchTab('kanban')">📋 Kanban <span class="tab-count" id="tc-abertos">0</span></div>
+  <div class="tab" onclick="switchTab('lista')">📝 Lista Completa</div>
+  <div class="tab" onclick="switchTab('concluidos')">✅ Concluídos <span class="tab-count" id="tc-concluidos">0</span></div>
+</div>
+
+<!-- KANBAN -->
+<div class="tab-content active" id="tab-kanban">
+<main>
+  <div class="topbar">
+    <div>
+      <div class="page-title">Melhorias, Manutenção e Ideias</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Registre tudo que precisa melhorar, consertar ou que tiver na cabeça.</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="openModal()">+ Novo Registro</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card s1"><div class="stat-num" id="st-melhorias">0</div><div class="stat-label">🔧 Melhorias</div></div>
+    <div class="stat-card s2"><div class="stat-num" id="st-manutencoes">0</div><div class="stat-label">🔨 Manutenções</div></div>
+    <div class="stat-card s3"><div class="stat-num" id="st-ideias">0</div><div class="stat-label">💡 Ideias</div></div>
+    <div class="stat-card s4"><div class="stat-num" id="st-concluidos2">0</div><div class="stat-label">✅ Concluídos</div></div>
+  </div>
+
+  <div class="kanban" id="kanban-board"></div>
+</main>
+</div>
+
+<!-- LISTA -->
+<div class="tab-content" id="tab-lista">
+<main>
+  <div class="topbar">
+    <div class="page-title">Lista Completa</div>
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="openModal()">+ Novo Registro</button>
+  </div>
+  <div class="filtros">
+    <button class="filtro-btn active" onclick="setFiltro('todos',this)">Todos</button>
+    <button class="filtro-btn" onclick="setFiltro('melhoria',this)">🔧 Melhorias</button>
+    <button class="filtro-btn" onclick="setFiltro('manutencao',this)">🔨 Manutenção</button>
+    <button class="filtro-btn" onclick="setFiltro('ideia',this)">💡 Ideias</button>
+    <button class="filtro-btn" onclick="setFiltro('urgente',this)">🔴 Urgentes</button>
+  </div>
+  <div id="lista-wrap"></div>
+</main>
+</div>
+
+<!-- CONCLUÍDOS -->
+<div class="tab-content" id="tab-concluidos">
+<main>
+  <div class="topbar"><div class="page-title">Concluídos</div></div>
+  <div id="concluidos-wrap"></div>
+  <div id="empty-concluidos" class="empty" style="display:none">
+    <div class="empty-emoji">✅</div>
+    <div>Nenhum item concluído ainda.</div>
+  </div>
+</main>
+</div>
+
+<!-- MODAL NOVO/EDITAR -->
+<div class="overlay" id="overlay-item" onclick="if(event.target.id==='overlay-item')closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="modal-title">Novo Registro</h2><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">📋 Dados</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Tipo *</label>
+          <select id="i-tipo">
+            <option value="melhoria">🔧 Melhoria</option>
+            <option value="manutencao">🔨 Manutenção</option>
+            <option value="ideia">💡 Ideia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Prioridade *</label>
+          <select id="i-prio">
+            <option value="alta">🔴 Alta</option>
+            <option value="media">🟡 Média</option>
+            <option value="baixa">🟢 Baixa</option>
+          </select>
+        </div>
+        <div class="field form-full">
+          <label>Título *</label>
+          <input type="text" id="i-titulo" placeholder="Ex: Comprar mesa de corte maior, Trocar correia da máquina 2...">
+        </div>
+        <div class="field form-full">
+          <label>Descrição</label>
+          <textarea id="i-desc" placeholder="Detalhe o problema, a ideia ou o que precisa ser feito..."></textarea>
+        </div>
+        <div class="field">
+          <label>Setor</label>
+          <select id="i-setor">
+            <option value="Produção">⚙️ Produção</option>
+            <option value="Estoque">📦 Estoque</option>
+            <option value="Comercial">📋 Comercial</option>
+            <option value="Financeiro">💰 Financeiro</option>
+            <option value="Logística">🚚 Logística</option>
+            <option value="TI/Sistema">💻 TI / Sistema</option>
+            <option value="Geral">🏢 Geral</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Responsável</label>
+          <input type="text" id="i-resp" placeholder="Quem vai resolver?">
+        </div>
+        <div class="field">
+          <label>Prazo estimado</label>
+          <input type="date" id="i-prazo">
+        </div>
+        <div class="field">
+          <label>Custo estimado (R$)</label>
+          <input type="number" id="i-custo" placeholder="0,00" min="0" step="0.01">
+        </div>
+        <div class="field form-full">
+          <label>Observações</label>
+          <input type="text" id="i-obs" placeholder="Opcional...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-primary" onclick="salvarItem()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALHE -->
+<div class="overlay" id="overlay-det" onclick="if(event.target.id==='overlay-det')closeDet()">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="det-titulo-item">—</h2>
+        <div id="det-badges" style="display:flex;gap:6px;margin-top:6px"></div>
+      </div>
+      <button class="close-btn" onclick="closeDet()">×</button>
+    </div>
+    <div class="modal-body" id="det-body-item"></div>
+    <div class="modal-footer" id="det-footer-item"></div>
+  </div>
+</div>
+
+<script>
+  let itens = JSON.parse(localStorage.getItem('allhair_melhorias') || '[]');
+  let editId = null;
+  let filtroAtual = 'todos';
+
+  const COLUNAS = [
+    {id:'backlog', label:'📋 Backlog', cor:'var(--text3)', bg:'var(--bg)'},
+    {id:'andamento', label:'🔧 Em Andamento', cor:'var(--blue)', bg:'var(--blue-light)'},
+    {id:'aguardando', label:'⏳ Aguardando', cor:'var(--orange)', bg:'var(--orange-light)'},
+    {id:'teste', label:'🧪 Em Teste', cor:'var(--purple)', bg:'var(--purple-light)'},
+  ];
+
+  const TIPO_LABEL = {melhoria:'🔧 Melhoria', manutencao:'🔨 Manutenção', ideia:'💡 Ideia'};
+  const TIPO_CLS   = {melhoria:'tipo-melhoria', manutencao:'tipo-manutencao', ideia:'tipo-ideia'};
+  const PRIO_ICON  = {alta:'🔴', media:'🟡', baixa:'🟢'};
+
+  function save(){ localStorage.setItem('allhair_melhorias', JSON.stringify(itens)); }
+  function fmt(v){ return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2}); }
+
+  function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab')[['kanban','lista','concluidos'].indexOf(tab)].classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    render();
+  }
+
+  function render(){
+    updateStats();
+    renderKanban();
+    renderLista();
+    renderConcluidos();
+  }
+
+  function updateStats(){
+    const abertos = itens.filter(i=>i.status!=='concluido');
+    document.getElementById('st-melhorias').textContent = abertos.filter(i=>i.tipo==='melhoria').length;
+    document.getElementById('st-manutencoes').textContent = abertos.filter(i=>i.tipo==='manutencao').length;
+    document.getElementById('st-ideias').textContent = abertos.filter(i=>i.tipo==='ideia').length;
+    const conc = itens.filter(i=>i.status==='concluido').length;
+    document.getElementById('st-concluidos2').textContent = conc;
+    document.getElementById('tc-abertos').textContent = abertos.length;
+    document.getElementById('tc-concluidos').textContent = conc;
+  }
+
+  function renderKanban(){
+    const board = document.getElementById('kanban-board');
+    if(!board) return;
+    board.innerHTML = COLUNAS.map(col=>{
+      const cards = itens.filter(i=>i.status===col.id);
+      return `<div class="kanban-col">
+        <div class="kanban-col-header">
+          <div class="kanban-col-header-left">
+            <span>${col.label}</span>
+          </div>
+          <span class="col-count" style="background:${col.bg};color:${col.cor}">${cards.length}</span>
+        </div>
+        <div class="kanban-cards">
+          ${cards.sort((a,b)=>{const po={alta:0,media:1,baixa:2};return po[a.prio]-po[b.prio];}).map(i=>cardHtml(i)).join('')}
+          ${!cards.length?`<div style="text-align:center;padding:20px;color:var(--text3);font-size:12px">Nenhum item</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function cardHtml(i){
+    return `<div class="item-card" onclick="openDet('${i.id}')">
+      <div class="item-card-top">
+        <span class="item-tipo ${TIPO_CLS[i.tipo]}">${TIPO_LABEL[i.tipo]}</span>
+        <span class="item-prio">${PRIO_ICON[i.prio]||''}</span>
+      </div>
+      <div class="item-titulo">${i.titulo}</div>
+      ${i.desc?`<div class="item-desc">${i.desc.substring(0,80)}${i.desc.length>80?'...':''}</div>`:''}
+      <div class="item-footer">
+        <span class="item-setor">${i.setor||'Geral'}</span>
+        <span class="item-data">${i.criadoEm?.split(',')[0]||''}</span>
+      </div>
+      ${i.resp?`<div style="font-size:10px;color:var(--text3);margin-top:4px">👤 ${i.resp}</div>`:''}
+    </div>`;
+  }
+
+  function renderLista(){
+    const wrap = document.getElementById('lista-wrap');
+    if(!wrap) return;
+    let filtered = itens.filter(i=>i.status!=='concluido');
+    if(filtroAtual==='urgente') filtered=filtered.filter(i=>i.prio==='alta');
+    else if(filtroAtual!=='todos') filtered=filtered.filter(i=>i.tipo===filtroAtual);
+    filtered.sort((a,b)=>{const po={alta:0,media:1,baixa:2};return po[a.prio]-po[b.prio]||new Date(b.criadoEm)-new Date(a.criadoEm);});
+    if(!filtered.length){wrap.innerHTML='<div class="empty"><div class="empty-emoji">🎉</div><div>Nenhum item encontrado.</div></div>';return;}
+    wrap.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${filtered.map(i=>`
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-sm);display:flex;align-items:flex-start;gap:14px;cursor:pointer;transition:all .2s" onclick="openDet('${i.id}')" onmouseover="this.style.borderColor='var(--pink)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:24px;flex-shrink:0">${PRIO_ICON[i.prio]||'○'}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span class="item-tipo ${TIPO_CLS[i.tipo]}">${TIPO_LABEL[i.tipo]}</span>
+            <span style="font-size:11px;font-weight:600;background:var(--bg);padding:2px 7px;border-radius:20px;border:1px solid var(--border);color:var(--text2)">${i.setor||'Geral'}</span>
+            <span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:${i.status==='backlog'?'var(--bg)':i.status==='andamento'?'var(--blue-light)':i.status==='aguardando'?'var(--orange-light)':'var(--purple-light)'};color:${i.status==='backlog'?'var(--text3)':i.status==='andamento'?'var(--blue)':i.status==='aguardando'?'var(--orange)':'var(--purple)'}">${{backlog:'Backlog',andamento:'Em andamento',aguardando:'Aguardando',teste:'Em teste'}[i.status]||i.status}</span>
+          </div>
+          <div style="font-size:14px;font-weight:800;margin-bottom:4px">${i.titulo}</div>
+          ${i.desc?`<div style="font-size:12px;color:var(--text2)">${i.desc.substring(0,120)}${i.desc.length>120?'...':''}</div>`:''}
+          <div style="display:flex;gap:12px;margin-top:6px;font-size:11px;color:var(--text3)">
+            ${i.resp?`<span>👤 ${i.resp}</span>`:''}
+            ${i.prazo?`<span>📅 ${new Date(i.prazo+' 00:00').toLocaleDateString('pt-BR')}</span>`:''}
+            ${i.custo>0?`<span>💰 ${fmt(i.custo)}</span>`:''}
+            <span>📅 Criado ${i.criadoEm?.split(',')[0]||''}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn-icon ok" onclick="event.stopPropagation();concluir('${i.id}')">✅</button>
+          <button class="btn-icon" onclick="event.stopPropagation();openModal('${i.id}')">✏️</button>
+          <button class="btn-icon danger" onclick="event.stopPropagation();delItem('${i.id}')">🗑️</button>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  function renderConcluidos(){
+    const wrap = document.getElementById('concluidos-wrap');
+    const empty = document.getElementById('empty-concluidos');
+    if(!wrap) return;
+    const conc = itens.filter(i=>i.status==='concluido').sort((a,b)=>new Date(b.concluidoEm)-new Date(a.concluidoEm));
+    if(!conc.length){wrap.innerHTML='';if(empty)empty.style.display='block';return;}
+    if(empty)empty.style.display='none';
+    wrap.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px">${conc.map(i=>`
+      <div style="background:var(--white);border:1px solid var(--green);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px;opacity:.8">
+        <span style="font-size:20px">✅</span>
+        <div style="flex:1">
+          <div style="display:flex;gap:6px;margin-bottom:3px">
+            <span class="item-tipo ${TIPO_CLS[i.tipo]}">${TIPO_LABEL[i.tipo]}</span>
+            <span style="font-size:11px;color:var(--text3)">${i.setor||''}</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;text-decoration:line-through;color:var(--text2)">${i.titulo}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">Concluído em ${i.concluidoEm?.split(',')[0]||'—'}</div>
+        </div>
+        <button class="btn-icon" onclick="reabrirItem('${i.id}')">↩️ Reabrir</button>
+        <button class="btn-icon danger" onclick="delItem('${i.id}')">🗑️</button>
+      </div>`).join('')}</div>`;
+  }
+
+  function setFiltro(filtro, btn){
+    filtroAtual=filtro;
+    document.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLista();
+  }
+
+  function openModal(id=null){
+    editId=id;
+    document.getElementById('modal-title').textContent=id?'Editar':'Novo Registro';
+    ['i-titulo','i-resp','i-obs'].forEach(k=>{const el=document.getElementById(k);if(el)el.value='';});
+    document.getElementById('i-tipo').value='melhoria';
+    document.getElementById('i-prio').value='media';
+    document.getElementById('i-setor').value='Produção';
+    document.getElementById('i-desc').value='';
+    document.getElementById('i-prazo').value='';
+    document.getElementById('i-custo').value='';
+    if(id){
+      const item=itens.find(x=>x.id===id);
+      if(item){
+        document.getElementById('i-tipo').value=item.tipo||'melhoria';
+        document.getElementById('i-prio').value=item.prio||'media';
+        document.getElementById('i-setor').value=item.setor||'Geral';
+        document.getElementById('i-titulo').value=item.titulo||'';
+        document.getElementById('i-desc').value=item.desc||'';
+        document.getElementById('i-resp').value=item.resp||'';
+        document.getElementById('i-prazo').value=item.prazo||'';
+        document.getElementById('i-custo').value=item.custo||'';
+        document.getElementById('i-obs').value=item.obs||'';
+      }
+    }
+    document.getElementById('overlay-item').classList.add('open');
+  }
+  function closeModal(){document.getElementById('overlay-item').classList.remove('open');editId=null;}
+
+  function salvarItem(){
+    const titulo=document.getElementById('i-titulo').value.trim();
+    if(!titulo){alert('Informe o título!');return;}
+    const data={
+      tipo:document.getElementById('i-tipo').value,
+      prio:document.getElementById('i-prio').value,
+      setor:document.getElementById('i-setor').value,
+      titulo, desc:document.getElementById('i-desc').value,
+      resp:document.getElementById('i-resp').value,
+      prazo:document.getElementById('i-prazo').value,
+      custo:parseFloat(document.getElementById('i-custo').value||0),
+      obs:document.getElementById('i-obs').value,
+    };
+    if(editId){
+      const idx=itens.findIndex(x=>x.id===editId);
+      data.id=editId; data.status=itens[idx].status; data.criadoEm=itens[idx].criadoEm;
+      itens[idx]=data;
+    } else {
+      data.id='ml_'+Date.now(); data.status='backlog'; data.criadoEm=new Date().toLocaleString('pt-BR');
+      itens.push(data);
+    }
+    save(); render(); closeModal();
+  }
+
+  function openDet(id){
+    const i=itens.find(x=>x.id===id); if(!i)return;
+    document.getElementById('det-titulo-item').textContent=i.titulo;
+    document.getElementById('det-badges').innerHTML=`
+      <span class="item-tipo ${TIPO_CLS[i.tipo]}">${TIPO_LABEL[i.tipo]}</span>
+      <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--border)">${PRIO_ICON[i.prio]} Prioridade ${i.prio}</span>
+      <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--border)">${i.setor||'Geral'}</span>`;
+    document.getElementById('det-body-item').innerHTML=`
+      ${i.desc?`<div style="background:var(--bg);border-radius:var(--radius-sm);padding:14px;margin-bottom:16px;font-size:13px;line-height:1.6;color:var(--text)">${i.desc}</div>`:''}
+      <div style="display:flex;flex-direction:column">
+        ${i.resp?`<div class="det-campo"><span class="det-label">👤 Responsável</span><span class="det-val">${i.resp}</span></div>`:''}
+        ${i.prazo?`<div class="det-campo"><span class="det-label">📅 Prazo</span><span class="det-val">${new Date(i.prazo+' 00:00').toLocaleDateString('pt-BR')}</span></div>`:''}
+        ${i.custo>0?`<div class="det-campo"><span class="det-label">💰 Custo est.</span><span class="det-val">${fmt(i.custo)}</span></div>`:''}
+        ${i.obs?`<div class="det-campo"><span class="det-label">💬 Obs.</span><span class="det-val">${i.obs}</span></div>`:''}
+        <div class="det-campo"><span class="det-label">📋 Status</span>
+          <select onchange="mudarStatus('${i.id}',this.value)" style="background:var(--bg);border:1.5px solid var(--border2);padding:5px 10px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:600;outline:none;">
+            <option value="backlog" ${i.status==='backlog'?'selected':''}>📋 Backlog</option>
+            <option value="andamento" ${i.status==='andamento'?'selected':''}>🔧 Em Andamento</option>
+            <option value="aguardando" ${i.status==='aguardando'?'selected':''}>⏳ Aguardando</option>
+            <option value="teste" ${i.status==='teste'?'selected':''}>🧪 Em Teste</option>
+          </select>
+        </div>
+        <div class="det-campo"><span class="det-label">🕐 Criado em</span><span class="det-val">${i.criadoEm||'—'}</span></div>
+      </div>`;
+    document.getElementById('det-footer-item').innerHTML=`
+      <div style="display:flex;gap:8px">
+        <button class="btn-icon" onclick="closeDet();openModal('${i.id}')">✏️ Editar</button>
+        <button class="btn-icon danger" onclick="closeDet();delItem('${i.id}')">🗑️ Excluir</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-cancel" onclick="closeDet()">Fechar</button>
+        <button class="btn-primary" style="background:linear-gradient(135deg,var(--green),var(--teal))" onclick="closeDet();concluir('${i.id}')">✅ Concluir</button>
+      </div>`;
+    document.getElementById('overlay-det').classList.add('open');
+  }
+  function closeDet(){document.getElementById('overlay-det').classList.remove('open');}
+
+  function mudarStatus(id, status){
+    const i=itens.find(x=>x.id===id); if(!i)return;
+    i.status=status; save(); render();
+  }
+
+  function concluir(id){
+    const i=itens.find(x=>x.id===id); if(!i)return;
+    if(!confirm(`Marcar "${i.titulo}" como concluído?`))return;
+    i.status='concluido'; i.concluidoEm=new Date().toLocaleString('pt-BR');
+    save(); render();
+  }
+
+  function reabrirItem(id){
+    const i=itens.find(x=>x.id===id); if(!i)return;
+    i.status='backlog'; delete i.concluidoEm;
+    save(); render();
+  }
+
+  function delItem(id){
+    if(!confirm('Excluir este item?'))return;
+    itens=itens.filter(x=>x.id!==id); save(); render();
+  }
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Dados da Empresa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;--pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;--teal:#00b8c4;--teal-light:#e5fafc;--text:#1a1020;--text2:#6b5f78;--text3:#a090b0;--green:#16a34a;--green-light:#dcfce7;--shadow-sm:0 1px 3px rgba(120,0,80,0.07);--shadow-lg:0 20px 48px rgba(120,0,80,0.15);--radius:14px;--radius-sm:9px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+  .nav-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;overflow-x:auto;}
+  .nav-item{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .nav-item:hover{color:rgba(255,255,255,0.8);}
+  .nav-item.active{color:#fff;border-bottom-color:var(--pink);}
+  main{padding:28px 32px;max-width:1000px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .spacer{flex:1;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .section-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+  .section-title{font-size:14px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-full{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;}
+  .field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:9px 13px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:500;outline:none;transition:all .15s;width:100%;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);background:var(--white);box-shadow:0 0 0 3px rgba(232,25,122,0.08);}
+  .field textarea{resize:vertical;min-height:60px;}
+  .field-hint{font-size:11px;color:var(--text3);margin-top:3px;}
+
+  /* PIX CARD */
+  .pix-card{background:linear-gradient(135deg,#00b8c4,#7c3aed);border-radius:var(--radius);padding:20px 24px;color:#fff;margin-bottom:16px;}
+  .pix-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:8px;}
+  .pix-key{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px;}
+  .pix-info{font-size:12px;opacity:.7;}
+  .copy-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:8px;padding:6px 14px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-top:10px;transition:all .15s;}
+  .copy-btn:hover{background:rgba(255,255,255,0.25);}
+
+  /* BANCO CARD */
+  .banco-card{background:var(--white);border:2px solid #003087;border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .banco-logo{width:48px;height:48px;background:#003087;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff6600;font-size:11px;font-weight:900;flex-shrink:0;}
+  .banco-info{flex:1;}
+  .banco-nome{font-size:15px;font-weight:800;}
+  .banco-dados{font-size:12px;color:var(--text2);margin-top:4px;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a0a2e;color:#fff;padding:12px 24px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;z-index:300;transition:all .3s;opacity:0;}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  @media(max-width:700px){
+    main{padding:20px 16px;}
+    header,.nav-bar{padding-left:16px;padding-right:16px;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s){window.location.href="login.html";}})();</script>
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar">
+  <a class="nav-item" href="dashboard.html">Início</a>
+  <a class="nav-item" href="financeiro.html">Financeiro</a>
+  <a class="nav-item active" href="empresa.html">Empresa</a>
+  <a class="nav-item" href="configuracoes.html">Config</a>
+</div>
+
+<main>
+  <div class="topbar">
+    <div>
+      <div class="page-title">Dados da Empresa</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Informações fiscais, bancárias e de contato da ALL HAIR.</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="salvar()">Salvar Dados</button>
+  </div>
+
+  <!-- PIX DESTAQUE -->
+  <div id="pix-destaque"></div>
+
+  <!-- BANCO -->
+  <div class="section-card">
+    <div class="section-title">Conta Bancária</div>
+    <div class="banco-card">
+      <div class="banco-logo">ITAÚ</div>
+      <div class="banco-info">
+        <div class="banco-nome">Itaú Unibanco</div>
+        <div class="banco-dados" id="banco-resumo">Preencha os dados abaixo</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Banco</label><input type="text" id="b-banco" value="Itaú Unibanco" placeholder="Ex: Itaú Unibanco"></div>
+      <div class="field"><label>Tipo de conta</label>
+        <select id="b-tipo"><option value="corrente">Conta Corrente</option><option value="poupanca">Poupança</option><option value="pagamento">Conta Pagamento</option></select>
+      </div>
+      <div class="field"><label>Agência</label><input type="text" id="b-agencia" placeholder="Ex: 0001"></div>
+      <div class="field"><label>Número da conta</label><input type="text" id="b-conta" placeholder="Ex: 12345-6"></div>
+      <div class="field"><label>CNPJ / CPF titular</label><input type="text" id="b-cpf" placeholder="CNPJ da empresa" oninput="maskDoc(this)"></div>
+      <div class="field"><label>Nome do titular</label><input type="text" id="b-titular" placeholder="ALL TEXTIL CONFECCOES LTDA"></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.5px">Chave PIX</div>
+    <div class="form-grid">
+      <div class="field"><label>Tipo de chave</label>
+        <select id="b-pix-tipo" onchange="renderPixDestaque()">
+          <option value="cnpj">CNPJ</option>
+          <option value="email">Email</option>
+          <option value="telefone">Telefone</option>
+          <option value="aleatoria">Chave aleatória</option>
+        </select>
+      </div>
+      <div class="field"><label>Chave PIX</label>
+        <input type="text" id="b-pix-chave" placeholder="Ex: 00.000.000/0001-00" oninput="renderPixDestaque()">
+      </div>
+    </div>
+  </div>
+
+  <!-- FISCAL -->
+  <div class="section-card">
+    <div class="section-title">Dados Fiscais</div>
+    <div class="form-grid">
+      <div class="field"><label>Razão Social</label><input type="text" id="e-razao" placeholder="Ex: ALL TEXTIL CONFECCOES LTDA"></div>
+      <div class="field"><label>Nome Fantasia</label><input type="text" id="e-fantasia" value="ALL HAIR" placeholder="Ex: ALL HAIR"></div>
+      <div class="field"><label>CNPJ</label><input type="text" id="e-cnpj" placeholder="00.000.000/0001-00" oninput="maskCNPJ(this)"></div>
+      <div class="field"><label>Inscrição Estadual</label><input type="text" id="e-ie" placeholder="000.000.000.000"></div>
+      <div class="field"><label>Inscrição Municipal</label><input type="text" id="e-im" placeholder="Opcional"></div>
+      <div class="field"><label>Regime Tributário</label>
+        <select id="e-regime">
+          <option value="simples">Simples Nacional</option>
+          <option value="lucro_presumido">Lucro Presumido</option>
+          <option value="lucro_real">Lucro Real</option>
+          <option value="mei">MEI</option>
+        </select>
+      </div>
+      <div class="field"><label>CNAE Principal</label><input type="text" id="e-cnae" placeholder="Ex: 1749-4/00"></div>
+      <div class="field"><label>NCM Principal (produto)</label><input type="text" id="e-ncm" placeholder="Ex: 5806.20.00"></div>
+    </div>
+  </div>
+
+  <!-- ENDEREÇO -->
+  <div class="section-card">
+    <div class="section-title">Endereço</div>
+    <div class="form-grid">
+      <div class="field form-full"><label>Endereço completo</label><input type="text" id="e-end" placeholder="Rua, número, complemento"></div>
+      <div class="field"><label>Bairro</label><input type="text" id="e-bairro" placeholder="Ex: Centro"></div>
+      <div class="field"><label>Cidade</label><input type="text" id="e-cidade" placeholder="Ex: Guarulhos"></div>
+      <div class="field"><label>Estado</label><input type="text" id="e-estado" placeholder="SP"></div>
+      <div class="field"><label>CEP</label><input type="text" id="e-cep" placeholder="00000-000" oninput="maskCEP(this)"></div>
+    </div>
+  </div>
+
+  <!-- CONTATO -->
+  <div class="section-card">
+    <div class="section-title">Contato</div>
+    <div class="form-grid">
+      <div class="field"><label>Telefone / WhatsApp</label><input type="text" id="e-tel" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+      <div class="field"><label>Email comercial</label><input type="text" id="e-email" placeholder="contato@allhair.com.br"></div>
+      <div class="field"><label>Email fiscal (NF-e)</label><input type="text" id="e-email-nf" placeholder="fiscal@allhair.com.br"></div>
+      <div class="field"><label>Site / Instagram</label><input type="text" id="e-site" placeholder="@allhair ou www.allhair.com.br"></div>
+    </div>
+  </div>
+
+  <!-- CONTADOR -->
+  <div class="section-card">
+    <div class="section-title">Contador / Escritório Contábil</div>
+    <div class="form-grid">
+      <div class="field"><label>Nome do contador</label><input type="text" id="c-nome" placeholder="Ex: João da Silva"></div>
+      <div class="field"><label>Escritório</label><input type="text" id="c-escritorio" placeholder="Ex: Contabilidade XYZ"></div>
+      <div class="field"><label>Telefone / WhatsApp</label><input type="text" id="c-tel" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+      <div class="field"><label>Email</label><input type="text" id="c-email" placeholder="contador@email.com"></div>
+      <div class="field"><label>CRC</label><input type="text" id="c-crc" placeholder="Ex: CRC SP 000000/O-0"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast">Dados salvos!</div>
+
+<script>
+  let dados = JSON.parse(localStorage.getItem('allhair_empresa')||'{}');
+
+  const campos=['e-razao','e-fantasia','e-cnpj','e-ie','e-im','e-regime','e-cnae','e-ncm',
+    'e-end','e-bairro','e-cidade','e-estado','e-cep','e-tel','e-email','e-email-nf','e-site',
+    'b-banco','b-tipo','b-agencia','b-conta','b-cpf','b-titular','b-pix-tipo','b-pix-chave',
+    'c-nome','c-escritorio','c-tel','c-email','c-crc'];
+
+  function load(){
+    campos.forEach(id=>{const el=document.getElementById(id);if(el&&dados[id])el.value=dados[id];});
+    renderBancoResumo();
+    renderPixDestaque();
+  }
+
+  function salvar(){
+    campos.forEach(id=>{const el=document.getElementById(id);if(el)dados[id]=el.value;});
+    localStorage.setItem('allhair_empresa',JSON.stringify(dados));
+    renderBancoResumo();
+    renderPixDestaque();
+    const t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2000);
+  }
+
+  function renderBancoResumo(){
+    const ag=document.getElementById('b-agencia')?.value;
+    const ct=document.getElementById('b-conta')?.value;
+    const tp=document.getElementById('b-tipo')?.value;
+    const tipos={corrente:'Conta Corrente',poupanca:'Poupança',pagamento:'Conta Pagamento'};
+    const el=document.getElementById('banco-resumo');
+    if(el&&ag&&ct) el.textContent=`${tipos[tp]||tp} · Agência ${ag} · Conta ${ct}`;
+  }
+
+  function renderPixDestaque(){
+    const chave=document.getElementById('b-pix-chave')?.value||dados['b-pix-chave']||'';
+    const tipo=document.getElementById('b-pix-tipo')?.value||dados['b-pix-tipo']||'cnpj';
+    const tipoLabel={cnpj:'CNPJ',email:'Email',telefone:'Telefone',aleatoria:'Chave aleatória'}[tipo]||tipo;
+    const el=document.getElementById('pix-destaque');
+    if(!el)return;
+    if(!chave){el.innerHTML='';return;}
+    el.innerHTML=`<div class="pix-card">
+      <div class="pix-title">PIX — ${tipoLabel}</div>
+      <div class="pix-key">${chave}</div>
+      <div class="pix-info">ALL HAIR · ${document.getElementById('b-banco')?.value||'Itaú'}</div>
+      <button class="copy-btn" onclick="copiarPix('${chave}')">Copiar chave PIX</button>
+    </div>`;
+  }
+
+  function copiarPix(chave){
+    navigator.clipboard.writeText(chave).then(()=>{
+      const t=document.getElementById('toast');
+      t.textContent='Chave PIX copiada!';
+      t.classList.add('show');
+      setTimeout(()=>{t.classList.remove('show');t.textContent='Dados salvos!';},2000);
+    });
+  }
+
+  function maskCNPJ(el){let v=el.value.replace(/\D/g,'').substring(0,14);v=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');el.value=v;}
+  function maskCEP(el){let v=el.value.replace(/\D/g,'').substring(0,8);if(v.length>5)v=v.replace(/^(\d{5})(\d)/,'$1-$2');el.value=v;}
+  function maskPhone(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length<=10)v=v.replace(/^(\d{2})(\d{4})(\d)/,'($1) $2-$3');else v=v.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3');el.value=v;}
+
+  load();
+</script>
+</body>
+</html>

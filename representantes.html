@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Representantes</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;
+    --pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;
+    --yellow:#f5c400;--yellow-light:#fffbe6;--teal:#00b8c4;--teal-light:#e5fafc;
+    --text:#1a1020;--text2:#6b5f78;--text3:#a090b0;
+    --red:#dc4a3d;--red-light:#fdecea;
+    --green:#16a34a;--green-light:#dcfce7;
+    --orange:#ea580c;--orange-light:#fff1e6;
+    --shadow-sm:0 1px 3px rgba(120,0,80,0.07);
+    --shadow-lg:0 20px 48px rgba(120,0,80,0.15),0 8px 16px rgba(120,0,80,0.08);
+    --radius:14px;--radius-sm:9px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+  .nav-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;overflow-x:auto;}
+  .nav-item{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .nav-item:hover{color:rgba(255,255,255,0.8);}
+  .nav-item.active{color:#fff;border-bottom-color:var(--pink);}
+  .tabs-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:2px;overflow-x:auto;}
+  .tab{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--pink);border-bottom-color:var(--pink);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  main{padding:28px 32px;max-width:1400px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .spacer{flex:1;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 20px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,25,122,0.4);}
+  .btn-cancel{background:var(--white);border:1.5px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:9px 18px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+  .btn-icon{background:var(--bg);border:1px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:6px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .btn-icon:hover{border-color:var(--pink);color:var(--pink);background:var(--white);}
+  .btn-icon.ok{border-color:var(--green);color:var(--green);background:var(--green-light);}
+  .btn-icon.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-light);}
+
+  /* REP CARDS */
+  .rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:24px;}
+  .rep-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;transition:all .2s;}
+  .rep-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(120,0,80,0.1);}
+  .rep-header{padding:18px 20px;background:linear-gradient(135deg,rgba(232,25,122,0.05),rgba(124,58,237,0.05));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;}
+  .rep-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rep-nome{font-size:16px;font-weight:800;}
+  .rep-regiao{font-size:12px;color:var(--text2);margin-top:2px;}
+  .rep-body{padding:16px 20px;}
+  .rep-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+  .rep-stat{background:var(--bg);border-radius:var(--radius-sm);padding:8px 10px;text-align:center;}
+  .rep-stat-num{font-size:16px;font-weight:800;}
+  .rep-stat-label{font-size:10px;color:var(--text2);font-weight:600;}
+  .rep-comissao-box{background:var(--purple-light);border-radius:var(--radius-sm);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .rep-comissao-label{font-size:12px;font-weight:700;color:var(--purple);}
+  .rep-comissao-val{font-size:16px;font-weight:800;color:var(--purple);}
+  .rep-actions{display:flex;gap:8px;}
+
+  /* TABLE */
+  .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+  table{width:100%;border-collapse:collapse;}
+  th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);background:var(--bg);border-bottom:1px solid var(--border);}
+  td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover td{background:#fdf0fa;}
+  .name-cell{font-weight:700;}
+  .sub-cell{font-size:11px;color:var(--text3);margin-top:2px;}
+
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge::before{content:'';width:5px;height:5px;border-radius:50%;}
+  .badge-pago{background:var(--green-light);color:var(--green);}
+  .badge-pago::before{background:var(--green);}
+  .badge-pendente{background:var(--orange-light);color:var(--orange);}
+  .badge-pendente::before{background:var(--orange);}
+  .badge-parcial{background:var(--yellow-light);color:#92400e;}
+  .badge-parcial::before{background:var(--yellow);}
+
+  .stats{display:flex;gap:14px;margin-bottom:24px;flex-wrap:wrap;}
+  .stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow-sm);flex:1;min-width:130px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;}
+  .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .stat-card.s1::before{background:linear-gradient(90deg,var(--pink),var(--purple));}
+  .stat-card.s2::before{background:linear-gradient(90deg,var(--green),var(--teal));}
+  .stat-card.s3::before{background:linear-gradient(90deg,var(--orange),var(--yellow));}
+  .stat-card.s4::before{background:linear-gradient(90deg,var(--red),var(--orange));}
+  .stat-icon{font-size:22px;}
+  .stat-num{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;}
+  .stat-label{font-size:12px;font-weight:600;color:var(--text2);}
+
+  .empty{padding:48px 24px;text-align:center;color:var(--text3);}
+  .empty-emoji{font-size:44px;margin-bottom:12px;}
+
+  /* MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(15,5,30,0.6);backdrop-filter:blur(4px);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--white);border:1px solid var(--border);border-radius:16px;width:100%;max-width:580px;animation:slideUp .2s ease;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;}
+  @keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .modal-header{padding:20px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:10;}
+  .modal-header h2{font-size:18px;font-weight:800;}
+  .close-btn{width:32px;height:32px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text2);cursor:pointer;transition:all .15s;}
+  .close-btn:hover{background:var(--red-light);border-color:var(--red);color:var(--red);}
+  .modal-body{padding:22px 28px;}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin:20px 0 14px;padding-bottom:8px;border-bottom:1.5px solid var(--pink-light);}
+  .section-label:first-child{margin-top:0;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-full{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:12px;font-weight:600;color:var(--text2);}
+  .field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:9px 13px;border-radius:var(--radius-sm);font-family:inherit;font-size:13.5px;font-weight:500;outline:none;transition:all .15s;width:100%;}
+  .field input:focus,.field select:focus{border-color:var(--pink);background:var(--white);box-shadow:0 0 0 3px rgba(232,25,122,0.08);}
+  .field input::placeholder{color:var(--text3);font-weight:400;}
+  .field-hint{font-size:11px;color:var(--text3);margin-top:3px;}
+  .modal-footer{padding:16px 28px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;background:var(--bg);}
+
+  @media(max-width:700px){
+    main{padding:20px 16px;}
+    header,.nav-bar,.tabs-bar{padding-left:16px;padding-right:16px;}
+    .rep-grid{grid-template-columns:1fr;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s&&window.location.pathname.indexOf("login")===-1&&window.location.pathname.indexOf("backup")===-1){window.location.href="login.html";}})();</script>
+<script src="acesso.js"></script>
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar">
+  <a class="nav-item" href="dashboard.html">🏠 Início</a>
+  <a class="nav-item" href="pedidos.html">📋 Pedidos</a>
+  <a class="nav-item" href="financeiro.html">💰 Financeiro</a><a class="nav-item" href="socios.html">👥 Sócios</a>
+  <a class="nav-item active" href="representantes.html">🤝 Representantes</a>
+  <a class="nav-item" href="clientes.html">👥 Clientes</a><a class="nav-item" href="crm.html">🎯 CRM</a><a class="nav-item" href="crm.html">🎯 CRM</a><a class="nav-item" href="comercial.html">🎯 Comercial</a>
+  <a class="nav-item" href="configuracoes.html">⚙️ Config</a>
+</div>
+<div class="tabs-bar">
+  <div class="tab active" onclick="switchTab('reps')">🤝 Representantes</div>
+  <div class="tab" onclick="switchTab('comissoes')">💰 Comissões</div>
+</div>
+
+<!-- REPRESENTANTES -->
+<div class="tab-content active" id="tab-reps">
+<main>
+  <div class="topbar">
+    <div class="page-title">Representantes e Vendedores</div>
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="openRep()">+ Novo Representante</button>
+  </div>
+  <div class="stats">
+    <div class="stat-card s1"><div class="stat-icon">🤝</div><div class="stat-num" id="st-reps">0</div><div class="stat-label">Representantes</div></div>
+    <div class="stat-card s2"><div class="stat-icon">📋</div><div class="stat-num" id="st-pedidos-rep">0</div><div class="stat-label">Pedidos com representante</div></div>
+    <div class="stat-card s3"><div class="stat-icon">💰</div><div class="stat-num" id="st-com-pendente">R$ 0</div><div class="stat-label">Comissões pendentes</div></div>
+    <div class="stat-card s4"><div class="stat-icon">✅</div><div class="stat-num" id="st-com-pago">R$ 0</div><div class="stat-label">Comissões pagas</div></div>
+  </div>
+  <!-- VENDAS DIRETAS VS REPRESENTANTES -->
+  <div id="vendas-breakdown" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:24px;box-shadow:var(--shadow-sm)">
+    <div style="font-size:14px;font-weight:800;margin-bottom:14px">📊 Vendas Diretas vs por Representante — Mês atual</div>
+    <div id="vendas-breakdown-content"></div>
+  </div>
+  </div>
+  <div class="rep-grid" id="rep-grid"></div>
+  <div id="empty-reps" class="empty" style="display:none">
+    <div class="empty-emoji">🤝</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:6px">Nenhum representante cadastrado</div>
+    <div style="font-size:13px">Cadastre representantes e vendedores externos.</div>
+  </div>
+</main>
+</div>
+
+<!-- COMISSÕES -->
+<div class="tab-content" id="tab-comissoes">
+<main>
+  <div class="topbar">
+    <div class="page-title">Comissões</div>
+    <div class="spacer"></div>
+    <div style="font-size:12px;color:var(--text2);background:var(--purple-light);padding:8px 14px;border-radius:var(--radius-sm)">
+      💡 Comissão é liberada automaticamente quando o cliente quita o pedido
+    </div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Representante</th><th>Pedido</th><th>Cliente</th><th>Valor Pedido</th><th>% Comissão</th><th>Valor Comissão</th><th>Status Pedido</th><th>Status Comissão</th><th>Ações</th></tr></thead>
+      <tbody id="tbody-com"></tbody>
+    </table>
+    <div id="empty-com" class="empty" style="display:none">
+      <div class="empty-emoji">💰</div>
+      <div>Nenhuma comissão registrada ainda.</div>
+      <div style="margin-top:8px;font-size:12px">Ao criar um pedido, vincule um representante para gerar a comissão automaticamente.</div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- MODAL REP -->
+<div class="overlay" id="overlay-rep" onclick="if(event.target.id==='overlay-rep')closeRep()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="rep-title">Novo Representante</h2><button class="close-btn" onclick="closeRep()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">👤 Dados</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Nome *</label><input type="text" id="r-nome" placeholder="Ex: João Silva"></div>
+        <div class="field"><label>WhatsApp</label><input type="text" id="r-wpp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+        <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="joao@email.com"></div>
+        <div class="field form-full"><label>Região de atuação</label><input type="text" id="r-regiao" placeholder="Ex: Grande SP, Interior SP, Sul..."></div>
+        <div class="field"><label>Status</label>
+          <select id="r-status"><option value="ativo">✅ Ativo</option><option value="inativo">⏸️ Inativo</option></select>
+        </div>
+      </div>
+      <div class="section-label">💰 Comissão</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>% de comissão sobre o pedido *</label>
+          <input type="number" id="r-comissao" placeholder="Ex: 5" min="0" max="100" step="0.1">
+          <div class="field-hint">Aplicado sobre o valor total do pedido</div>
+        </div>
+        <div class="field">
+          <label>Quando pagar</label>
+          <select id="r-quando">
+            <option value="quitacao">Na quitação total do cliente</option>
+            <option value="faturamento">No faturamento do pedido</option>
+          </select>
+        </div>
+      </div>
+      <div class="section-label">💬 Observações</div>
+      <div class="field"><input type="text" id="r-obs" placeholder="Opcional..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeRep()">Cancelar</button>
+      <button class="btn-primary" onclick="salvarRep()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let representantes = JSON.parse(localStorage.getItem('allhair_representantes') || '[]');
+  let comissoes      = JSON.parse(localStorage.getItem('allhair_comissoes')      || '[]');
+  let pedidos        = JSON.parse(localStorage.getItem('allhair_pedidos')        || '[]');
+  let pagamentos     = JSON.parse(localStorage.getItem('allhair_pagamentos')     || '[]');
+
+  let editRepId = null;
+
+  function save(){
+    localStorage.setItem('allhair_representantes', JSON.stringify(representantes));
+    localStorage.setItem('allhair_comissoes',      JSON.stringify(comissoes));
+    localStorage.setItem('allhair_pagamentos',     JSON.stringify(pagamentos));
+  }
+
+  function fmt(v){ return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function maskPhone(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length<=10)v=v.replace(/^(\d{2})(\d{4})(\d)/,'($1) $2-$3');else v=v.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3');el.value=v;}
+
+  function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab')[['reps','comissoes'].indexOf(tab)].classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    if(tab==='comissoes') renderComissoes();
+  }
+
+  // Gera comissão ao criar pedido com representante
+  function gerarComissao(pedido, repId){
+    const rep = representantes.find(r=>r.id===repId); if(!rep)return;
+    const total = (pedido.itens||[]).reduce((s,i)=>s+Number(i.total||0),0);
+    const valor = total * Number(rep.comissao||0) / 100;
+    // Remove comissão anterior se existir
+    comissoes = comissoes.filter(c=>c.pedidoId!==pedido.id);
+    if(valor>0){
+      comissoes.push({
+        id:'com_'+Date.now(), repId, pedidoId:pedido.id,
+        pedidoNum:pedido.numero, clienteNome:pedido.clienteNome,
+        valorPedido:total, pct:rep.comissao, valor,
+        quando:rep.quando||'quitacao', status:'pendente',
+        criadoEm:new Date().toLocaleString('pt-BR')
+      });
+    }
+    save();
+  }
+
+  // Verifica comissões prontas pra pagar (pedido quitado)
+  function verificarComissoesProntas(){
+    let alterou=false;
+    comissoes.forEach(c=>{
+      if(c.status!=='pendente') return;
+      const p=pedidos.find(x=>x.id===c.pedidoId); if(!p)return;
+      const quitado=p.pgtoStatus==='pago';
+      const faturado=p.status==='finalizado'||p.status==='enviado';
+      if((c.quando==='quitacao'&&quitado)||(c.quando==='faturamento'&&faturado)){
+        c.status='pronta';
+        alterou=true;
+      }
+    });
+    if(alterou)save();
+  }
+
+  function renderReps(){
+    verificarComissoesProntas();
+    document.getElementById('st-reps').textContent=representantes.length;
+    // Vendas diretas vs representantes
+    const mes=new Date().getMonth(), ano=new Date().getFullYear();
+    const pedsMes=pedidos.filter(p=>{if(!p.data)return false;const d=new Date(p.data+' 00:00');return d.getMonth()===mes&&d.getFullYear()===ano;});
+    const totalFat=pedsMes.reduce((s,p)=>(p.itens||[]).reduce((ss,i)=>ss+Number(i.total||0),0)+s,0);
+    const pedComRep=pedsMes.filter(p=>p.repId);
+    const pedSemRep=pedsMes.filter(p=>!p.repId);
+    const fatRep=pedComRep.reduce((s,p)=>(p.itens||[]).reduce((ss,i)=>ss+Number(i.total||0),0)+s,0);
+    const fatDireto=pedSemRep.reduce((s,p)=>(p.itens||[]).reduce((ss,i)=>ss+Number(i.total||0),0)+s,0);
+    const pctRep=totalFat>0?Math.round(fatRep/totalFat*100):0;
+    const pctDir=totalFat>0?Math.round(fatDireto/totalFat*100):0;
+    const comMes=comissoes.filter(c=>{const p=pedidos.find(x=>x.id===c.pedidoId);if(!p?.data)return false;const d=new Date(p.data+' 00:00');return d.getMonth()===mes&&d.getFullYear()===ano;}).reduce((s,c)=>s+Number(c.valor||0),0);
+    const pctComLucro=totalFat>0?(comMes/totalFat*100).toFixed(1):0;
+    // Ranking de representantes
+    document.getElementById('st-pedidos-rep').textContent=pedComRep.length;
+      const fat=pedsMes.filter(p=>p.repId===r.id).reduce((s,p)=>(p.itens||[]).reduce((ss,i)=>ss+Number(i.total||0),0)+s,0);
+      const com=comissoes.filter(c=>{const p=pedidos.find(x=>x.id===c.pedidoId);return p?.repId===r.id&&p?.data&&new Date(p.data+' 00:00').getMonth()===mes;}).reduce((s,c)=>s+Number(c.valor||0),0);
+      return{nome:r.nome,fat,com};
+    }).filter(r=>r.fat>0).sort((a,b)=>b.fat-a.fat);
+    document.getElementById('vendas-breakdown-content').innerHTML=`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:14px">
+          <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:4px">💼 Venda Direta</div>
+          <div style="font-size:22px;font-weight:800;color:var(--green)">${fmt(fatDireto)}</div>
+          <div style="font-size:12px;color:var(--green);margin-top:3px">${pctDir}% do faturamento · ${pedSemRep.length} pedido(s)</div>
+        </div>
+        <div style="background:var(--purple-light);border-radius:var(--radius-sm);padding:14px">
+          <div style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:4px">🤝 Por Representante</div>
+          <div style="font-size:22px;font-weight:800;color:var(--purple)">${fmt(fatRep)}</div>
+          <div style="font-size:12px;color:var(--purple);margin-top:3px">${pctRep}% do faturamento · ${pedComRep.length} pedido(s)</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;background:var(--orange-light);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px">
+        <span style="font-size:20px">💰</span>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--orange)">Comissões no mês: ${fmt(comMes)}</div>
+        <div style="font-size:12px;color:var(--orange)">Representa ${pctComLucro}% do faturamento bruto com representantes</div></div>
+      </div>
+      ${rankRep.length?`<div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px">🏆 Ranking do mês</div>
+      <div style="display:flex;flex-direction:column;gap:6px">${rankRep.map((r,i)=>`
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+          <span style="font-weight:800;color:var(--text3);width:16px">${i+1}º</span>
+          <span style="font-weight:700;flex:1">${r.nome}</span>
+          <span style="font-weight:800;color:var(--purple)">${fmt(r.fat)}</span>
+          <span style="font-size:11px;color:var(--orange)">Com: ${fmt(r.com)}</span>
+        </div>`).join('')}</div>`:''}`;
+    const comPend=comissoes.filter(c=>c.status==='pendente'||c.status==='pronta').reduce((s,c)=>s+Number(c.valor||0),0);
+    const comPago=comissoes.filter(c=>c.status==='pago').reduce((s,c)=>s+Number(c.valor||0),0);
+    document.getElementById('st-com-pendente').textContent=fmt(comPend);
+    document.getElementById('st-com-pago').textContent=fmt(comPago);
+
+    const grid=document.getElementById('rep-grid');
+    const empty=document.getElementById('empty-reps');
+    if(!representantes.length){grid.innerHTML='';empty.style.display='block';return;}
+    empty.style.display='none';
+
+    grid.innerHTML=representantes.map(r=>{
+      const meusComissoes=comissoes.filter(c=>c.repId===r.id);
+      const pendente=meusComissoes.filter(c=>c.status==='pendente'||c.status==='pronta').reduce((s,c)=>s+Number(c.valor||0),0);
+      const pago=meusComissoes.filter(c=>c.status==='pago').reduce((s,c)=>s+Number(c.valor||0),0);
+      const meusPedidos=pedidos.filter(p=>p.repId===r.id).length;
+      const vendas=pedidos.filter(p=>p.repId===r.id).reduce((s,p)=>(p.itens||[]).reduce((ss,i)=>ss+Number(i.total||0),0)+s,0);
+      const prontas=meusComissoes.filter(c=>c.status==='pronta').length;
+      return `<div class="rep-card">
+        <div class="rep-header">
+          <div class="rep-avatar">${r.nome.charAt(0).toUpperCase()}</div>
+          <div style="flex:1">
+            <div class="rep-nome">${r.nome}</div>
+            <div class="rep-regiao">${r.regiao||'Sem região definida'}</div>
+            <div style="margin-top:4px"><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:${r.status==='ativo'?'var(--green-light)':'var(--red-light)'};color:${r.status==='ativo'?'var(--green)':'var(--red)'}">${r.status==='ativo'?'✅ Ativo':'⏸️ Inativo'}</span></div>
+          </div>
+          <div style="text-align:right;font-size:20px;font-weight:800;color:var(--purple)">${r.comissao||0}%</div>
+        </div>
+        <div class="rep-body">
+          <div class="rep-stats">
+            <div class="rep-stat"><div class="rep-stat-num">${meusPedidos}</div><div class="rep-stat-label">Pedidos</div></div>
+            <div class="rep-stat"><div class="rep-stat-num" style="font-size:13px">R$ ${Number(vendas/1000).toFixed(1)}k</div><div class="rep-stat-label">Vendas</div></div>
+            <div class="rep-stat"><div class="rep-stat-num">${meusComissoes.length}</div><div class="rep-stat-label">Comissões</div></div>
+          </div>
+          ${prontas>0?`<div style="background:var(--orange-light);border:1px solid rgba(234,88,12,.2);border-radius:var(--radius-sm);padding:8px 12px;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--orange)">🔔 ${prontas} comissão(ões) pronta(s) para pagar</div>`:''}
+          <div class="rep-comissao-box">
+            <div>
+              <div class="rep-comissao-label">💰 A pagar</div>
+              <div style="font-size:11px;color:var(--purple);margin-top:2px">Histórico pago: ${fmt(pago)}</div>
+            </div>
+            <div class="rep-comissao-val">${fmt(pendente)}</div>
+          </div>
+          ${r.wpp?`<div style="font-size:12px;color:var(--text2);margin-bottom:10px">📱 ${r.wpp}${r.email?' · '+r.email:''}</div>`:''}
+          <div class="rep-actions">
+            <button class="btn-icon" style="flex:1;text-align:center" onclick="openRep('${r.id}')">✏️ Editar</button>
+            ${pendente>0?`<button class="btn-icon ok" style="flex:1;text-align:center" onclick="pagarComissoes('${r.id}')">💰 Pagar</button>`:''}
+            <button class="btn-icon danger" onclick="delRep('${r.id}')">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function pagarComissoes(repId){
+    const prontas=comissoes.filter(c=>c.repId===repId&&(c.status==='pronta'||c.status==='pendente'));
+    if(!prontas.length){alert('Nenhuma comissão pronta para pagar!');return;}
+    const total=prontas.reduce((s,c)=>s+Number(c.valor||0),0);
+    const rep=representantes.find(r=>r.id===repId);
+    if(!confirm(`Pagar ${fmt(total)} de comissão para ${rep?.nome}?`))return;
+    prontas.forEach(c=>{c.status='pago';c.dataPagamento=new Date().toISOString().split('T')[0];});
+    pagamentos.push({id:'pg_com_'+Date.now(),desc:`Comissão ${rep?.nome}`,cat:'Producao',valor:total,data:new Date().toISOString().split('T')[0],forma:'PIX',origem:'comissao',criadoEm:new Date().toLocaleString('pt-BR')});
+    save();renderReps();
+    alert(`✅ Comissão de ${fmt(total)} paga para ${rep?.nome}!`);
+  }
+
+  function renderComissoes(){
+    verificarComissoesProntas();
+    const tbody=document.getElementById('tbody-com');
+    const empty=document.getElementById('empty-com');
+    const sorted=comissoes.sort((a,b)=>new Date(b.criadoEm)-new Date(a.criadoEm));
+    if(!sorted.length){tbody.innerHTML='';empty.style.display='block';return;}
+    empty.style.display='none';
+    tbody.innerHTML=sorted.map(c=>{
+      const rep=representantes.find(r=>r.id===c.repId);
+      const ped=pedidos.find(p=>p.id===c.pedidoId);
+      const statusBadge=c.status==='pago'?'badge-pago':c.status==='pronta'?'badge-parcial':'badge-pendente';
+      const statusLabel=c.status==='pago'?'✅ Pago':c.status==='pronta'?'🔔 Pronta':ped?.pgtoStatus==='parcial'?'⏳ Parcial':'⏳ Aguardando';
+      return `<tr>
+        <td><div class="name-cell">${rep?rep.nome:'—'}</div><div class="sub-cell">${rep?.comissao||0}% de comissão</div></td>
+        <td style="font-weight:700">${c.pedidoNum||'—'}</td>
+        <td>${c.clienteNome||'—'}</td>
+        <td style="font-weight:700">${fmt(c.valorPedido)}</td>
+        <td style="font-weight:700;color:var(--purple)">${c.pct}%</td>
+        <td style="font-weight:800;color:var(--pink)">${fmt(c.valor)}</td>
+        <td><span class="badge ${ped?.status==='finalizado'?'badge-pago':'badge-pendente'}">${ped?.status||'—'}</span></td>
+        <td><span class="badge ${statusBadge}">${statusLabel}</span></td>
+        <td><div style="display:flex;gap:6px">
+          ${c.status==='pronta'?`<button class="btn-icon ok" onclick="pagarUmaComissao('${c.id}')">💰</button>`:''}
+          <button class="btn-icon danger" onclick="delCom('${c.id}')">🗑️</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function pagarUmaComissao(id){
+    const c=comissoes.find(x=>x.id===id);if(!c)return;
+    const rep=representantes.find(r=>r.id===c.repId);
+    if(!confirm(`Pagar ${fmt(c.valor)} de comissão para ${rep?.nome}?`))return;
+    c.status='pago';c.dataPagamento=new Date().toISOString().split('T')[0];
+    pagamentos.push({id:'pg_com_'+Date.now(),desc:`Comissão ${rep?.nome} — ${c.pedidoNum}`,cat:'Producao',valor:c.valor,data:c.dataPagamento,forma:'PIX',origem:'comissao',criadoEm:new Date().toLocaleString('pt-BR')});
+    save();renderComissoes();renderReps();
+  }
+
+  function delCom(id){if(!confirm('Excluir?'))return;comissoes=comissoes.filter(x=>x.id!==id);save();renderComissoes();}
+
+  function openRep(id=null){
+    editRepId=id;
+    ['r-nome','r-wpp','r-email','r-regiao','r-obs','r-comissao'].forEach(k=>{const el=document.getElementById(k);if(el)el.value='';});
+    document.getElementById('r-status').value='ativo';
+    document.getElementById('r-quando').value='quitacao';
+    document.getElementById('rep-title').textContent=id?'Editar Representante':'Novo Representante';
+    if(id){const r=representantes.find(x=>x.id===id);if(r){['nome','wpp','email','regiao','obs','comissao'].forEach(k=>{const el=document.getElementById('r-'+k);if(el)el.value=r[k]||'';});document.getElementById('r-status').value=r.status||'ativo';document.getElementById('r-quando').value=r.quando||'quitacao';}}
+    document.getElementById('overlay-rep').classList.add('open');
+  }
+  function closeRep(){document.getElementById('overlay-rep').classList.remove('open');editRepId=null;}
+  function salvarRep(){
+    const nome=document.getElementById('r-nome').value.trim();
+    if(!nome){alert('Nome obrigatório!');return;}
+    const data={nome,wpp:document.getElementById('r-wpp').value,email:document.getElementById('r-email').value,regiao:document.getElementById('r-regiao').value,comissao:parseFloat(document.getElementById('r-comissao').value||0),quando:document.getElementById('r-quando').value,status:document.getElementById('r-status').value,obs:document.getElementById('r-obs').value};
+    if(editRepId){const idx=representantes.findIndex(x=>x.id===editRepId);data.id=editRepId;representantes[idx]=data;}
+    else{data.id='rep_'+Date.now();representantes.push(data);}
+    save();renderReps();closeRep();
+  }
+  function delRep(id){if(!confirm('Excluir este representante?'))return;representantes=representantes.filter(x=>x.id!==id);save();renderReps();}
+
+  // Expõe função pra ser chamada do módulo de pedidos
+  window.allhair_gerarComissao=gerarComissao;
+
+  renderReps();
+</script>
+</body>
+</html>

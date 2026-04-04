@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — CRM / Prospecção</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;--pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;--yellow:#f5c400;--yellow-light:#fffbe6;--teal:#00b8c4;--teal-light:#e5fafc;--text:#1a1020;--text2:#6b5f78;--text3:#a090b0;--red:#dc4a3d;--red-light:#fdecea;--green:#16a34a;--green-light:#dcfce7;--orange:#ea580c;--orange-light:#fff1e6;--blue:#2563eb;--blue-light:#eff6ff;--shadow-sm:0 1px 3px rgba(120,0,80,0.07);--shadow-lg:0 20px 48px rgba(120,0,80,0.15);--radius:14px;--radius-sm:9px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+  .nav-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;overflow-x:auto;}
+  .nav-item{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .nav-item:hover{color:rgba(255,255,255,0.8);}
+  .nav-item.active{color:#fff;border-bottom-color:var(--pink);}
+  .tabs-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:2px;overflow-x:auto;}
+  .tab{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--pink);border-bottom-color:var(--pink);}
+  .tab-count{background:var(--bg);color:var(--text2);font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;}
+  .tab.active .tab-count{background:var(--pink-light);color:var(--pink);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  main{padding:24px 28px;max-width:1400px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .spacer{flex:1;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 20px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-cancel{background:var(--white);border:1.5px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:9px 18px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+  .btn-icon{background:var(--bg);border:1px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:6px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .btn-icon:hover{border-color:var(--pink);color:var(--pink);background:var(--white);}
+  .btn-icon.ok{border-color:var(--green);color:var(--green);background:var(--green-light);}
+  .btn-icon.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-light);}
+
+  /* KPIs */
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
+  .kpi{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .kpi.k1::before{background:linear-gradient(90deg,var(--blue),var(--purple));}
+  .kpi.k2::before{background:linear-gradient(90deg,var(--yellow),var(--orange));}
+  .kpi.k3::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+  .kpi.k4::before{background:linear-gradient(90deg,var(--green),var(--teal));}
+  .kpi.k5::before{background:linear-gradient(90deg,var(--red),var(--orange));}
+  .kpi-val{font-size:26px;font-weight:800;letter-spacing:-1px;margin-bottom:4px;}
+  .kpi-label{font-size:11px;font-weight:600;color:var(--text2);}
+  .kpi-sub{font-size:11px;color:var(--text3);margin-top:3px;}
+
+  /* FUNIL KANBAN */
+  .funil{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .funil-col{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  .funil-header{padding:12px 14px;font-size:12px;font-weight:800;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+  .funil-count{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+  .funil-cards{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:80px;}
+  .lead-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;transition:all .15s;}
+  .lead-card:hover{border-color:var(--pink);background:var(--white);}
+  .lead-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:5px;}
+  .lead-nome{font-size:12px;font-weight:800;line-height:1.3;}
+  .lead-tipo{font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;}
+  .lead-info{font-size:11px;color:var(--text2);margin-bottom:5px;}
+  .lead-footer{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--text3);}
+  .lead-dias{font-weight:700;}
+  .lead-dias.ok{color:var(--green);}
+  .lead-dias.warn{color:var(--orange);}
+  .lead-dias.bad{color:var(--red);}
+  .lead-resp{display:flex;align-items:center;gap:3px;}
+  .resp-dot{width:12px;height:12px;border-radius:50%;font-size:7px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;}
+
+  /* ALERTAS */
+  .alerta-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);margin-bottom:6px;font-size:12px;font-weight:600;}
+  .alerta-red{background:var(--red-light);color:var(--red);border-left:3px solid var(--red);}
+  .alerta-orange{background:var(--orange-light);color:var(--orange);border-left:3px solid var(--orange);}
+
+  /* INDICADORES */
+  .ind-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px;}
+  .ind-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);}
+  .ind-title{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;}
+  .ind-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;}
+  .ind-row:last-child{border-bottom:none;}
+  .ind-label{color:var(--text2);font-weight:600;}
+  .ind-val{font-weight:800;}
+  .bar-ind{background:var(--bg);border-radius:20px;height:5px;overflow:hidden;margin-top:4px;}
+  .bar-ind-fill{height:100%;border-radius:20px;}
+
+  /* MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(15,5,30,0.6);backdrop-filter:blur(4px);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--white);border:1px solid var(--border);border-radius:16px;width:100%;max-width:620px;animation:slideUp .2s ease;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;}
+  @keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .modal-header{padding:18px 24px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:10;}
+  .modal-header h2{font-size:17px;font-weight:800;}
+  .close-btn{width:30px;height:30px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);cursor:pointer;flex-shrink:0;margin-left:12px;}
+  .close-btn:hover{background:var(--red-light);border-color:var(--red);color:var(--red);}
+  .modal-body{padding:20px 24px;}
+  .section-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin:16px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--pink-light);}
+  .section-label:first-child{margin-top:0;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-full{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:4px;}
+  .field label{font-size:11px;font-weight:600;color:var(--text2);}
+  .field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:8px 12px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:500;outline:none;transition:all .15s;width:100%;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);background:var(--white);box-shadow:0 0 0 3px rgba(232,25,122,0.08);}
+  .field textarea{resize:vertical;min-height:60px;}
+  .modal-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);}
+
+  /* CONTATOS */
+  .contato-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);margin-bottom:6px;}
+  .contato-data{font-size:10px;font-weight:700;color:var(--text3);white-space:nowrap;}
+  .contato-txt{font-size:12px;flex:1;}
+  .contato-tipo-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;white-space:nowrap;}
+
+  .empty{padding:32px;text-align:center;color:var(--text3);font-size:12px;}
+  @media(max-width:1100px){.funil{grid-template-columns:repeat(3,1fr);}.kpi-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:700px){
+    main{padding:16px;}
+    header,.nav-bar,.tabs-bar{padding-left:16px;padding-right:16px;}
+    .funil{grid-template-columns:1fr 1fr;}
+    .kpi-grid{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:1fr;}
+    .ind-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s&&window.location.pathname.indexOf("login")===-1&&window.location.pathname.indexOf("backup")===-1){window.location.href="login.html";}})();</script>
+<script src="acesso.js"></script>
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar">
+  <a class="nav-item" href="dashboard.html">🏠 Início</a>
+  <a class="nav-item" href="pedidos.html">📋 Pedidos</a>
+  <a class="nav-item" href="clientes.html">👥 Clientes</a>
+  <a class="nav-item active" href="crm.html">🎯 CRM</a>
+  <a class="nav-item" href="representantes.html">🤝 Reps</a>
+  <a class="nav-item" href="financeiro.html">💰 Financeiro</a>
+  <a class="nav-item" href="configuracoes.html">⚙️ Config</a>
+</div>
+<div class="tabs-bar">
+  <div class="tab active" onclick="switchTab('funil')">🎯 Funil <span class="tab-count" id="tc-funil">0</span></div>
+  <div class="tab" onclick="switchTab('alertas')">🚨 Alertas <span class="tab-count" id="tc-alertas">0</span></div>
+  <div class="tab" onclick="switchTab('indicadores')">📊 Indicadores</div>
+  <div class="tab" onclick="switchTab('perdidos')">❌ Perdidos <span class="tab-count" id="tc-perd">0</span></div>
+</div>
+
+<!-- FUNIL -->
+<div class="tab-content active" id="tab-funil">
+<main>
+  <div class="topbar">
+    <div class="page-title">Funil de Prospecção</div>
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="openLead()">+ Novo Lead</button>
+  </div>
+  <div class="kpi-grid" id="kpi-grid"></div>
+  <div class="funil" id="funil-board"></div>
+</main>
+</div>
+
+<!-- ALERTAS -->
+<div class="tab-content" id="tab-alertas">
+<main>
+  <div class="topbar"><div class="page-title">🚨 Leads Precisando de Atenção</div></div>
+  <div id="alertas-wrap"></div>
+  <div id="empty-alertas" class="empty" style="display:none">✅ Nenhum lead atrasado ou sem contato.</div>
+</main>
+</div>
+
+<!-- INDICADORES -->
+<div class="tab-content" id="tab-indicadores">
+<main>
+  <div class="topbar"><div class="page-title">📊 Indicadores de Prospecção</div></div>
+  <div class="ind-grid" id="ind-grid"></div>
+</main>
+</div>
+
+<!-- PERDIDOS -->
+<div class="tab-content" id="tab-perdidos">
+<main>
+  <div class="topbar"><div class="page-title">❌ Leads Perdidos</div></div>
+  <div id="perdidos-wrap"></div>
+  <div id="empty-perdidos" class="empty" style="display:none">Nenhum lead perdido registrado.</div>
+</main>
+</div>
+
+<!-- MODAL LEAD -->
+<div class="overlay" id="overlay-lead" onclick="if(event.target.id==='overlay-lead')closeLead()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="lead-title">Novo Lead</h2><button class="close-btn" onclick="closeLead()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">🏢 Empresa</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Nome da empresa *</label><input type="text" id="l-nome" placeholder="Ex: Salão Beleza Fina"></div>
+        <div class="field"><label>Tipo de negócio *</label>
+          <select id="l-tipo">
+            <option value="cosmeticos">🏪 Loja de cosméticos</option>
+            <option value="utilidades">🏬 Loja de utilidades</option>
+            <option value="representacao">🤝 Empresa de representação</option>
+            <option value="salao">💈 Salão de beleza</option>
+            <option value="atacado">🛒 Atacado / Distribuidora</option>
+            <option value="ecommerce">🌐 E-commerce</option>
+            <option value="industria">🏭 Indústria</option>
+            <option value="outro">📦 Outro</option>
+          </select>
+        </div>
+        <div class="field"><label>Canal de origem</label>
+          <select id="l-canal">
+            <option value="ativo">📣 Prospecção ativa</option>
+            <option value="indicacao">🤝 Indicação</option>
+            <option value="representante">👔 Representante externo</option>
+            <option value="rede_social">📱 Rede social</option>
+            <option value="inbound">📞 Cliente veio por conta</option>
+          </select>
+        </div>
+        <div class="field"><label>Cidade / Estado</label><input type="text" id="l-cidade" placeholder="Ex: São Paulo / SP"></div>
+        <div class="field"><label>Contato (nome)</label><input type="text" id="l-contato" placeholder="Ex: Maria, responsável"></div>
+        <div class="field"><label>WhatsApp / Telefone</label><input type="text" id="l-wpp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+      </div>
+      <div class="section-label">🎯 Prospecção</div>
+      <div class="form-grid">
+        <div class="field"><label>Responsável *</label>
+          <select id="l-resp"><option value="">— Selecionar —</option></select>
+        </div>
+        <div class="field"><label>Etapa atual</label>
+          <select id="l-etapa">
+            <option value="prospeccao">🎯 Prospecção</option>
+            <option value="abordagem">📞 Abordagem</option>
+            <option value="amostra">📦 Amostra Enviada</option>
+            <option value="negociacao">💬 Negociação</option>
+          </select>
+        </div>
+        <div class="field"><label>Data do primeiro contato</label><input type="date" id="l-data"></div>
+        <div class="field"><label>Próximo follow-up</label><input type="date" id="l-followup"></div>
+        <div class="field form-full"><label>Observações iniciais</label>
+          <textarea id="l-obs" placeholder="Potencial estimado, produto de interesse, observações..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div style="font-size:11px;color:var(--text3)" id="l-aviso-cliente"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-cancel" onclick="closeLead()">Cancelar</button>
+        <button class="btn-primary" onclick="salvarLead()">Salvar Lead</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALHE -->
+<div class="overlay" id="overlay-det" onclick="if(event.target.id==='overlay-det')closeDet()">
+  <div class="modal">
+    <div class="modal-header">
+      <div><h2 id="det-nome"></h2><div id="det-badges" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"></div></div>
+      <button class="close-btn" onclick="closeDet()">×</button>
+    </div>
+    <div class="modal-body" id="det-body"></div>
+    <div class="modal-footer" id="det-footer"></div>
+  </div>
+</div>
+
+<script>
+  let leads    = JSON.parse(localStorage.getItem('allhair_leads')    || '[]');
+  let clientes = JSON.parse(localStorage.getItem('allhair_clientes') || '[]');
+  let socios   = JSON.parse(localStorage.getItem('allhair_socios')   || '[]');
+  let editId   = null;
+
+  const ETAPAS = [
+    {id:'prospeccao', label:'🎯 Prospecção',    cor:'var(--blue)',   bg:'var(--blue-light)'},
+    {id:'abordagem',  label:'📞 Abordagem',     cor:'var(--yellow)', bg:'var(--yellow-light)'},
+    {id:'amostra',    label:'📦 Amostra',       cor:'var(--purple)', bg:'var(--purple-light)'},
+    {id:'negociacao', label:'💬 Negociação',    cor:'var(--orange)', bg:'var(--orange-light)'},
+    {id:'fechado',    label:'✅ Fechado',        cor:'var(--green)',  bg:'var(--green-light)'},
+  ];
+
+  const TIPO_LABEL = {cosmeticos:'💄 Cosméticos',utilidades:'🏬 Utilidades',representacao:'🤝 Representação',salao:'💈 Salão',atacado:'🛒 Atacado',ecommerce:'🌐 E-commerce',industria:'🏭 Indústria',outro:'📦 Outro'};
+  const CANAL_LABEL= {ativo:'📣 Prospecção ativa',indicacao:'🤝 Indicação',representante:'👔 Representante',rede_social:'📱 Rede social',inbound:'📞 Inbound'};
+  const MOTIVO_PERDA=['💰 Preço alto','🏭 Concorrência','😐 Sem interesse','📦 Produto não adequado','🔇 Sem retorno','📍 Região não atendida','Outro'];
+
+  function save(){ localStorage.setItem('allhair_leads', JSON.stringify(leads)); }
+  function maskPhone(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length<=10)v=v.replace(/^(\d{2})(\d{4})(\d)/,'($1) $2-$3');else v=v.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3');el.value=v;}
+
+  const hoje = new Date();
+  const hojeStr = hoje.toISOString().split('T')[0];
+  function diasDesde(dt){if(!dt)return 999;return Math.ceil((new Date()-new Date(dt+' 00:00'))/(1000*60*60*24));}
+  function diasAte(dt){if(!dt)return 999;return Math.ceil((new Date(dt+' 00:00')-new Date())/(1000*60*60*24));}
+
+  function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    const tabs=['funil','alertas','indicadores','perdidos'];
+    document.querySelectorAll('.tab')[tabs.indexOf(tab)].classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    render();
+  }
+
+  function respCor(resp){
+    const cols={caio:'#7c3aed',gabriel:'#e8197a',andre:'#2563eb',felipe:'#16a34a'};
+    const s=socios.find(x=>x.nome.toLowerCase()===resp?.toLowerCase());
+    return s?.cor||cols[resp?.toLowerCase()]||'#a090b0';
+  }
+
+  function render(){
+    renderKPIs();
+    renderFunil();
+    renderAlertas();
+    renderIndicadores();
+    renderPerdidos();
+  }
+
+  function renderKPIs(){
+    const ativos=leads.filter(l=>!['fechado','perdido'].includes(l.etapa));
+    const fechados=leads.filter(l=>l.etapa==='fechado');
+    const perdidos=leads.filter(l=>l.etapa==='perdido');
+    const total=ativos.length+fechados.length+perdidos.length;
+    const conversao=total>0?Math.round(fechados.length/total*100):0;
+    const followUpHoje=ativos.filter(l=>l.followup&&diasAte(l.followup)<=0).length;
+    const alertas=ativos.filter(l=>diasDesde(l.ultimoContato||l.data)>7).length;
+    document.getElementById('tc-funil').textContent=ativos.length;
+    document.getElementById('tc-alertas').textContent=alertas+followUpHoje;
+    document.getElementById('tc-perd').textContent=perdidos.length;
+    document.getElementById('kpi-grid').innerHTML=`
+      <div class="kpi k1"><div class="kpi-val">${ativos.length}</div><div class="kpi-label">🎯 Leads ativos</div></div>
+      <div class="kpi k2"><div class="kpi-val">${followUpHoje}</div><div class="kpi-label">📅 Follow-up hoje</div></div>
+      <div class="kpi k3"><div class="kpi-val">${conversao}%</div><div class="kpi-label">✅ Taxa de conversão</div><div class="kpi-sub">${fechados.length} fechados</div></div>
+      <div class="kpi k4"><div class="kpi-val">${fechados.length}</div><div class="kpi-label">✅ Fechados total</div></div>
+      <div class="kpi k5"><div class="kpi-val">${alertas}</div><div class="kpi-label">⚠️ Sem contato +7d</div></div>`;
+  }
+
+  function renderFunil(){
+    const board=document.getElementById('funil-board');
+    board.innerHTML=ETAPAS.filter(e=>e.id!=='fechado').map(etapa=>{
+      const cards=leads.filter(l=>l.etapa===etapa.id);
+      return `<div class="funil-col">
+        <div class="funil-header" style="color:${etapa.cor}">
+          ${etapa.label}
+          <span class="funil-count" style="background:${etapa.bg};color:${etapa.cor}">${cards.length}</span>
+        </div>
+        <div class="funil-cards">
+          ${cards.map(l=>leadCardHtml(l)).join('')}
+          ${!cards.length?`<div class="empty">Nenhum</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function leadCardHtml(l){
+    const dias=diasDesde(l.ultimoContato||l.data);
+    const diaClass=dias>14?'bad':dias>7?'warn':'ok';
+    const fuUp=l.followup?diasAte(l.followup):null;
+    return `<div class="lead-card" onclick="openDet('${l.id}')">
+      <div class="lead-card-top">
+        <div class="lead-nome">${l.nome}</div>
+        <span class="lead-tipo" style="background:var(--bg);color:var(--text2);border:1px solid var(--border)">${(TIPO_LABEL[l.tipo]||'').split(' ').slice(0,2).join(' ')}</span>
+      </div>
+      <div class="lead-info">${l.cidade||''}${l.contato?' · '+l.contato:''}</div>
+      ${fuUp!==null?`<div style="font-size:10px;font-weight:700;color:${fuUp<=0?'var(--red)':fuUp<=2?'var(--orange)':'var(--text3)'};margin-bottom:4px">📅 Follow-up: ${fuUp<=0?'Hoje/Atrasado':fuUp===1?'Amanhã':l.followup}</div>`:''}
+      <div class="lead-footer">
+        <span class="lead-dias ${diaClass}">${dias===0?'Hoje':dias+'d sem contato'}</span>
+        <div class="lead-resp"><div class="resp-dot" style="background:${respCor(l.resp)}">${(l.resp||'?').charAt(0).toUpperCase()}</div><span style="font-size:10px">${l.resp||'—'}</span></div>
+      </div>
+    </div>`;
+  }
+
+  function renderAlertas(){
+    const ativos=leads.filter(l=>!['fechado','perdido'].includes(l.etapa));
+    const semContato=ativos.filter(l=>diasDesde(l.ultimoContato||l.data)>7).sort((a,b)=>diasDesde(b.ultimoContato||b.data)-diasDesde(a.ultimoContato||a.data));
+    const fuUp=ativos.filter(l=>l.followup&&diasAte(l.followup)<=1).sort((a,b)=>new Date(a.followup)-new Date(b.followup));
+    const el=document.getElementById('alertas-wrap');
+    const empty=document.getElementById('empty-alertas');
+    if(!semContato.length&&!fuUp.length){el.innerHTML='';empty.style.display='block';return;}
+    empty.style.display='none';
+    let html='';
+    if(fuUp.length){
+      html+=`<div style="font-size:13px;font-weight:800;margin-bottom:10px">📅 Follow-up pendente</div>`;
+      html+=fuUp.map(l=>`<div class="alerta-row alerta-orange" style="cursor:pointer" onclick="openDet('${l.id}')">
+        <div style="flex:1"><strong>${l.nome}</strong> — ${l.cidade||''} · ${ETAPAS.find(e=>e.id===l.etapa)?.label||''}<br>
+        <span style="font-size:11px">Follow-up: ${l.followup?new Date(l.followup+' 00:00').toLocaleDateString('pt-BR'):'—'} · Resp: ${l.resp||'—'}</span></div>
+        <button class="btn-icon" onclick="event.stopPropagation();registrarContato('${l.id}')">📞 Registrar</button>
+      </div>`).join('');
+    }
+    if(semContato.length){
+      html+=`<div style="font-size:13px;font-weight:800;margin:14px 0 10px">⚠️ Sem contato há mais de 7 dias</div>`;
+      html+=semContato.map(l=>`<div class="alerta-row alerta-red" style="cursor:pointer" onclick="openDet('${l.id}')">
+        <div style="flex:1"><strong>${l.nome}</strong> — ${ETAPAS.find(e=>e.id===l.etapa)?.label||''}<br>
+        <span style="font-size:11px">Último contato: ${diasDesde(l.ultimoContato||l.data)} dias atrás · Resp: ${l.resp||'—'}</span></div>
+        <button class="btn-icon" onclick="event.stopPropagation();registrarContato('${l.id}')">📞 Registrar</button>
+      </div>`).join('');
+    }
+    el.innerHTML=html;
+  }
+
+  function renderIndicadores(){
+    const total=leads.length;
+    const fechados=leads.filter(l=>l.etapa==='fechado');
+    const perdidos=leads.filter(l=>l.etapa==='perdido');
+    const ativos=leads.filter(l=>!['fechado','perdido'].includes(l.etapa));
+
+    // Por tipo de negócio
+    const porTipo={};
+    leads.forEach(l=>{if(!porTipo[l.tipo])porTipo[l.tipo]={total:0,fechados:0};porTipo[l.tipo].total++;if(l.etapa==='fechado')porTipo[l.tipo].fechados++;});
+
+    // Por canal
+    const porCanal={};
+    leads.forEach(l=>{if(!porCanal[l.canal])porCanal[l.canal]={total:0,fechados:0};porCanal[l.canal].total++;if(l.etapa==='fechado')porCanal[l.canal].fechados++;});
+
+    // Por responsável
+    const porResp={};
+    leads.forEach(l=>{const r=l.resp||'?';if(!porResp[r])porResp[r]={total:0,fechados:0};porResp[r].total++;if(l.etapa==='fechado')porResp[r].fechados++;});
+
+    // Motivos de perda
+    const porMotivo={};
+    perdidos.forEach(l=>{const m=l.motivoPerda||'Não informado';if(!porMotivo[m])porMotivo[m]=0;porMotivo[m]++;});
+
+    // Tempo médio de fechamento
+    const tempos=fechados.filter(l=>l.data&&l.dataFechamento).map(l=>diasDesde(l.data)-(diasDesde(l.dataFechamento)||0));
+    const tempoMedio=tempos.length?Math.round(tempos.reduce((s,t)=>s+Math.abs(t),0)/tempos.length):0;
+
+    document.getElementById('ind-grid').innerHTML=`
+      <div class="ind-card">
+        <div class="ind-title">🏢 Conversão por Tipo de Negócio</div>
+        ${Object.entries(porTipo).sort((a,b)=>b[1].total-a[1].total).map(([tipo,d])=>{
+          const pct=d.total>0?Math.round(d.fechados/d.total*100):0;
+          return `<div class="ind-row">
+            <span class="ind-label">${TIPO_LABEL[tipo]||tipo}</span>
+            <div style="text-align:right"><span class="ind-val">${pct}%</span><div style="font-size:10px;color:var(--text3)">${d.fechados}/${d.total}</div></div>
+          </div>
+          <div class="bar-ind"><div class="bar-ind-fill" style="width:${pct}%;background:var(--purple)"></div></div>`;
+        }).join('')||'<div style="font-size:12px;color:var(--text3)">Sem dados</div>'}
+      </div>
+      <div class="ind-card">
+        <div class="ind-title">📣 Conversão por Canal</div>
+        ${Object.entries(porCanal).sort((a,b)=>b[1].total-a[1].total).map(([canal,d])=>{
+          const pct=d.total>0?Math.round(d.fechados/d.total*100):0;
+          return `<div class="ind-row">
+            <span class="ind-label">${CANAL_LABEL[canal]||canal}</span>
+            <div style="text-align:right"><span class="ind-val">${pct}%</span><div style="font-size:10px;color:var(--text3)">${d.fechados}/${d.total}</div></div>
+          </div>
+          <div class="bar-ind"><div class="bar-ind-fill" style="width:${pct}%;background:var(--pink)"></div></div>`;
+        }).join('')||'<div style="font-size:12px;color:var(--text3)">Sem dados</div>'}
+      </div>
+      <div class="ind-card">
+        <div class="ind-title">👤 Por Responsável</div>
+        ${Object.entries(porResp).sort((a,b)=>b[1].fechados-a[1].fechados).map(([resp,d])=>{
+          const pct=d.total>0?Math.round(d.fechados/d.total*100):0;
+          return `<div class="ind-row">
+            <span class="ind-label" style="display:flex;align-items:center;gap:5px"><span class="resp-dot" style="background:${respCor(resp)}">${resp.charAt(0).toUpperCase()}</span>${resp}</span>
+            <div style="text-align:right"><span class="ind-val">${pct}%</span><div style="font-size:10px;color:var(--text3)">${d.fechados}/${d.total}</div></div>
+          </div>
+          <div class="bar-ind"><div class="bar-ind-fill" style="width:${pct}%;background:${respCor(resp)}"></div></div>`;
+        }).join('')||'<div style="font-size:12px;color:var(--text3)">Sem dados</div>'}
+        <div class="ind-row" style="margin-top:8px"><span class="ind-label">⏱️ Tempo médio fechamento</span><span class="ind-val">${tempoMedio} dias</span></div>
+        <div class="ind-row"><span class="ind-label">❌ Motivo perda mais comum</span><span class="ind-val" style="font-size:11px">${Object.entries(porMotivo).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—'}</span></div>
+      </div>`;
+  }
+
+  function renderPerdidos(){
+    const p=leads.filter(l=>l.etapa==='perdido').sort((a,b)=>new Date(b.criadoEm)-new Date(a.criadoEm));
+    const el=document.getElementById('perdidos-wrap');
+    const empty=document.getElementById('empty-perdidos');
+    if(!p.length){el.innerHTML='';empty.style.display='block';return;}
+    empty.style.display='none';
+    el.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px">${p.map(l=>`
+      <div style="background:var(--white);border:1px solid var(--red-light);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px">
+        <span style="font-size:20px">❌</span>
+        <div style="flex:1">
+          <div style="font-weight:800">${l.nome}</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:2px">${TIPO_LABEL[l.tipo]||''} · ${CANAL_LABEL[l.canal]||''} · Resp: ${l.resp||'—'}</div>
+          ${l.motivoPerda?`<div style="font-size:11px;color:var(--red);margin-top:3px;font-weight:700">Motivo: ${l.motivoPerda}</div>`:''}
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn-icon ok" onclick="reabrirLead('${l.id}')">↩️ Reabrir</button>
+          <button class="btn-icon danger" onclick="delLead('${l.id}')">🗑️</button>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  // ===== MODAL LEAD =====
+  function openLead(id=null){
+    editId=id;
+    document.getElementById('lead-title').textContent=id?'Editar Lead':'Novo Lead';
+    ['l-nome','l-cidade','l-contato','l-wpp','l-obs'].forEach(k=>{document.getElementById(k).value='';});
+    document.getElementById('l-tipo').value='cosmeticos';
+    document.getElementById('l-canal').value='ativo';
+    document.getElementById('l-etapa').value='prospeccao';
+    document.getElementById('l-data').value=hojeStr;
+    document.getElementById('l-followup').value='';
+    document.getElementById('l-aviso-cliente').textContent='';
+    // Popula responsáveis
+    const sel=document.getElementById('l-resp');
+    sel.innerHTML='<option value="">— Selecionar —</option>';
+    const resps=socios.length?socios:[{nome:'Caio'},{nome:'Gabriel'},{nome:'André'},{nome:'Felipe'}];
+    resps.forEach(s=>{const o=document.createElement('option');o.value=s.nome.toLowerCase();o.textContent=s.nome;sel.appendChild(o);});
+    if(id){
+      const l=leads.find(x=>x.id===id);
+      if(l){
+        document.getElementById('l-nome').value=l.nome||'';
+        document.getElementById('l-tipo').value=l.tipo||'cosmeticos';
+        document.getElementById('l-canal').value=l.canal||'ativo';
+        document.getElementById('l-cidade').value=l.cidade||'';
+        document.getElementById('l-contato').value=l.contato||'';
+        document.getElementById('l-wpp').value=l.wpp||'';
+        document.getElementById('l-etapa').value=l.etapa||'prospeccao';
+        document.getElementById('l-data').value=l.data||hojeStr;
+        document.getElementById('l-followup').value=l.followup||'';
+        document.getElementById('l-obs').value=l.obs||'';
+        sel.value=l.resp||'';
+      }
+    }
+    // Alerta de duplicata
+    document.getElementById('l-nome').addEventListener('input',checkDuplicata);
+    document.getElementById('overlay-lead').classList.add('open');
+  }
+  function closeLead(){document.getElementById('overlay-lead').classList.remove('open');editId=null;}
+
+  function checkDuplicata(){
+    const nome=document.getElementById('l-nome').value.trim().toLowerCase();
+    const aviso=document.getElementById('l-aviso-cliente');
+    if(!nome){aviso.textContent='';return;}
+    const jaCliente=clientes.find(c=>c.nome?.toLowerCase().includes(nome)||nome.includes(c.nome?.toLowerCase()||'x'));
+    const jaLead=leads.find(l=>l.id!==editId&&l.nome?.toLowerCase().includes(nome));
+    if(jaCliente) aviso.textContent='⚠️ Esta empresa já é cliente ativo!';
+    else if(jaLead) aviso.textContent='⚠️ Já existe um lead com este nome.';
+    else aviso.textContent='';
+  }
+
+  function salvarLead(){
+    const nome=document.getElementById('l-nome').value.trim();
+    if(!nome){alert('Nome obrigatório!');return;}
+    const data={
+      nome, tipo:document.getElementById('l-tipo').value,
+      canal:document.getElementById('l-canal').value,
+      cidade:document.getElementById('l-cidade').value,
+      contato:document.getElementById('l-contato').value,
+      wpp:document.getElementById('l-wpp').value,
+      resp:document.getElementById('l-resp').value,
+      etapa:document.getElementById('l-etapa').value,
+      data:document.getElementById('l-data').value,
+      followup:document.getElementById('l-followup').value,
+      obs:document.getElementById('l-obs').value,
+      ultimoContato:document.getElementById('l-data').value,
+      historico:[{data:document.getElementById('l-data').value,tipo:'Abertura',texto:document.getElementById('l-obs').value||'Lead criado'}],
+    };
+    if(editId){const idx=leads.findIndex(x=>x.id===editId);data.id=editId;data.historico=leads[idx].historico||data.historico;leads[idx]=data;}
+    else{data.id='ld_'+Date.now();data.criadoEm=new Date().toLocaleString('pt-BR');leads.push(data);}
+    save();render();closeLead();
+  }
+
+  // ===== DETALHE =====
+  function openDet(id){
+    const l=leads.find(x=>x.id===id);if(!l)return;
+    document.getElementById('det-nome').textContent=l.nome;
+    const etapa=ETAPAS.find(e=>e.id===l.etapa);
+    document.getElementById('det-badges').innerHTML=`
+      <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:${etapa?.bg||'var(--bg)'};color:${etapa?.cor||'var(--text2)'}">${etapa?.label||l.etapa}</span>
+      <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--border)">${TIPO_LABEL[l.tipo]||l.tipo}</span>
+      <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--border)">${CANAL_LABEL[l.canal]||l.canal}</span>`;
+    document.getElementById('det-body').innerHTML=`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px"><div style="color:var(--text2);font-weight:600">📍 Cidade</div><div style="font-weight:700">${l.cidade||'—'}</div></div>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px"><div style="color:var(--text2);font-weight:600">👤 Contato</div><div style="font-weight:700">${l.contato||'—'}</div></div>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px"><div style="color:var(--text2);font-weight:600">📱 WhatsApp</div><div style="font-weight:700">${l.wpp||'—'}</div></div>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px"><div style="color:var(--text2);font-weight:600">👷 Responsável</div><div style="font-weight:700;display:flex;align-items:center;gap:5px"><div class="resp-dot" style="background:${respCor(l.resp)}">${(l.resp||'?').charAt(0).toUpperCase()}</div>${l.resp||'—'}</div></div>
+        ${l.followup?`<div style="background:${diasAte(l.followup)<=0?'var(--red-light)':'var(--yellow-light)'};border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;grid-column:1/-1"><div style="color:var(--text2);font-weight:600">📅 Próximo follow-up</div><div style="font-weight:700;color:${diasAte(l.followup)<=0?'var(--red)':'#92400e'}">${new Date(l.followup+' 00:00').toLocaleDateString('pt-BR')} ${diasAte(l.followup)<=0?'(ATRASADO)':''}</div></div>`:''}
+      </div>
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:8px">Avançar para</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+        ${ETAPAS.filter(e=>e.id!==l.etapa&&e.id!=='fechado').map(e=>`<button class="btn-icon" onclick="mudarEtapa('${l.id}','${e.id}')" style="border-color:${e.cor};color:${e.cor}">${e.label}</button>`).join('')}
+        <button class="btn-icon ok" onclick="fecharLead('${l.id}')">✅ Fechar como Cliente</button>
+      </div>
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--pink);margin-bottom:8px">📞 Registrar Contato</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <select id="det-tipo-contato" style="background:var(--bg);border:1.5px solid var(--border2);padding:8px;border-radius:var(--radius-sm);font-family:inherit;font-size:12px;outline:none;flex:1">
+          <option value="Ligação">📞 Ligação</option><option value="WhatsApp">💬 WhatsApp</option>
+          <option value="Visita">🏢 Visita</option><option value="Email">📧 Email</option>
+          <option value="Amostra enviada">📦 Amostra enviada</option>
+        </select>
+        <input type="date" id="det-followup" value="${new Date(Date.now()+7*86400000).toISOString().split('T')[0]}" style="background:var(--bg);border:1.5px solid var(--border2);padding:8px;border-radius:var(--radius-sm);font-family:inherit;font-size:12px;outline:none;">
+      </div>
+      <textarea id="det-contato-txt" placeholder="O que aconteceu? O que ficou combinado?" rows="2" style="width:100%;background:var(--bg);border:1.5px solid var(--border2);padding:8px 12px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;outline:none;resize:vertical;margin-bottom:10px"></textarea>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="salvarContato('${l.id}')">💬 Registrar Contato</button>
+      <div style="margin-top:16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:8px">Histórico</div>
+      <div style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px">
+        ${(l.historico||[]).slice().reverse().map(h=>`<div class="contato-row">
+          <span class="contato-data">${h.data?new Date(h.data+' 00:00').toLocaleDateString('pt-BR'):'—'}</span>
+          <span class="contato-tipo-badge" style="background:var(--bg);border:1px solid var(--border)">${h.tipo}</span>
+          <span class="contato-txt">${h.texto}</span>
+        </div>`).join('')}
+      </div>`;
+    document.getElementById('det-footer').innerHTML=`
+      <div style="display:flex;gap:6px">
+        <button class="btn-icon danger" onclick="marcarPerdido('${l.id}')">❌ Perdido</button>
+        <button class="btn-icon" onclick="closeDet();openLead('${l.id}')">✏️ Editar</button>
+      </div>
+      <button class="btn-cancel" onclick="closeDet()">Fechar</button>`;
+    document.getElementById('overlay-det').classList.add('open');
+  }
+  function closeDet(){document.getElementById('overlay-det').classList.remove('open');}
+
+  function salvarContato(id){
+    const l=leads.find(x=>x.id===id);if(!l)return;
+    const tipo=document.getElementById('det-tipo-contato').value;
+    const txt=document.getElementById('det-contato-txt').value.trim();
+    const fuUp=document.getElementById('det-followup').value;
+    if(!txt){alert('Descreva o contato!');return;}
+    if(!l.historico)l.historico=[];
+    l.historico.push({data:hojeStr,tipo,texto:txt});
+    l.ultimoContato=hojeStr;
+    if(fuUp)l.followup=fuUp;
+    save();closeDet();openDet(id);render();
+  }
+
+  function mudarEtapa(id,etapa){
+    const l=leads.find(x=>x.id===id);if(!l)return;
+    l.etapa=etapa;
+    if(!l.historico)l.historico=[];
+    l.historico.push({data:hojeStr,tipo:'Etapa',texto:`Avançou para: ${ETAPAS.find(e=>e.id===etapa)?.label||etapa}`});
+    save();closeDet();render();
+  }
+
+  function fecharLead(id){
+    const l=leads.find(x=>x.id===id);if(!l)return;
+    if(!confirm(`Fechar ${l.nome} como cliente?\nEle será adicionado na lista de Clientes.`))return;
+    l.etapa='fechado';l.dataFechamento=hojeStr;
+    // Adiciona aos clientes automaticamente
+    const novoCli={id:'cli_'+Date.now(),nome:l.nome,telefone:l.wpp,cidade:l.cidade,responsavel:l.resp,status:'ativo',criadoEm:new Date().toLocaleString('pt-BR'),origemCRM:true};
+    clientes.push(novoCli);
+    localStorage.setItem('allhair_clientes',JSON.stringify(clientes));
+    if(!l.historico)l.historico=[];
+    l.historico.push({data:hojeStr,tipo:'Fechamento',texto:'Lead convertido em cliente!'});
+    save();closeDet();render();
+    alert(`🎉 ${l.nome} adicionado como cliente!`);
+  }
+
+  function marcarPerdido(id){
+    const motivo=prompt(`Motivo da perda de ${leads.find(x=>x.id===id)?.nome}?\n\n${MOTIVO_PERDA.map((m,i)=>`${i+1}. ${m}`).join('\n')}\n\nDigite o número ou o motivo:`);
+    if(motivo===null)return;
+    const l=leads.find(x=>x.id===id);if(!l)return;
+    const num=parseInt(motivo);
+    l.motivoPerda=num>=1&&num<=MOTIVO_PERDA.length?MOTIVO_PERDA[num-1]:motivo||'Não informado';
+    l.etapa='perdido';
+    if(!l.historico)l.historico=[];
+    l.historico.push({data:hojeStr,tipo:'Perda',texto:'Marcado como perdido. Motivo: '+l.motivoPerda});
+    save();closeDet();render();
+  }
+
+  function registrarContato(id){openDet(id);}
+  function reabrirLead(id){const l=leads.find(x=>x.id===id);if(!l)return;l.etapa='prospeccao';delete l.motivoPerda;save();render();}
+  function delLead(id){if(!confirm('Excluir?'))return;leads=leads.filter(x=>x.id!==id);save();render();}
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f0;
+    --white: #ffffff;
+    --border: #e8e8e2;
+    --border2: #d8d8d0;
+    --accent: #1a6b4a;
+    --accent-light: #e8f5ee;
+    --accent-mid: #2d8f63;
+    --text: #1a1a18;
+    --text2: #6b6b65;
+    --text3: #9b9b94;
+    --red: #dc4a3d;
+    --red-light: #fdecea;
+    --green: #1a6b4a;
+    --green-light: #e8f5ee;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
+
+  header {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
+    height: 60px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 34px; height: 34px; background: var(--accent); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .logo-text { font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+  .logo-text span { color: var(--accent); }
+  .header-badge { background: var(--accent-light); color: var(--accent); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+
+  .tabs-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 32px; display: flex; gap: 4px; }
+  .tab { padding: 14px 18px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .15s; display: flex; align-items: center; gap: 7px; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-count { background: var(--bg); color: var(--text2); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; transition: all .15s; }
+  .tab.active .tab-count { background: var(--accent-light); color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  main { padding: 28px 32px; max-width: 1280px; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; flex: none; }
+  .spacer { flex: 1; }
+  .search-box { position: relative; flex: 1; max-width: 300px; min-width: 180px; }
+  .search-box input { width: 100%; background: var(--bg); border: 1.5px solid var(--border2); color: var(--text); padding: 9px 14px 9px 38px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; outline: none; transition: all .15s; font-weight: 500; }
+  .search-box input:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px rgba(26,107,74,0.08); }
+  .search-box input::placeholder { color: var(--text3); }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 14px; }
+
+  .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 9px 18px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 6px rgba(26,107,74,0.25); }
+  .btn-primary:hover { background: var(--accent-mid); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(26,107,74,0.3); }
+
+  .stats { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+  .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow-sm); flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 6px; }
+  .stat-icon { font-size: 20px; }
+  .stat-num { font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .stat-label { font-size: 12px; font-weight: 600; color: var(--text2); }
+  .stat-card.green .stat-num { color: var(--green); }
+  .stat-card.red .stat-num { color: var(--red); }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 11px 18px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text3); background: var(--bg); border-bottom: 1px solid var(--border); }
+  td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13.5px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background .1s; }
+  tbody tr:hover td { background: #fafaf7; }
+
+  .client-name { font-weight: 700; font-size: 14px; }
+  .client-sub { font-size: 12px; color: var(--text3); margin-top: 2px; font-weight: 500; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+  .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
+  .badge-ativo { background: var(--green-light); color: var(--green); }
+  .badge-ativo::before { background: var(--green); }
+  .badge-inativo { background: var(--red-light); color: var(--red); }
+  .badge-inativo::before { background: var(--red); }
+
+  .action-btns { display: flex; gap: 6px; }
+  .btn-icon { background: var(--bg); border: 1px solid var(--border2); color: var(--text2); border-radius: var(--radius-sm); padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; white-space: nowrap; }
+  .btn-icon:hover { background: var(--white); border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-sm); }
+  .btn-icon.danger:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+
+  .empty { padding: 64px 24px; text-align: center; }
+  .empty-emoji { font-size: 52px; margin-bottom: 16px; }
+  .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .empty-sub { font-size: 13px; color: var(--text2); }
+
+  .overlay { position: fixed; inset: 0; background: rgba(15,15,12,0.5); backdrop-filter: blur(4px); z-index: 300; display: none; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+  .overlay.open { display: flex; }
+  .modal { background: var(--white); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 680px; animation: slideUp .2s ease; margin: auto; box-shadow: var(--shadow-lg); overflow: hidden; }
+  @keyframes slideUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  .modal-header { padding: 24px 28px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--white); z-index: 10; }
+  .modal-header h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+  .close-btn { width: 32px; height: 32px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text2); cursor: pointer; transition: all .15s; }
+  .close-btn:hover { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+  .modal-body { padding: 24px 28px; }
+
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 22px 0 14px; padding-bottom: 8px; border-bottom: 1.5px solid var(--accent-light); display: flex; align-items: center; gap: 6px; }
+  .section-label:first-child { margin-top: 0; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-full { grid-column: 1/-1; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--text2); }
+  .field input, .field select, .field textarea { background: var(--bg); border: 1.5px solid var(--border2); color: var(--text); padding: 9px 13px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13.5px; font-weight: 500; outline: none; transition: all .15s; width: 100%; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px rgba(26,107,74,0.08); }
+  .field select option { background: var(--white); }
+  .field textarea { resize: vertical; min-height: 78px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--text3); font-weight: 400; }
+
+  .modal-footer { padding: 16px 28px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg); }
+  .btn-cancel { background: var(--white); border: 1.5px solid var(--border2); color: var(--text2); border-radius: var(--radius-sm); padding: 9px 18px; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; transition: all .15s; }
+  .btn-cancel:hover { border-color: var(--border); color: var(--text); }
+
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .detail-item { padding: 10px 12px; background: var(--bg); border-radius: var(--radius-sm); }
+  .detail-key { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .detail-val { font-size: 13.5px; font-weight: 600; }
+  .detail-val.empty-val { color: var(--text3); font-weight: 400; font-style: italic; }
+
+  @media (max-width: 640px) {
+    main { padding: 20px 16px; }
+    .tabs-bar, header { padding-left: 16px; padding-right: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s&&window.location.pathname.indexOf("login")===-1&&window.location.pathname.indexOf("backup")===-1){window.location.href="login.html";}})();</script>
+<script src="acesso.js"></script>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🪢</div>
+    <div class="logo-text">ALL<span>HAIR</span></div>
+  </div>
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar"><a class="nav-item" href="dashboard.html">🏠 Início</a><a class="nav-item" href="clientes.html">👥 Clientes</a><a class="nav-item" href="crm.html">🎯 CRM</a><a class="nav-item" href="crm.html">🎯 CRM</a><a class="nav-item" href="comercial.html">🎯 Comercial</a><a class="nav-item" href="fornecedores.html">🏭 Fornecedores</a><a class="nav-item" href="produtos.html">🧶 Produtos</a><a class="nav-item" href="pedidos.html">📋 Pedidos</a><a class="nav-item" href="producao.html">⚙️ Produção</a><a class="nav-item" href="estoque.html">📦 Estoque</a><a class="nav-item" href="entregas.html">🚚 Entregas</a><a class="nav-item" href="representantes.html">🤝 Reps</a><a class="nav-item" href="socios.html">👥 Sócios</a><a class="nav-item" href="configuracoes.html">⚙️ Config</a></div>
+
+<div class="tabs-bar">
+  <div class="tab active" onclick="switchTab('clientes')">👥 Clientes <span class="tab-count" id="tc-cli">0</span></div>
+  <div class="tab" onclick="switchTab('transportadoras')">🚚 Transportadoras <span class="tab-count" id="tc-transp">0</span></div>
+</div>
+
+<div class="tab-content active" id="tab-clientes">
+<main>
+  <div class="topbar">
+    <div class="page-title">Clientes</div>
+    <div class="spacer"></div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-cli" placeholder="Buscar cliente..." oninput="renderClientes()">
+    </div>
+    <button class="btn-primary" onclick="openModalCliente()">+ Novo Cliente</button>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-num" id="stat-total">0</div><div class="stat-label">Total de Clientes</div></div>
+    <div class="stat-card green"><div class="stat-icon">✅</div><div class="stat-num" id="stat-ativos">0</div><div class="stat-label">Ativos</div></div>
+    <div class="stat-card red"><div class="stat-icon">⏸️</div><div class="stat-num" id="stat-inativos">0</div><div class="stat-label">Inativos</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Cliente</th><th>CNPJ</th><th>WhatsApp</th><th>Responsável</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="tbody-cli"></tbody>
+    </table>
+    <div id="empty-cli" class="empty" style="display:none">
+      <div class="empty-emoji">👥</div>
+      <div class="empty-title">Nenhum cliente ainda</div>
+      <div class="empty-sub">Clique em "+ Novo Cliente" para começar a cadastrar.</div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="tab-content" id="tab-transportadoras">
+<main>
+  <div class="topbar">
+    <div class="page-title">Transportadoras</div>
+    <div class="spacer"></div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-transp" placeholder="Buscar transportadora..." oninput="renderTransportadoras()">
+    </div>
+    <button class="btn-primary" onclick="openModalTransp()">+ Nova Transportadora</button>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-icon">🚚</div><div class="stat-num" id="stat-transp">0</div><div class="stat-label">Transportadoras</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Razão Social</th><th>CNPJ</th><th>Telefone</th><th>Cidade / UF</th><th>Ações</th></tr></thead>
+      <tbody id="tbody-transp"></tbody>
+    </table>
+    <div id="empty-transp" class="empty" style="display:none">
+      <div class="empty-emoji">🚚</div>
+      <div class="empty-title">Nenhuma transportadora ainda</div>
+      <div class="empty-sub">Cadastre as transportadoras que você utiliza.</div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- MODAL CLIENTE -->
+<div class="overlay" id="overlay-cli" onclick="if(event.target.id==='overlay-cli')closeModalCliente()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="modal-cli-title">Novo Cliente</h2><button class="close-btn" onclick="closeModalCliente()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">📋 Dados Principais</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Nome / Razão Social *</label><input type="text" id="c-nome" placeholder="Ex: Distribuidora JK Ltda"></div>
+        <div class="field"><label>CNPJ</label><input type="text" id="c-cnpj" placeholder="00.000.000/0001-00" oninput="maskCNPJ(this)"></div>
+        <div class="field"><label>Inscrição Estadual</label><input type="text" id="c-ie" placeholder="000.000.000.000"></div>
+        <div class="field"><label>Status</label><select id="c-status"><option value="ativo">✅ Ativo</option><option value="inativo">⏸️ Inativo</option></select></div>
+        <div class="field"><label>Responsável pelo cliente</label>
+          <select id="c-responsavel">
+            <option value="caio">Caio</option>
+            <option value="gabriel">Gabriel</option>
+            <option value="andre">André</option>
+            <option value="felipe">Felipe</option>
+          </select>
+        </div>
+      </div>
+      <div class="section-label">📞 Contato</div>
+      <div class="form-grid">
+        <div class="field"><label>Telefone</label><input type="text" id="c-telefone" placeholder="(11) 0000-0000" oninput="maskPhone(this)"></div>
+        <div class="field"><label>WhatsApp</label><input type="text" id="c-whatsapp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+        <div class="field form-full"><label>Email Geral</label><input type="email" id="c-email" placeholder="contato@empresa.com"></div>
+      </div>
+      <div class="section-label">🧾 Contato para Nota Fiscal e Boleto</div>
+      <div class="form-grid">
+        <div class="field"><label>Email (NF / Boleto)</label><input type="email" id="c-nf-email" placeholder="financeiro@empresa.com"></div>
+        <div class="field"><label>WhatsApp (NF / Boleto)</label><input type="text" id="c-nf-wpp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+        <div class="field form-full"><label>Nome do Contato Financeiro</label><input type="text" id="c-nf-contato" placeholder="Ex: Maria — Financeiro"></div>
+      </div>
+      <div class="section-label">🤝 Representante / Vendedor</div>
+      <div class="form-grid">
+        <div class="field"><label>Nome do Representante</label><input type="text" id="c-rep-nome" placeholder="Ex: João Silva"></div>
+        <div class="field"><label>WhatsApp do Representante</label><input type="text" id="c-rep-wpp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+      </div>
+      <div class="section-label">📍 Endereço de Entrega</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Endereço completo</label><input type="text" id="c-end" placeholder="Rua, número, complemento"></div>
+        <div class="field"><label>Cidade</label><input type="text" id="c-cidade" placeholder="São Paulo"></div>
+        <div class="field"><label>Estado</label><input type="text" id="c-estado" placeholder="SP"></div>
+        <div class="field"><label>CEP</label><input type="text" id="c-cep" placeholder="00000-000"></div>
+      </div>
+      <div class="section-label">🚚 Transportadora</div>
+      <div class="field"><label>Transportadora utilizada</label><select id="c-transportadora"><option value="">— Nenhuma selecionada —</option></select></div>
+      <div class="section-label">💬 Observações</div>
+      <div class="field"><textarea id="c-obs" placeholder="Informações adicionais sobre o cliente..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModalCliente()">Cancelar</button>
+      <button class="btn-primary" onclick="saveCliente()">Salvar Cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALHE CLIENTE -->
+<div class="overlay" id="overlay-cli-detail" onclick="if(event.target.id==='overlay-cli-detail')closeDetailCliente()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="detail-cli-nome">—</h2><button class="close-btn" onclick="closeDetailCliente()">×</button></div>
+    <div class="modal-body" id="detail-cli-body"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeDetailCliente()">Fechar</button>
+      <button class="btn-primary" id="btn-edit-cli">✏️ Editar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TRANSPORTADORA -->
+<div class="overlay" id="overlay-transp" onclick="if(event.target.id==='overlay-transp')closeModalTransp()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="modal-transp-title">Nova Transportadora</h2><button class="close-btn" onclick="closeModalTransp()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">🏢 Dados da Transportadora</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Razão Social *</label><input type="text" id="t-nome" placeholder="Ex: Jadlog Logística S.A."></div>
+        <div class="field"><label>CNPJ</label><input type="text" id="t-cnpj" placeholder="00.000.000/0001-00" oninput="maskCNPJ(this)"></div>
+        <div class="field"><label>Inscrição Estadual</label><input type="text" id="t-ie" placeholder="000.000.000.000"></div>
+        <div class="field"><label>Telefone</label><input type="text" id="t-telefone" placeholder="(11) 0000-0000" oninput="maskPhone(this)"></div>
+        <div class="field"><label>WhatsApp</label><input type="text" id="t-whatsapp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+      </div>
+      <div class="section-label">📍 Endereço Completo</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Endereço</label><input type="text" id="t-end" placeholder="Rua, número, complemento"></div>
+        <div class="field"><label>Cidade</label><input type="text" id="t-cidade" placeholder="São Paulo"></div>
+        <div class="field"><label>Estado</label><input type="text" id="t-estado" placeholder="SP"></div>
+        <div class="field"><label>CEP</label><input type="text" id="t-cep" placeholder="00000-000"></div>
+      </div>
+      <div class="section-label">💬 Observações</div>
+      <div class="field"><textarea id="t-obs" placeholder="Informações adicionais..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModalTransp()">Cancelar</button>
+      <button class="btn-primary" onclick="saveTransp()">Salvar Transportadora</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let clientes = JSON.parse(localStorage.getItem('allhair_clientes') || '[]');
+  let transportadoras = JSON.parse(localStorage.getItem('allhair_transportadoras') || '[]');
+  let editingCliId = null, editingTranspId = null;
+
+  function saveData() {
+    localStorage.setItem('allhair_clientes', JSON.stringify(clientes));
+    localStorage.setItem('allhair_transportadoras', JSON.stringify(transportadoras));
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelector('.tab[onclick="switchTab(\'' + tab + '\')"]').classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  function renderTransportadoras() {
+    const q = (document.getElementById('search-transp').value || '').toLowerCase();
+    const filtered = transportadoras.filter(t => t.nome.toLowerCase().includes(q) || (t.cnpj||'').includes(q));
+    document.getElementById('stat-transp').textContent = transportadoras.length;
+    document.getElementById('tc-transp').textContent = transportadoras.length;
+    const tbody = document.getElementById('tbody-transp');
+    const empty = document.getElementById('empty-transp');
+    if (!filtered.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = filtered.map(t => `<tr>
+      <td><div class="client-name">${t.nome}</div></td>
+      <td style="color:var(--text2);font-size:13px">${t.cnpj||'—'}</td>
+      <td style="color:var(--text2);font-size:13px">${t.telefone||t.whatsapp||'—'}</td>
+      <td style="color:var(--text2);font-size:13px">${t.cidade||'—'}${t.estado?' / '+t.estado:''}</td>
+      <td><div class="action-btns">
+        <button class="btn-icon" onclick="openModalTransp('${t.id}')">✏️ Editar</button>
+        <button class="btn-icon danger" onclick="deleteTransp('${t.id}')">🗑️</button>
+      </div></td>
+    </tr>`).join('');
+  }
+
+  function openModalTransp(id=null) {
+    editingTranspId = id;
+    ['nome','cnpj','ie','telefone','whatsapp','end','cidade','estado','cep','obs'].forEach(f => { const el = document.getElementById('t-'+f); if(el) el.value=''; });
+    if (id) {
+      const t = transportadoras.find(x => x.id===id);
+      if (t) { document.getElementById('modal-transp-title').textContent='Editar Transportadora'; ['nome','cnpj','ie','telefone','whatsapp','end','cidade','estado','cep','obs'].forEach(f => { const el = document.getElementById('t-'+f); if(el) el.value=t[f]||''; }); }
+    } else { document.getElementById('modal-transp-title').textContent='Nova Transportadora'; }
+    document.getElementById('overlay-transp').classList.add('open');
+  }
+
+  function closeModalTransp() { document.getElementById('overlay-transp').classList.remove('open'); editingTranspId=null; }
+
+  function saveTransp() {
+    const nome = document.getElementById('t-nome').value.trim();
+    if (!nome) { alert('O nome da transportadora é obrigatório!'); return; }
+    const data = {};
+    ['nome','cnpj','ie','telefone','whatsapp','end','cidade','estado','cep','obs'].forEach(f => { data[f] = document.getElementById('t-'+f).value; });
+    if (editingTranspId) { const idx = transportadoras.findIndex(x => x.id===editingTranspId); data.id=editingTranspId; transportadoras[idx]=data; }
+    else { data.id='tr_'+Date.now(); transportadoras.push(data); }
+    saveData(); renderTransportadoras(); populateTranspSelect(); closeModalTransp();
+  }
+
+  function deleteTransp(id) {
+    if (!confirm('Excluir esta transportadora?')) return;
+    transportadoras = transportadoras.filter(x => x.id!==id);
+    saveData(); renderTransportadoras(); populateTranspSelect();
+  }
+
+  function populateTranspSelect() {
+    const sel = document.getElementById('c-transportadora');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">— Nenhuma selecionada —</option>';
+    transportadoras.forEach(t => { const opt = document.createElement('option'); opt.value=t.id; opt.textContent=t.nome; sel.appendChild(opt); });
+    if (current) sel.value = current;
+  }
+
+  function renderClientes() {
+    const q = (document.getElementById('search-cli').value||'').toLowerCase();
+    const filtered = clientes.filter(c => c.nome.toLowerCase().includes(q)||(c.cnpj||'').includes(q)||(c.whatsapp||'').includes(q));
+    document.getElementById('stat-total').textContent = clientes.length;
+    document.getElementById('stat-ativos').textContent = clientes.filter(c=>c.status==='ativo').length;
+    document.getElementById('stat-inativos').textContent = clientes.filter(c=>c.status==='inativo').length;
+    document.getElementById('tc-cli').textContent = clientes.length;
+    const tbody = document.getElementById('tbody-cli');
+    const empty = document.getElementById('empty-cli');
+    if (!filtered.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display='none';
+    tbody.innerHTML = filtered.map(c => `<tr>
+      <td><div class="client-name">${c.nome}</div>${c['rep-nome']?`<div class="client-sub">Rep: ${c['rep-nome']}</div>`:''}</td>
+      <td style="color:var(--text2);font-size:13px">${c.cnpj||'—'}</td>
+      <td style="color:var(--text2);font-size:13px">${c.whatsapp||'—'}</td>
+      <td style="color:var(--text2);font-size:13px">${c.responsavel||'—'}</td>
+      <td><span class="badge badge-${c.status}">${c.status==='ativo'?'Ativo':'Inativo'}</span></td>
+      <td><div class="action-btns">
+        <button class="btn-icon" onclick="openDetailCliente('${c.id}')">👁️ Ver</button>
+        <button class="btn-icon" onclick="openModalCliente('${c.id}')">✏️ Editar</button>
+        <button class="btn-icon danger" onclick="deleteCliente('${c.id}')">🗑️</button>
+      </div></td>
+    </tr>`).join('');
+  }
+
+  function openModalCliente(id=null) {
+    editingCliId = id;
+    populateTranspSelect();
+    // Popula responsável dinamicamente dos sócios
+    const socios = JSON.parse(localStorage.getItem('allhair_socios')||'[]');
+    const selResp = document.getElementById('c-responsavel');
+    const default_resps = [{id:'caio',nome:'Caio'},{id:'gabriel',nome:'Gabriel'},{id:'andre',nome:'André'},{id:'felipe',nome:'Felipe'}];
+    const resps = socios.length ? socios : default_resps;
+    selResp.innerHTML = resps.map(s=>`<option value="${s.id||s.nome.toLowerCase()}">${s.nome}</option>`).join('');
+    const fields = ['nome','cnpj','ie','telefone','whatsapp','email','nf-email','nf-wpp','nf-contato','rep-nome','rep-wpp','end','cidade','estado','cep','obs'];
+    fields.forEach(f => { const el = document.getElementById('c-'+f); if(el) el.value=''; });
+    document.getElementById('c-status').value='ativo'; document.getElementById('c-transportadora').value='';
+    if (id) {
+      const c = clientes.find(x => x.id===id);
+      if (c) { document.getElementById('modal-cli-title').textContent='Editar Cliente'; fields.forEach(f => { const el = document.getElementById('c-'+f); if(el) el.value=c[f]||''; }); document.getElementById('c-status').value=c.status||'ativo'; document.getElementById('c-transportadora').value=c.transportadora||''; selResp.value=c.responsavel||'gabriel'; }
+    } else { document.getElementById('modal-cli-title').textContent='Novo Cliente'; }
+    document.getElementById('overlay-cli').classList.add('open');
+  }
+
+  function closeModalCliente() { document.getElementById('overlay-cli').classList.remove('open'); editingCliId=null; }
+
+  function saveCliente() {
+    const nome = document.getElementById('c-nome').value.trim();
+    if (!nome) { alert('O nome do cliente é obrigatório!'); return; }
+    const fields = ['nome','cnpj','ie','telefone','whatsapp','email','nf-email','nf-wpp','nf-contato','rep-nome','rep-wpp','end','cidade','estado','cep','obs'];
+    const data = { status: document.getElementById('c-status').value, transportadora: document.getElementById('c-transportadora').value };
+    fields.forEach(f => { data[f] = document.getElementById('c-'+f).value; });
+    if (editingCliId) { const idx = clientes.findIndex(x => x.id===editingCliId); data.id=editingCliId; data.historico=clientes[idx].historico||[]; data.criadoEm=clientes[idx].criadoEm; clientes[idx]=data; }
+    else { data.id='c_'+Date.now(); data.criadoEm=new Date().toLocaleDateString('pt-BR'); data.historico=[]; clientes.push(data); }
+    saveData(); renderClientes(); closeModalCliente();
+  }
+
+  function deleteCliente(id) {
+    if (!confirm('Excluir este cliente?')) return;
+    clientes = clientes.filter(x => x.id!==id);
+    saveData(); renderClientes();
+  }
+
+  function openDetailCliente(id) {
+    const c = clientes.find(x => x.id===id); if(!c) return;
+    const transp = transportadoras.find(t => t.id===c.transportadora);
+    document.getElementById('detail-cli-nome').textContent = c.nome;
+    document.getElementById('btn-edit-cli').onclick = () => { closeDetailCliente(); openModalCliente(id); };
+    const row = (label, val) => `<div class="detail-item"><div class="detail-key">${label}</div><div class="detail-val ${!val?'empty-val':''}">${val||'Não informado'}</div></div>`;
+    document.getElementById('detail-cli-body').innerHTML = `
+      <div class="section-label">📋 Dados Principais</div>
+      <div class="detail-grid">${row('CNPJ',c.cnpj)}${row('Inscrição Estadual',c.ie)}${row('Status',`<span class="badge badge-${c.status}">${c.status==='ativo'?'Ativo':'Inativo'}</span>`)}${row('Responsável',c.responsavel)}${row('Cadastrado em',c.criadoEm)}</div>
+      <div class="section-label" style="margin-top:20px">📞 Contato</div>
+      <div class="detail-grid">${row('Telefone',c.telefone)}${row('WhatsApp',c.whatsapp)}${row('Email Geral',c.email)}</div>
+      <div class="section-label" style="margin-top:20px">🧾 NF / Boleto</div>
+      <div class="detail-grid">${row('Email',c['nf-email'])}${row('WhatsApp',c['nf-wpp'])}${row('Contato',c['nf-contato'])}</div>
+      <div class="section-label" style="margin-top:20px">🤝 Representante</div>
+      <div class="detail-grid">${row('Nome',c['rep-nome'])}${row('WhatsApp',c['rep-wpp'])}</div>
+      <div class="section-label" style="margin-top:20px">📍 Entrega</div>
+      <div class="detail-grid">${row('Endereço',c.end)}${row('Cidade',c.cidade)}${row('Estado',c.estado)}${row('CEP',c.cep)}</div>
+      <div class="section-label" style="margin-top:20px">🚚 Transportadora</div>
+      <div class="detail-grid">${row('Nome',transp?transp.nome:null)}${row('CNPJ',transp?transp.cnpj:null)}</div>
+      ${c.obs?`<div class="section-label" style="margin-top:20px">💬 Observações</div><p style="font-size:13.5px;color:var(--text2);background:var(--bg);padding:12px;border-radius:8px">${c.obs}</p>`:''}
+    `;
+    document.getElementById('overlay-cli-detail').classList.add('open');
+  }
+
+  function closeDetailCliente() { document.getElementById('overlay-cli-detail').classList.remove('open'); }
+
+  function maskCNPJ(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,14);
+    v = v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');
+    el.value = v;
+  }
+  function maskPhone(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,11);
+    if (v.length<=10) v=v.replace(/^(\d{2})(\d{4})(\d)/,'($1) $2-$3');
+    else v=v.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3');
+    el.value = v;
+  }
+
+  renderClientes();
+  renderTransportadoras();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Backup</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;--pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;--text:#1a1020;--text2:#6b5f78;--text3:#a090b0;--red:#dc4a3d;--red-light:#fdecea;--green:#16a34a;--green-light:#dcfce7;--orange:#ea580c;--orange-light:#fff1e6;--shadow-sm:0 1px 3px rgba(120,0,80,0.07);--radius:14px;--radius-sm:9px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+  .nav-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;overflow-x:auto;}
+  .nav-item{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .nav-item:hover{color:rgba(255,255,255,0.8);}
+  .nav-item.active{color:#fff;border-bottom-color:var(--pink);}
+  main{padding:32px;max-width:800px;margin:0 auto;}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+  .card-title{font-size:16px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .card-sub{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:12px 24px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-green{background:linear-gradient(135deg,var(--green),#00b8c4);color:#fff;border:none;border-radius:var(--radius-sm);padding:12px 24px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(22,163,74,0.3);}
+  .btn-green:hover{transform:translateY(-2px);}
+  .btn-red{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;border:none;border-radius:var(--radius-sm);padding:12px 24px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+  .btn-red:hover{transform:translateY(-2px);}
+  .stats-backup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+  .stat-b{background:var(--bg);border-radius:var(--radius-sm);padding:12px;text-align:center;}
+  .stat-b-num{font-size:20px;font-weight:800;color:var(--purple);}
+  .stat-b-label{font-size:11px;color:var(--text2);font-weight:600;}
+  .upload-area{border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);margin-top:12px;}
+  .upload-area:hover{border-color:var(--pink);background:var(--pink-light);}
+  .upload-area input{display:none;}
+  .alerta-box{background:var(--orange-light);border:1px solid rgba(234,88,12,.2);border-radius:var(--radius-sm);padding:14px;font-size:13px;font-weight:600;color:var(--orange);margin-bottom:16px;line-height:1.5;}
+  .sucesso-box{background:var(--green-light);border:1px solid rgba(22,163,74,.2);border-radius:var(--radius-sm);padding:14px;font-size:13px;font-weight:600;color:var(--green);margin-top:12px;display:none;}
+</style>
+</head>
+<body>
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar">
+  <a class="nav-item" href="dashboard.html">🏠 Início</a>
+  <a class="nav-item active" href="backup.html">💾 Backup</a>
+  <a class="nav-item" href="configuracoes.html">⚙️ Config</a>
+</div>
+<main>
+  <div style="font-size:22px;font-weight:800;margin-bottom:4px">💾 Backup dos Dados</div>
+  <div style="font-size:13px;color:var(--text2);margin-bottom:24px">Faça backup regularmente. Se o navegador for limpo, os dados são perdidos.</div>
+
+  <div class="alerta-box">
+    ⚠️ <strong>Importante:</strong> Os dados ficam salvos no navegador (localStorage). Se limpar o histórico do navegador ou trocar de computador, os dados somem. Faça backup toda semana e guarde o arquivo em lugar seguro (Google Drive, WhatsApp, email).
+  </div>
+
+  <!-- RESUMO -->
+  <div class="card">
+    <div class="card-title">📊 Resumo dos seus dados</div>
+    <div class="stats-backup" id="stats-backup"></div>
+  </div>
+
+  <!-- EXPORTAR -->
+  <div class="card">
+    <div class="card-title">📤 Exportar Backup</div>
+    <div class="card-sub">
+      Gera um arquivo <strong>.json</strong> com todos os dados do sistema — clientes, pedidos, estoque, financeiro, produção e tudo mais.<br>
+      Salve em um lugar seguro. Você pode importar de volta a qualquer momento.
+    </div>
+    <button class="btn-primary" onclick="exportar()">📥 Baixar Backup Completo</button>
+    <div class="sucesso-box" id="sucesso-exp">✅ Backup exportado com sucesso!</div>
+  </div>
+
+  <!-- IMPORTAR -->
+  <div class="card">
+    <div class="card-title">📥 Importar Backup</div>
+    <div class="card-sub">
+      Restaura todos os dados de um backup anterior.<br>
+      ⚠️ <strong>Atenção:</strong> A importação <strong>substitui todos os dados atuais</strong>. Faça um backup antes de importar.
+    </div>
+    <label class="upload-area" id="upload-area">
+      <input type="file" id="arquivo-backup" accept=".json" onchange="importar(this)">
+      <div style="font-size:32px;margin-bottom:8px">📂</div>
+      <div style="font-size:14px;font-weight:700">Clique para selecionar o arquivo</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">Arquivo .json gerado pelo sistema</div>
+    </label>
+    <div class="sucesso-box" id="sucesso-imp">✅ Dados restaurados com sucesso! Recarregando...</div>
+  </div>
+
+  <!-- LIMPAR -->
+  <div class="card" style="border-color:var(--red-light)">
+    <div class="card-title" style="color:var(--red)">🗑️ Limpar Dados</div>
+    <div class="card-sub">Remove todos os dados do sistema. <strong>Use apenas em último caso.</strong> Esta ação não pode ser desfeita.</div>
+    <button class="btn-red" onclick="limpar()">🗑️ Limpar Todos os Dados</button>
+  </div>
+</main>
+
+<script>
+  const CHAVES = [
+    'allhair_pedidos','allhair_clientes','allhair_fornecedores2','allhair_compras',
+    'allhair_produtos','allhair_cores','allhair_embalagens','allhair_etiquetas',
+    'allhair_producoes2','allhair_envios_v2','allhair_faccionistas',
+    'allhair_estoque_v2','allhair_movimentos','allhair_reservas',
+    'allhair_recebimentos','allhair_pagamentos','allhair_despesas',
+    'allhair_representantes','allhair_comissoes',
+    'allhair_socios','allhair_socios_mov',
+    'allhair_leads','allhair_melhorias','allhair_config',
+    'allhair_transportadoras','allhair_entregas','allhair_cortes',
+    'allhair_usuarios','allhair_pins'
+  ];
+
+  function renderStats(){
+    const peds=JSON.parse(localStorage.getItem('allhair_pedidos')||'[]').length;
+    const clis=JSON.parse(localStorage.getItem('allhair_clientes')||'[]').length;
+    const prods=JSON.parse(localStorage.getItem('allhair_produtos')||'[]').length;
+    const forn=JSON.parse(localStorage.getItem('allhair_fornecedores2')||'[]').length;
+    const leads=JSON.parse(localStorage.getItem('allhair_leads')||'[]').length;
+    const pags=JSON.parse(localStorage.getItem('allhair_pagamentos')||'[]').length;
+    // Tamanho total
+    let totalBytes=0;
+    CHAVES.forEach(k=>{const v=localStorage.getItem(k)||'';totalBytes+=v.length;});
+    const kb=(totalBytes/1024).toFixed(1);
+    document.getElementById('stats-backup').innerHTML=`
+      <div class="stat-b"><div class="stat-b-num">${peds}</div><div class="stat-b-label">Pedidos</div></div>
+      <div class="stat-b"><div class="stat-b-num">${clis}</div><div class="stat-b-label">Clientes</div></div>
+      <div class="stat-b"><div class="stat-b-num">${prods}</div><div class="stat-b-label">Produtos</div></div>
+      <div class="stat-b"><div class="stat-b-num">${forn}</div><div class="stat-b-label">Fornecedores</div></div>
+      <div class="stat-b"><div class="stat-b-num">${leads}</div><div class="stat-b-label">Leads CRM</div></div>
+      <div class="stat-b"><div class="stat-b-num">${kb}kb</div><div class="stat-b-label">Tamanho total</div></div>`;
+  }
+
+  function exportar(){
+    const backup={versao:'1.0',exportadoEm:new Date().toLocaleString('pt-BR'),dados:{}};
+    CHAVES.forEach(k=>{const v=localStorage.getItem(k);if(v)backup.dados[k]=JSON.parse(v);});
+    const json=JSON.stringify(backup,null,2);
+    const blob=new Blob([json],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    const data=new Date().toISOString().split('T')[0];
+    a.href=url;a.download=`allhair_backup_${data}.json`;a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('sucesso-exp').style.display='block';
+    setTimeout(()=>document.getElementById('sucesso-exp').style.display='none',3000);
+  }
+
+  function importar(input){
+    const file=input.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{
+        const backup=JSON.parse(e.target.result);
+        if(!backup.dados){alert('Arquivo inválido!');return;}
+        if(!confirm(`Importar backup de ${backup.exportadoEm}?\n\n⚠️ TODOS os dados atuais serão substituídos.\n\nTem certeza?`))return;
+        Object.entries(backup.dados).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
+        document.getElementById('sucesso-imp').style.display='block';
+        setTimeout(()=>window.location.href='dashboard.html',2000);
+      }catch(err){alert('Erro ao ler o arquivo. Verifique se é um backup válido do ALL HAIR.');}
+    };
+    reader.readAsText(file);
+  }
+
+  function limpar(){
+    if(!confirm('⚠️ ATENÇÃO!\n\nIsto vai apagar TODOS os dados permanentemente.\n\nTem certeza absoluta?'))return;
+    if(!confirm('Última confirmação — isso não tem volta.\n\nContinuar?'))return;
+    CHAVES.forEach(k=>localStorage.removeItem(k));
+    alert('Dados apagados.');
+    window.location.href='dashboard.html';
+  }
+
+  renderStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Configurações</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;
+    --pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;
+    --yellow:#f5c400;--yellow-light:#fffbe6;--teal:#00b8c4;--teal-light:#e5fafc;
+    --text:#1a1020;--text2:#6b5f78;--text3:#a090b0;
+    --red:#dc4a3d;--red-light:#fdecea;
+    --green:#16a34a;--green-light:#dcfce7;
+    --orange:#ea580c;--orange-light:#fff1e6;
+    --shadow-sm:0 1px 3px rgba(120,0,80,0.07);
+    --shadow-lg:0 20px 48px rgba(120,0,80,0.15),0 8px 16px rgba(120,0,80,0.08);
+    --radius:14px;--radius-sm:9px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+  .nav-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;overflow-x:auto;}
+  .nav-item{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .nav-item:hover{color:rgba(255,255,255,0.8);}
+  .nav-item.active{color:#fff;border-bottom-color:var(--pink);}
+  .tabs-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:2px;overflow-x:auto;}
+  .tab{padding:12px 18px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--pink);border-bottom-color:var(--pink);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  main{padding:28px 32px;max-width:1100px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .spacer{flex:1;}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 20px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,25,122,0.4);}
+  .btn-save{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 24px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;box-shadow:0 3px 10px rgba(22,163,74,0.3);}
+  .btn-save:hover{transform:translateY(-2px);}
+
+  /* MODELO CARD */
+  .modelo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:20px;overflow:hidden;}
+  .modelo-header{display:flex;align-items:center;gap:14px;padding:18px 24px;background:linear-gradient(135deg,rgba(232,25,122,0.05),rgba(124,58,237,0.05));border-bottom:1px solid var(--border);}
+  .modelo-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .modelo-info{flex:1;}
+  .modelo-nome{font-size:16px;font-weight:800;}
+  .modelo-sub{font-size:12px;color:var(--text2);margin-top:2px;}
+  .modelo-body{padding:24px;}
+
+  /* METRICAS GRID */
+  .metricas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px;}
+  .metrica-section{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;}
+  .metrica-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+  .metrica-title.maquina{color:var(--purple);}
+  .metrica-title.virar{color:var(--orange);}
+  .metrica-title.alerta{color:var(--red);}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{font-size:11px;font-weight:600;color:var(--text2);}
+  .field input,.field select{background:var(--white);border:1.5px solid var(--border2);color:var(--text);padding:8px 12px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:600;outline:none;transition:all .15s;width:100%;}
+  .field input:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(232,25,122,0.08);}
+  .field-unit{font-size:10px;color:var(--text3);margin-top:3px;font-weight:600;}
+
+  /* PREVIEW TEMPO */
+  .tempo-preview{background:var(--purple-light);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-sm);padding:14px;margin-top:16px;}
+  .tempo-preview-title{font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+  .tempo-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(124,58,237,0.1);font-size:12px;}
+  .tempo-row:last-child{border-bottom:none;font-weight:800;}
+  .tempo-key{color:var(--text2);font-weight:600;}
+  .tempo-val{font-weight:800;color:var(--purple);}
+
+  /* GERAL */
+  .geral-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .geral-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);}
+  .geral-title{font-size:14px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+
+  /* ALERTA DIAS */
+  .alerta-config{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+  .alerta-config:last-child{border-bottom:none;}
+  .alerta-config-label{flex:1;font-size:13px;font-weight:600;}
+  .alerta-config-input{width:80px;background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:8px 12px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:700;outline:none;text-align:center;}
+  .alerta-config-input:focus{border-color:var(--pink);}
+  .alerta-config-unit{font-size:12px;color:var(--text2);white-space:nowrap;}
+
+  /* SAVE BANNER */
+  .save-banner{position:fixed;bottom:24px;right:24px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:14px;z-index:200;transform:translateY(100px);opacity:0;transition:all .3s;}
+  .save-banner.show{transform:translateY(0);opacity:1;}
+  .save-banner-text{font-size:13px;font-weight:600;color:var(--text2);}
+
+  .saved-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a0a2e;color:#fff;padding:12px 24px;border-radius:var(--radius);font-size:13px;font-weight:700;z-index:300;transition:all .3s;opacity:0;}
+  .saved-toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  @media(max-width:900px){.metricas-grid{grid-template-columns:1fr;}.geral-grid{grid-template-columns:1fr;}}
+  @media(max-width:700px){main{padding:20px 16px;}header,.nav-bar,.tabs-bar{padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s&&window.location.pathname.indexOf("login")===-1&&window.location.pathname.indexOf("backup")===-1){window.location.href="login.html";}})();</script>
+<script src="acesso.js"></script>
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar">
+  <a class="nav-item" href="dashboard.html">🏠 Início</a>
+  <a class="nav-item" href="clientes.html">👥 Clientes</a>
+  <a class="nav-item" href="fornecedores.html">🏭 Fornecedores</a>
+  <a class="nav-item" href="produtos.html">🧶 Produtos</a>
+  <a class="nav-item" href="pedidos.html">📋 Pedidos</a>
+  <a class="nav-item" href="producao.html">⚙️ Produção</a>
+  <a class="nav-item" href="estoque.html">📦 Estoque</a>
+  <a class="nav-item active" href="configuracoes.html">⚙️ Configurações</a>
+</div>
+<div class="tabs-bar">
+  <div class="tab active" onclick="switchTab('modelos')">🧶 Métricas por Modelo</div>
+  <div class="tab" onclick="switchTab('metas')">🎯 Metas</div>
+  <div class="tab" onclick="switchTab('geral')">🏢 Configurações Gerais</div>
+  <div class="tab" onclick="switchTab('alertas')">🚨 Alertas</div>
+  <div class="tab" onclick="switchTab('acessos')" id="tab-btn-acessos">🔐 Acessos</div>
+</div>
+
+<!-- TAB MODELOS -->
+<div class="tab-content active" id="tab-modelos">
+<main>
+  <div class="topbar">
+    <div>
+      <div class="page-title">Métricas por Modelo</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Defina a capacidade de produção de cada modelo para que o sistema calcule prazos e alertas automaticamente.</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-save" onclick="salvarTudo()">💾 Salvar Tudo</button>
+  </div>
+  <div id="modelos-container"></div>
+</main>
+</div>
+
+<!-- TAB METAS -->
+<div class="tab-content" id="tab-metas">
+<main>
+  <div class="topbar">
+    <div>
+      <div class="page-title">🎯 Metas Mensais</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Defina as metas da empresa. O Dashboard vai mostrar o progresso automaticamente.</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-save" onclick="salvarMetas()">💾 Salvar Metas</button>
+  </div>
+  <div class="geral-grid">
+    <div class="geral-card">
+      <div class="geral-title">💰 Metas Financeiras</div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Meta de faturamento mensal (R$)</label>
+        <input type="number" id="m-fat" placeholder="Ex: 50000" min="0" step="100">
+        <div class="field-hint">Quanto você quer faturar por mês</div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Meta de lucro líquido mensal (R$)</label>
+        <input type="number" id="m-lucro" placeholder="Ex: 15000" min="0" step="100">
+      </div>
+      <div class="field">
+        <label>Meta de margem líquida (%)</label>
+        <input type="number" id="m-margem" placeholder="Ex: 30" min="0" max="100" step="0.1">
+        <div class="field-hint">% mínimo de margem saudável</div>
+      </div>
+    </div>
+    <div class="geral-card">
+      <div class="geral-title">⚙️ Metas de Produção</div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Meta de produção mensal (kg)</label>
+        <input type="number" id="m-prod-kg" placeholder="Ex: 200" min="0" step="1">
+        <div class="field-hint">Total de kg a produzir por mês</div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Meta de pedidos no mês</label>
+        <input type="number" id="m-pedidos" placeholder="Ex: 20" min="0">
+      </div>
+      <div class="field">
+        <label>Meta de novos clientes no mês</label>
+        <input type="number" id="m-clientes" placeholder="Ex: 3" min="0">
+      </div>
+    </div>
+    <div class="geral-card">
+      <div class="geral-title">📦 Metas de Expedição</div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Meta de pedidos entregues no prazo (%)</label>
+        <input type="number" id="m-pontualidade" placeholder="Ex: 95" min="0" max="100">
+        <div class="field-hint">% de pedidos entregues dentro do prazo</div>
+      </div>
+      <div class="field">
+        <label>Meta de pacotes embalados/mês</label>
+        <input type="number" id="m-pacotes" placeholder="Ex: 2000" min="0">
+      </div>
+    </div>
+    <div class="geral-card">
+      <div class="geral-title">💡 Como as metas são usadas</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text2)">
+        <div style="display:flex;gap:8px;align-items:flex-start"><span>🎯</span><span>O Dashboard mostra um <strong>gauge visual</strong> de cada meta com % de progresso</span></div>
+        <div style="display:flex;gap:8px;align-items:flex-start"><span>📈</span><span>O sistema calcula o <strong>ritmo atual</strong> e projeta se vai bater a meta no fim do mês</span></div>
+        <div style="display:flex;gap:8px;align-items:flex-start"><span>🚨</span><span>Se o ritmo estiver abaixo, aparece <strong>alerta antecipado</strong> antes de ser tarde demais</span></div>
+        <div style="display:flex;gap:8px;align-items:flex-start"><span>📅</span><span>As metas se repetem todo mês — não precisa redefinir</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- TAB ACESSOS -->
+<div class="tab-content" id="tab-acessos">
+<main>
+  <div class="topbar">
+    <div>
+      <div class="page-title">Gerenciar Acessos</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Somente o administrador pode criar ou resetar PINs.</div>
+    </div>
+  </div>
+
+  <!-- VERIFICAÇÃO ADMIN -->
+  <div id="acessos-lock" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm);max-width:420px">
+    <div style="font-size:16px;font-weight:800;margin-bottom:6px">Confirmar identidade</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:18px">Digite seu PIN de administrador para acessar esta área.</div>
+    <div class="field" style="margin-bottom:14px">
+      <label>Seu PIN de admin</label>
+      <input type="password" id="admin-pin-input" maxlength="6" placeholder="PIN" style="letter-spacing:6px;font-size:18px;font-weight:800;text-align:center;" onkeydown="if(event.key==='Enter')verificarAdmin()">
+    </div>
+    <div id="admin-pin-erro" style="color:var(--red);font-size:12px;font-weight:700;margin-bottom:10px;display:none">PIN incorreto.</div>
+    <button class="btn-save" style="width:100%" onclick="verificarAdmin()">Confirmar</button>
+  </div>
+
+  <!-- PAINEL DE ACESSOS (aparece após verificação) -->
+  <div id="acessos-painel" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px" id="usuarios-grid"></div>
+  </div>
+</main>
+</div>
+
+<!-- TAB GERAL -->
+<div class="tab-content" id="tab-geral">
+<main>
+  <div class="topbar">
+    <div class="page-title">Configurações Gerais</div>
+    <div class="spacer"></div>
+    <button class="btn-save" onclick="salvarGeral()">💾 Salvar</button>
+  </div>
+  <div class="geral-grid">
+    <div class="geral-card">
+      <div class="geral-title">👷 Capacidade de Produção</div>
+      <div class="field"><label>Faccionistas ativas em paralelo (média)</label>
+        <input type="number" id="g-faccionistas" min="1" max="50" placeholder="Ex: 3">
+        <div class="field-unit">pessoas trabalhando ao mesmo tempo</div>
+      </div>
+      <div class="field"><label>Dias úteis de trabalho por semana</label>
+        <select id="g-dias-uteis">
+          <option value="5">5 dias (Seg–Sex)</option>
+          <option value="6">6 dias (Seg–Sáb)</option>
+          <option value="7">7 dias (todos os dias)</option>
+        </select>
+      </div>
+      <div class="field"><label>Horário de início (para cálculo de prazo)</label>
+        <input type="time" id="g-hora-inicio" value="07:00">
+      </div>
+      <div class="field"><label>Horário de encerramento</label>
+        <input type="time" id="g-hora-fim" value="17:00">
+      </div>
+    </div>
+
+    <div class="geral-card">
+      <div class="geral-title">📦 Expedição e Entrega</div>
+      <div class="field"><label>Prazo padrão de entrega (quando cliente não define)</label>
+        <input type="number" id="g-prazo-entrega" min="1" placeholder="Ex: 7">
+        <div class="field-unit">dias úteis após confirmação do pedido</div>
+      </div>
+      <div class="field"><label>Dias para preparar expedição (embalagem → saída)</label>
+        <input type="number" id="g-dias-expedicao" min="0" placeholder="Ex: 1">
+        <div class="field-unit">dias entre produto pronto e sair da empresa</div>
+      </div>
+    </div>
+
+    <div class="geral-card">
+      <div class="geral-title">🧶 Matéria-Prima</div>
+      <div class="field"><label>Estoque mínimo de Poliéster (alerta)</label>
+        <input type="number" id="g-min-pes" min="0" step="0.1" placeholder="Ex: 10">
+        <div class="field-unit">kg — abaixo disso aparece alerta</div>
+      </div>
+      <div class="field"><label>Estoque mínimo de Elastano (alerta)</label>
+        <input type="number" id="g-min-ela" min="0" step="0.1" placeholder="Ex: 2">
+        <div class="field-unit">kg — abaixo disso aparece alerta</div>
+      </div>
+      <div class="field"><label>Estoque mínimo de insumos (saquinhos/etiquetas)</label>
+        <input type="number" id="g-min-insumo" min="0" placeholder="Ex: 200">
+        <div class="field-unit">unidades — abaixo disso aparece alerta</div>
+      </div>
+    </div>
+
+    <div class="geral-card">
+      <div class="geral-title">💰 Financeiro</div>
+      <div class="field"><label>Prazo máximo para pagar faccionistas</label>
+        <input type="number" id="g-prazo-facc" min="1" placeholder="Ex: 7">
+        <div class="field-unit">dias após devolução — depois disso aparece alerta</div>
+      </div>
+      <div class="field"><label>Prazo de cobrança de clientes (alerta)</label>
+        <input type="number" id="g-prazo-cobranca" min="1" placeholder="Ex: 5">
+        <div class="field-unit">dias após vencimento do boleto</div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- TAB ALERTAS -->
+<div class="tab-content" id="tab-alertas">
+<main>
+  <div class="topbar">
+    <div>
+      <div class="page-title">Configurar Alertas</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Defina quando cada tipo de alerta deve aparecer no sistema.</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-save" onclick="salvarAlertas()">💾 Salvar</button>
+  </div>
+
+  <div class="geral-grid">
+    <div class="geral-card">
+      <div class="geral-title">📋 Alertas de Pedidos</div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🔴 Pedido atrasado — aviso no dashboard</div>
+        <input type="number" class="alerta-config-input" id="al-pedido-atraso" min="0" value="0">
+        <span class="alerta-config-unit">dias de atraso</span>
+      </div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🟡 Pedido perto do prazo — aviso antecipado</div>
+        <input type="number" class="alerta-config-input" id="al-pedido-proximo" min="1" value="3">
+        <span class="alerta-config-unit">dias antes</span>
+      </div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🟠 Pedido vai atrasar — previsão de risco</div>
+        <input type="number" class="alerta-config-input" id="al-pedido-risco" min="1" value="2">
+        <span class="alerta-config-unit">dias de antecedência</span>
+      </div>
+    </div>
+
+    <div class="geral-card">
+      <div class="geral-title">🤝 Alertas de Faccionistas</div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🔴 Lote atrasado — prazo de retorno venceu</div>
+        <input type="number" class="alerta-config-input" id="al-facc-atraso" min="0" value="0">
+        <span class="alerta-config-unit">dias</span>
+      </div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🟡 Lote perto do prazo de retorno</div>
+        <input type="number" class="alerta-config-input" id="al-facc-proximo" min="1" value="1">
+        <span class="alerta-config-unit">dias antes</span>
+      </div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🔴 Pagamento pendente há muitos dias</div>
+        <input type="number" class="alerta-config-input" id="al-facc-pgto" min="1" value="7">
+        <span class="alerta-config-unit">dias</span>
+      </div>
+    </div>
+
+    <div class="geral-card">
+      <div class="geral-title">📦 Alertas de Estoque em Processo</div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🟡 Material parado no estoque cru (sem enviar pra virar)</div>
+        <input type="number" class="alerta-config-input" id="al-cru-parado" min="1" value="3">
+        <span class="alerta-config-unit">dias</span>
+      </div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🟡 Material parado no estoque virado (sem embalar)</div>
+        <input type="number" class="alerta-config-input" id="al-virado-parado" min="1" value="3">
+        <span class="alerta-config-unit">dias</span>
+      </div>
+    </div>
+
+    <div class="geral-card">
+      <div class="geral-title">💰 Alertas Financeiros</div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🔴 Cliente com boleto vencido</div>
+        <input type="number" class="alerta-config-input" id="al-boleto-vencido" min="0" value="0">
+        <span class="alerta-config-unit">dias de atraso</span>
+      </div>
+      <div class="alerta-config">
+        <div class="alerta-config-label">🟡 Valor alto a receber de um cliente</div>
+        <input type="number" class="alerta-config-input" id="al-receber-alto" min="0" value="5000">
+        <span class="alerta-config-unit">R$ acumulado</span>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- TOAST -->
+<div class="saved-toast" id="toast">✅ Configurações salvas!</div>
+
+<script>
+  let config = JSON.parse(localStorage.getItem('allhair_config') || '{}');
+  let produtos = JSON.parse(localStorage.getItem('allhair_produtos') || '[]');
+
+  // Defaults
+  const defaults = {
+    faccionistas: 3, diasUteis: 6, horaInicio: '07:00', horaFim: '17:00',
+    prazoEntrega: 7, diasExpedicao: 1,
+    minPES: 10, minELA: 2, minInsumo: 200,
+    prazoFacc: 7, prazoCobranca: 5,
+    alPedidoAtraso: 0, alPedidoProximo: 3, alPedidoRisco: 2,
+    alFaccAtraso: 0, alFaccProximo: 1, alFaccPgto: 7,
+    alCruParado: 3, alViradoParado: 3,
+    alBoletoVencido: 0, alReceberAlto: 5000,
+    modelos: {}
+  };
+
+  if(!config.modelos) config.modelos = {};
+
+  function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    const tabs=['modelos','metas','geral','alertas','acessos'];
+    document.querySelectorAll('.tab')[tabs.indexOf(tab)].classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    if(tab==='modelos') renderModelos();
+    if(tab==='metas') loadMetas();
+    if(tab==='geral') loadGeral();
+    if(tab==='alertas') loadAlertas();
+    if(tab==='acessos') initAcessos();
+  }
+
+  const USUARIOS_PADRAO=[
+    {id:'gabriel',nome:'Gabriel',admin:true},
+    {id:'caio',   nome:'Caio',   admin:false},
+    {id:'andre',  nome:'André',  admin:false},
+    {id:'felipe', nome:'Felipe', admin:false},
+  ];
+
+  let adminVerificado=false;
+
+  function initAcessos(){
+    document.getElementById('acessos-lock').style.display='block';
+    document.getElementById('acessos-painel').style.display='none';
+    document.getElementById('admin-pin-input').value='';
+    document.getElementById('admin-pin-erro').style.display='none';
+  }
+
+  function verificarAdmin(){
+    const pin=document.getElementById('admin-pin-input').value;
+    const pins=JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+    const sessao=JSON.parse(localStorage.getItem('allhair_sessao')||'{}');
+    const adminIds=['gabriel','caio'];
+
+    // Verifica se é gabriel ou caio e se o PIN bate
+    const userId=sessao.userId||'';
+    if(!adminIds.includes(userId)){
+      document.getElementById('admin-pin-erro').textContent='Somente Gabriel ou Caio podem gerenciar acessos.';
+      document.getElementById('admin-pin-erro').style.display='block';
+      return;
+    }
+
+    if(pins[userId]&&pins[userId]===pin){
+      adminVerificado=true;
+      document.getElementById('acessos-lock').style.display='none';
+      document.getElementById('acessos-painel').style.display='block';
+      renderUsuarios();
+    } else if(!pins[userId]&&pin.length>=4){
+      const confirma=prompt(`Primeiro acesso de ${sessao.nome}. Confirme o PIN:`);
+      if(confirma===pin){
+        pins[userId]=pin;
+        localStorage.setItem('allhair_pins',JSON.stringify(pins));
+        adminVerificado=true;
+        document.getElementById('acessos-lock').style.display='none';
+        document.getElementById('acessos-painel').style.display='block';
+        renderUsuarios();
+      } else {
+        document.getElementById('admin-pin-erro').textContent='PINs não coincidem.';
+        document.getElementById('admin-pin-erro').style.display='block';
+      }
+    } else {
+      document.getElementById('admin-pin-erro').style.display='block';
+      document.getElementById('admin-pin-input').value='';
+    }
+  }
+
+  function renderUsuarios(){
+    const pins=JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+    const usuarios=JSON.parse(localStorage.getItem('allhair_usuarios')||'null')||USUARIOS_PADRAO;
+    const grid=document.getElementById('usuarios-grid');
+    grid.innerHTML=usuarios.map(u=>{
+      const temPin=!!pins[u.id];
+      return `<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center">${u.nome.charAt(0)}</div>
+          <div>
+            <div style="font-size:15px;font-weight:800">${u.nome}</div>
+            <div style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:3px;background:${temPin?'var(--green-light)':'var(--red-light)'};color:${temPin?'var(--green)':'var(--red)'}">${temPin?'PIN configurado':'Sem PIN'}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn-save" onclick="criarPin('${u.id}','${u.nome}')" style="width:100%;text-align:center;padding:8px">${temPin?'Resetar PIN':'Criar PIN'}</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function criarPin(userId, nome){
+    const novo=prompt(`${document.getElementById('admin-pin-input').value?'Criar':'Definir'} PIN para ${nome}\n\nDigite um PIN de 4 a 6 dígitos:`);
+    if(!novo||novo.length<4){if(novo!==null)alert('PIN deve ter pelo menos 4 dígitos!');return;}
+    const confirma=prompt(`Confirme o PIN de ${nome}:`);
+    if(novo!==confirma){alert('PINs não coincidem!');return;}
+    const pins=JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+    pins[userId]=novo;
+    localStorage.setItem('allhair_pins',JSON.stringify(pins));
+    renderUsuarios();
+    alert(`PIN de ${nome} configurado com sucesso!`);
+  }
+
+  function loadMetas(){
+    const m=config.metas||{};
+    ['fat','lucro','margem','prod-kg','pedidos','clientes','pontualidade','pacotes'].forEach(k=>{
+      const el=document.getElementById('m-'+k);
+      if(el&&m[k]) el.value=m[k];
+    });
+  }
+
+  function salvarMetas(){
+    if(!config.metas) config.metas={};
+    ['fat','lucro','margem','prod-kg','pedidos','clientes','pontualidade','pacotes'].forEach(k=>{
+      const el=document.getElementById('m-'+k);
+      if(el) config.metas[k]=parseFloat(el.value||0);
+    });
+    localStorage.setItem('allhair_config',JSON.stringify(config));
+    showToast('🎯 Metas salvas!');
+  }
+
+  function showToast(msg='✅ Configurações salvas!'){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  }
+
+  /* ===== MODELOS ===== */
+  function renderModelos(){
+    const container=document.getElementById('modelos-container');
+    const prods=produtos.filter(p=>p.status==='ativo');
+    if(!prods.length){container.innerHTML='<div style="text-align:center;padding:48px;color:var(--text3)"><div style="font-size:44px;margin-bottom:12px">🧶</div><div>Nenhum produto ativo cadastrado.<br>Cadastre produtos primeiro em <a href="produtos.html" style="color:var(--pink)">Produtos</a>.</div></div>';return;}
+
+    // Agrupa por tecido
+    const grupos = {};
+    prods.forEach(p=>{
+      const g=p.tecido||'Outros';
+      if(!grupos[g]) grupos[g]=[];
+      grupos[g].push(p);
+    });
+
+    const tecidoColors={Liso:'#0369a1',Meia:'#92400e',Mini:'#7c3aed'};
+    const tecidoIcons={Liso:'💙',Meia:'🧡',Mini:'💜'};
+
+    container.innerHTML=Object.entries(grupos).map(([tecido,prods])=>`
+      <div style="margin-bottom:32px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <span style="font-size:20px">${tecidoIcons[tecido]||'🧶'}</span>
+          <div style="font-size:16px;font-weight:800;color:${tecidoColors[tecido]||'var(--text)'}">Tecido ${tecido}</div>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        ${prods.map(p=>renderModeloCard(p)).join('')}
+      </div>`).join('');
+
+    // Carrega valores salvos
+    prods.forEach(p=>{
+      const m=config.modelos[p.id]||{};
+      setVal(`${p.id}_maquina_kgdia`, m.maquinaKgDia||'');
+      setVal(`${p.id}_maquina_maxdias`, m.maquinaMaxDias||3);
+      setVal(`${p.id}_virar_pecasdia`, m.virarPecasDia||'');
+      setVal(`${p.id}_virar_maxdias`, m.virarMaxDias||7);
+      setVal(`${p.id}_embalar_pcsdía`, m.embalarPcsDia||'');
+      setVal(`${p.id}_embalar_maxdias`, m.embalarMaxDias||2);
+    });
+  }
+
+  function renderModeloCard(p){
+    const m=config.modelos[p.id]||{};
+    const isCalcinha=p.nome.toLowerCase().includes('calcinha');
+    return `<div class="modelo-card">
+      <div class="modelo-header">
+        <div class="modelo-icon" style="background:${isCalcinha?'var(--pink-light)':'var(--purple-light)'}">
+          ${isCalcinha?'✂️':'🧶'}
+        </div>
+        <div class="modelo-info">
+          <div class="modelo-nome">${p.nome}</div>
+          <div class="modelo-sub">${p.tecido} · ${p.rendimento} pçs/kg · ${p.poliester||80}% PES / ${p.elastano||20}% ELA</div>
+        </div>
+        <div style="text-align:right">
+          <div id="preview_${p.id}" style="font-size:12px;color:var(--purple);font-weight:700"></div>
+        </div>
+      </div>
+      <div class="modelo-body">
+        <div class="metricas-grid">
+          <div class="metrica-section">
+            <div class="metrica-title maquina">🏭 Máquina Têxtil</div>
+            <div class="field">
+              <label>Produção média</label>
+              <input type="number" id="${p.id}_maquina_kgdia" min="0" step="0.1" placeholder="Ex: 5"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">kg por dia de máquina</div>
+            </div>
+            <div class="field">
+              <label>Prazo máximo aceitável</label>
+              <input type="number" id="${p.id}_maquina_maxdias" min="1" placeholder="Ex: 3"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">dias — após isso aparece alerta</div>
+            </div>
+          </div>
+
+          ${isCalcinha?`
+          <div class="metrica-section">
+            <div class="metrica-title virar" style="color:var(--pink)">✂️ Corte Manual</div>
+            <div class="field">
+              <label>Produção média de corte</label>
+              <input type="number" id="${p.id}_virar_pecasdia" min="0" step="0.1" placeholder="Ex: 3"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">kg cortado por dia</div>
+            </div>
+            <div class="field">
+              <label>Prazo máximo aceitável</label>
+              <input type="number" id="${p.id}_virar_maxdias" min="1" placeholder="Ex: 2"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">dias — após isso aparece alerta</div>
+            </div>
+          </div>
+          <div class="metrica-section">
+            <div class="metrica-title alerta">🚨 Sem etapa de embalagem</div>
+            <div style="font-size:12px;color:var(--text3);padding:8px 0">Calcinha vai direto do corte pro pedido. Não passa por embalagem.</div>
+          </div>`:`
+          <div class="metrica-section">
+            <div class="metrica-title virar">🤝 Virando (Faccionista)</div>
+            <div class="field">
+              <label>Média por faccionista</label>
+              <input type="number" id="${p.id}_virar_pecasdia" min="0" placeholder="Ex: 150"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">peças viradas por pessoa/dia</div>
+            </div>
+            <div class="field">
+              <label>Prazo máximo aceitável</label>
+              <input type="number" id="${p.id}_virar_maxdias" min="1" placeholder="Ex: 7"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">dias — após isso aparece alerta</div>
+            </div>
+          </div>
+          <div class="metrica-section">
+            <div class="metrica-title" style="color:var(--teal)">📦 Embalagem</div>
+            <div class="field">
+              <label>Peças embaladas por dia</label>
+              <input type="number" id="${p.id}_embalar_pcsdía" min="0" placeholder="Ex: 500"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">peças embaladas por dia</div>
+            </div>
+            <div class="field">
+              <label>Prazo máximo aceitável</label>
+              <input type="number" id="${p.id}_embalar_maxdias" min="1" placeholder="Ex: 2"
+                oninput="calcPreview('${p.id}')">
+              <div class="field-unit">dias — após isso aparece alerta</div>
+            </div>
+          </div>`}
+        </div>
+
+        <!-- Preview de tempo -->
+        <div class="tempo-preview" id="tempo_${p.id}" style="display:none">
+          <div class="tempo-preview-title">⏱️ Estimativa de tempo para produzir 1.000 peças</div>
+          <div id="tempo_content_${p.id}"></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function setVal(id, val){ const el=document.getElementById(id); if(el&&val!==undefined&&val!=='') el.value=val; }
+  function getVal(id){ const el=document.getElementById(id); return el?parseFloat(el.value||0):0; }
+
+  function calcPreview(prodId){
+    const p=produtos.find(x=>x.id===prodId);
+    if(!p) return;
+    const isCalcinha=p.nome.toLowerCase().includes('calcinha');
+    const maquinaKgDia=getVal(`${prodId}_maquina_kgdia`);
+    const virarPecasDia=getVal(`${prodId}_virar_pecasdia`);
+    const embalarPcsDia=getVal(`${prodId}_embalar_pcsdía`);
+    const faccs=parseInt(document.getElementById('g-faccionistas')?.value||config.faccionistas||3);
+    const PECAS_EXEMPLO=1000;
+    const REFERENCIA_KG=PECAS_EXEMPLO/p.rendimento;
+
+    const preview=document.getElementById(`tempo_${prodId}`);
+    const content=document.getElementById(`tempo_content_${prodId}`);
+    if(!maquinaKgDia&&!virarPecasDia){preview.style.display='none';return;}
+    preview.style.display='block';
+
+    let rows='', totalDias=0;
+    if(maquinaKgDia>0){const dias=Math.ceil(REFERENCIA_KG/maquinaKgDia);totalDias+=dias;rows+=`<div class="tempo-row"><span class="tempo-key">🏭 Máquina (${REFERENCIA_KG.toFixed(2)}kg)</span><span class="tempo-val">${dias} dia(s)</span></div>`;}
+    if(!isCalcinha&&virarPecasDia>0){const diasVirar=Math.ceil(PECAS_EXEMPLO/(virarPecasDia*faccs));totalDias+=diasVirar;rows+=`<div class="tempo-row"><span class="tempo-key">🤝 Virar (${faccs} faccionistas)</span><span class="tempo-val">${diasVirar} dia(s)</span></div>`;}
+    if(isCalcinha&&virarPecasDia>0){const diasCorte=Math.ceil(REFERENCIA_KG/virarPecasDia);totalDias+=diasCorte;rows+=`<div class="tempo-row"><span class="tempo-key">✂️ Corte manual</span><span class="tempo-val">${diasCorte} dia(s)</span></div>`;}
+    if(!isCalcinha&&embalarPcsDia>0){const diasEmb=Math.ceil(PECAS_EXEMPLO/embalarPcsDia);totalDias+=diasEmb;rows+=`<div class="tempo-row"><span class="tempo-key">📦 Embalagem</span><span class="tempo-val">${diasEmb} dia(s)</span></div>`;}
+    rows+=`<div class="tempo-row"><span class="tempo-key">⏱️ Total estimado</span><span class="tempo-val">${totalDias} dia(s) úteis</span></div>`;
+    content.innerHTML=rows;
+    document.getElementById(`preview_${prodId}`).textContent=totalDias>0?`~${totalDias} dias/1000pçs`:'';
+  }
+
+  function salvarTudo(){
+    const prods=produtos.filter(p=>p.status==='ativo');
+    if(!config.modelos) config.modelos={};
+    prods.forEach(p=>{
+      const isCalcinha=p.nome.toLowerCase().includes('calcinha');
+      config.modelos[p.id]={
+        maquinaKgDia: getVal(`${p.id}_maquina_kgdia`),
+        maquinaMaxDias: getVal(`${p.id}_maquina_maxdias`)||3,
+        virarPecasDia: getVal(`${p.id}_virar_pecasdia`),
+        virarMaxDias: getVal(`${p.id}_virar_maxdias`)||7,
+        embalarPcsDia: isCalcinha?0:getVal(`${p.id}_embalar_pcsdía`),
+        embalarMaxDias: isCalcinha?0:getVal(`${p.id}_embalar_maxdias`)||2,
+        isCalcinha
+      };
+    });
+    localStorage.setItem('allhair_config', JSON.stringify(config));
+    showToast('✅ Métricas salvas com sucesso!');
+  }
+
+  /* ===== GERAL ===== */
+  function loadGeral(){
+    const c=config;
+    setVal('g-faccionistas', c.faccionistas||defaults.faccionistas);
+    const sel=document.getElementById('g-dias-uteis');
+    if(sel) sel.value=c.diasUteis||defaults.diasUteis;
+    setVal('g-hora-inicio', c.horaInicio||defaults.horaInicio);
+    setVal('g-hora-fim', c.horaFim||defaults.horaFim);
+    setVal('g-prazo-entrega', c.prazoEntrega||defaults.prazoEntrega);
+    setVal('g-dias-expedicao', c.diasExpedicao||defaults.diasExpedicao);
+    setVal('g-min-pes', c.minPES||defaults.minPES);
+    setVal('g-min-ela', c.minELA||defaults.minELA);
+    setVal('g-min-insumo', c.minInsumo||defaults.minInsumo);
+    setVal('g-prazo-facc', c.prazoFacc||defaults.prazoFacc);
+    setVal('g-prazo-cobranca', c.prazoCobranca||defaults.prazoCobranca);
+  }
+
+  function salvarGeral(){
+    config.faccionistas=parseInt(document.getElementById('g-faccionistas')?.value||3);
+    config.diasUteis=parseInt(document.getElementById('g-dias-uteis')?.value||6);
+    config.horaInicio=document.getElementById('g-hora-inicio')?.value||'07:00';
+    config.horaFim=document.getElementById('g-hora-fim')?.value||'17:00';
+    config.prazoEntrega=parseInt(document.getElementById('g-prazo-entrega')?.value||7);
+    config.diasExpedicao=parseInt(document.getElementById('g-dias-expedicao')?.value||1);
+    config.minPES=parseFloat(document.getElementById('g-min-pes')?.value||10);
+    config.minELA=parseFloat(document.getElementById('g-min-ela')?.value||2);
+    config.minInsumo=parseInt(document.getElementById('g-min-insumo')?.value||200);
+    config.prazoFacc=parseInt(document.getElementById('g-prazo-facc')?.value||7);
+    config.prazoCobranca=parseInt(document.getElementById('g-prazo-cobranca')?.value||5);
+    localStorage.setItem('allhair_config', JSON.stringify(config));
+    showToast('✅ Configurações gerais salvas!');
+  }
+
+  /* ===== ALERTAS ===== */
+  function loadAlertas(){
+    const c=config;
+    const map={
+      'al-pedido-atraso':'alPedidoAtraso','al-pedido-proximo':'alPedidoProximo','al-pedido-risco':'alPedidoRisco',
+      'al-facc-atraso':'alFaccAtraso','al-facc-proximo':'alFaccProximo','al-facc-pgto':'alFaccPgto',
+      'al-cru-parado':'alCruParado','al-virado-parado':'alViradoParado',
+      'al-boleto-vencido':'alBoletoVencido','al-receber-alto':'alReceberAlto'
+    };
+    Object.entries(map).forEach(([id,key])=>setVal(id, c[key]??defaults[key]));
+  }
+
+  function salvarAlertas(){
+    const map={
+      'al-pedido-atraso':'alPedidoAtraso','al-pedido-proximo':'alPedidoProximo','al-pedido-risco':'alPedidoRisco',
+      'al-facc-atraso':'alFaccAtraso','al-facc-proximo':'alFaccProximo','al-facc-pgto':'alFaccPgto',
+      'al-cru-parado':'alCruParado','al-virado-parado':'alViradoParado',
+      'al-boleto-vencido':'alBoletoVencido','al-receber-alto':'alReceberAlto'
+    };
+    Object.entries(map).forEach(([id,key])=>{const v=parseFloat(document.getElementById(id)?.value||0);config[key]=v;});
+    localStorage.setItem('allhair_config', JSON.stringify(config));
+    showToast('✅ Alertas configurados!');
+  }
+
+  renderModelos();
+</script>
+</body>
+</html>

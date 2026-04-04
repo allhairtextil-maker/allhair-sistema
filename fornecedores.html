@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Fornecedores</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fdf5ff;--white:#fff;--border:#ede0f5;--border2:#ddd0ec;
+    --pink:#e8197a;--pink-light:#fde8f3;--purple:#7c3aed;--purple-light:#f0ebff;
+    --yellow:#f5c400;--teal:#00b8c4;
+    --text:#1a1020;--text2:#6b5f78;--text3:#a090b0;
+    --red:#dc4a3d;--red-light:#fdecea;
+    --green:#16a34a;--green-light:#dcfce7;
+    --orange:#ea580c;--orange-light:#fff1e6;
+    --shadow-sm:0 1px 3px rgba(120,0,80,0.07);
+    --shadow-lg:0 20px 48px rgba(120,0,80,0.15),0 8px 16px rgba(120,0,80,0.08);
+    --radius:14px;--radius-sm:9px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+
+  header{background:#1a0a2e;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+  .logo-img{height:48px;width:auto;object-fit:contain;}
+  .header-badge{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:.5px;}
+
+  .tabs-bar{background:#1a0a2e;border-bottom:2px solid rgba(255,255,255,0.08);padding:0 28px;display:flex;gap:2px;}
+  .tab{padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;color:rgba(255,255,255,0.45);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;display:flex;align-items:center;gap:7px;}
+  .tab:hover{color:rgba(255,255,255,0.8);}
+  .tab.active{color:#fff;border-bottom-color:var(--pink);}
+  .tab-count{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;}
+  .tab.active .tab-count{background:var(--pink);color:#fff;}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+
+  main{padding:28px 32px;max-width:1280px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .spacer{flex:1;}
+  .search-box{position:relative;flex:1;max-width:300px;min-width:180px;}
+  .search-box input{width:100%;background:var(--white);border:1.5px solid var(--border2);color:var(--text);padding:9px 14px 9px 38px;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:500;outline:none;transition:all .15s;}
+  .search-box input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(232,25,122,0.1);}
+  .search-box input::placeholder{color:var(--text3);}
+  .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);}
+
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 20px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,25,122,0.3);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,25,122,0.4);}
+
+  .stats{display:flex;gap:14px;margin-bottom:24px;flex-wrap:wrap;}
+  .stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow-sm);flex:1;min-width:130px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;}
+  .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .stat-card.s1::before{background:linear-gradient(90deg,var(--pink),var(--purple));}
+  .stat-card.s2::before{background:linear-gradient(90deg,var(--green),var(--teal));}
+  .stat-card.s3::before{background:linear-gradient(90deg,var(--orange),var(--yellow));}
+  .stat-card.s4::before{background:linear-gradient(90deg,var(--red),var(--orange));}
+  .stat-icon{font-size:22px;}
+  .stat-num{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1;}
+  .stat-num.danger{color:var(--red);}
+  .stat-label{font-size:12px;font-weight:600;color:var(--text2);}
+
+  .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+  table{width:100%;border-collapse:collapse;}
+  th{padding:11px 18px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);background:var(--bg);border-bottom:1px solid var(--border);}
+  td{padding:13px 18px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover td{background:#fdf0fa;}
+
+  .name-cell{font-weight:700;font-size:14px;}
+  .sub-cell{font-size:12px;color:var(--text3);margin-top:2px;font-weight:500;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge::before{content:'';width:5px;height:5px;border-radius:50%;}
+  .badge-ativo{background:var(--green-light);color:var(--green);}
+  .badge-ativo::before{background:var(--green);}
+  .badge-inativo{background:var(--red-light);color:var(--red);}
+  .badge-inativo::before{background:var(--red);}
+  .badge-pago{background:var(--green-light);color:var(--green);}
+  .badge-pago::before{background:var(--green);}
+  .badge-pendente{background:var(--orange-light);color:var(--orange);}
+  .badge-pendente::before{background:var(--orange);}
+
+  .pendente-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;}
+  .pendente-tag.has{background:var(--orange-light);color:var(--orange);}
+  .pendente-tag.none{background:var(--green-light);color:var(--green);}
+
+  .action-btns{display:flex;gap:6px;}
+  .btn-icon{background:var(--bg);border:1px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .btn-icon:hover{background:var(--white);border-color:var(--pink);color:var(--pink);}
+  .btn-icon.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-light);}
+  .btn-icon.ok{border-color:var(--green);color:var(--green);background:var(--green-light);}
+  .btn-icon.ok:hover{background:#bbf7d0;}
+
+  .empty{padding:64px 24px;text-align:center;}
+  .empty-emoji{font-size:52px;margin-bottom:16px;}
+  .empty-title{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .empty-sub{font-size:13px;color:var(--text2);}
+
+  /* MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(15,5,30,0.6);backdrop-filter:blur(4px);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--white);border:1px solid var(--border);border-radius:16px;width:100%;max-width:680px;animation:slideUp .2s ease;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;}
+  .modal.wide{max-width:820px;}
+  @keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .modal-header{padding:22px 28px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:10;}
+  .modal-header h2{font-size:18px;font-weight:800;letter-spacing:-.3px;}
+  .modal-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+  .close-btn{width:32px;height:32px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text2);cursor:pointer;transition:all .15s;}
+  .close-btn:hover{background:var(--red-light);border-color:var(--red);color:var(--red);}
+  .modal-body{padding:22px 28px;}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin:22px 0 14px;padding-bottom:8px;border-bottom:1.5px solid var(--pink-light);}
+  .section-label:first-child{margin-top:0;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-grid.cols3{grid-template-columns:1fr 1fr 1fr;}
+  .form-full{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:12px;font-weight:600;color:var(--text2);}
+  .field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--border2);color:var(--text);padding:9px 13px;border-radius:var(--radius-sm);font-family:inherit;font-size:13.5px;font-weight:500;outline:none;transition:all .15s;width:100%;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);background:var(--white);box-shadow:0 0 0 3px rgba(232,25,122,0.08);}
+  .field textarea{resize:vertical;min-height:80px;}
+  .field input::placeholder,.field textarea::placeholder{color:var(--text3);font-weight:400;}
+  .modal-footer{padding:16px 28px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;background:var(--bg);}
+  .btn-cancel{background:var(--white);border:1.5px solid var(--border2);color:var(--text2);border-radius:var(--radius-sm);padding:9px 18px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+  .btn-cancel:hover{color:var(--text);}
+
+  /* DETAIL */
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .detail-item{padding:10px 12px;background:var(--bg);border-radius:var(--radius-sm);}
+  .detail-key{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+  .detail-val{font-size:13.5px;font-weight:600;color:var(--text);}
+  .detail-val.ev{color:var(--text3);font-weight:400;font-style:italic;}
+
+  /* UNIDADE hints */
+  .unidade-hint{font-size:11px;color:var(--text3);margin-top:3px;}
+
+  @media(max-width:640px){
+    main{padding:20px 16px;}
+    .tabs-bar,header{padding-left:16px;padding-right:16px;}
+    .form-grid,.form-grid.cols3{grid-template-columns:1fr;}
+    .detail-grid{grid-template-columns:1fr;}
+    th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none;}
+  }
+</style>
+</head>
+<body>
+<script>(function(){const s=localStorage.getItem("allhair_sessao");if(!s&&window.location.pathname.indexOf("login")===-1&&window.location.pathname.indexOf("backup")===-1){window.location.href="login.html";}})();</script>
+<script src="acesso.js"></script>
+
+<header>
+  <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  <div class="header-badge">Sistema de Gestão</div>
+</header>
+<div class="nav-bar"><a class="nav-item" href="dashboard.html">🏠 Início</a><a class="nav-item" href="clientes.html">👥 Clientes</a><a class="nav-item" href="fornecedores.html">🏭 Fornecedores</a><a class="nav-item" href="produtos.html">🧶 Produtos</a><a class="nav-item" href="pedidos.html">📋 Pedidos</a><a class="nav-item" href="producao.html">⚙️ Produção</a><a class="nav-item" href="estoque.html">📦 Estoque</a><a class="nav-item" href="entregas.html">🚚 Entregas</a><a class="nav-item" href="representantes.html">🤝 Reps</a><a class="nav-item" href="socios.html">👥 Sócios</a><a class="nav-item" href="configuracoes.html">⚙️ Config</a></div>
+
+<div class="tabs-bar">
+  <div class="tab active" onclick="switchTab('fornecedores')">🏭 Fornecedores <span class="tab-count" id="tc-forn">0</span></div>
+  <div class="tab" onclick="switchTab('compras')">🛒 Compras <span class="tab-count" id="tc-comp">0</span></div>
+</div>
+
+<!-- ===== TAB FORNECEDORES ===== -->
+<div class="tab-content active" id="tab-fornecedores">
+<main>
+  <div class="topbar">
+    <div class="page-title">Fornecedores</div>
+    <div class="spacer"></div>
+    <div class="search-box"><span class="search-icon">🔍</span><input type="text" id="search-forn" placeholder="Buscar fornecedor..." oninput="renderFornecedores()"></div>
+    <button class="btn-primary" onclick="openModalForn()">+ Novo Fornecedor</button>
+  </div>
+  <div class="stats">
+    <div class="stat-card s1"><div class="stat-icon">🏭</div><div class="stat-num" id="st-total">0</div><div class="stat-label">Total</div></div>
+    <div class="stat-card s2"><div class="stat-icon">✅</div><div class="stat-num" id="st-ativos">0</div><div class="stat-label">Ativos</div></div>
+    <div class="stat-card s3"><div class="stat-icon">🛒</div><div class="stat-num" id="st-compras">0</div><div class="stat-label">Compras registradas</div></div>
+    <div class="stat-card s4"><div class="stat-icon">⏳</div><div class="stat-num danger" id="st-pendente">R$ 0</div><div class="stat-label">Total pendente</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Fornecedor</th><th>O que fornece</th><th>WhatsApp</th><th>Prazo Pgto</th><th>Pendente</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="tbody-forn"></tbody>
+    </table>
+    <div id="empty-forn" class="empty" style="display:none">
+      <div class="empty-emoji">🏭</div>
+      <div class="empty-title">Nenhum fornecedor ainda</div>
+      <div class="empty-sub">Clique em "+ Novo Fornecedor" para cadastrar.</div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- ===== TAB COMPRAS ===== -->
+<div class="tab-content" id="tab-compras">
+<main>
+  <div class="topbar">
+    <div class="page-title">Compras</div>
+    <div class="spacer"></div>
+    <div class="search-box"><span class="search-icon">🔍</span><input type="text" id="search-comp" placeholder="Buscar material, fornecedor..." oninput="renderCompras()"></div>
+    <button class="btn-primary" onclick="openModalCompra()">+ Registrar Compra</button>
+  </div>
+  <div class="stats">
+    <div class="stat-card s1"><div class="stat-icon">🛒</div><div class="stat-num" id="sc-total">0</div><div class="stat-label">Total de compras</div></div>
+    <div class="stat-card s2"><div class="stat-icon">💰</div><div class="stat-num" id="sc-valor">R$ 0</div><div class="stat-label">Total comprado</div></div>
+    <div class="stat-card s4"><div class="stat-icon">⏳</div><div class="stat-num danger" id="sc-pendente">R$ 0</div><div class="stat-label">Pendente de pagamento</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Material</th><th>Fornecedor</th><th>Quantidade</th><th>Data</th><th>Valor</th><th>Pagamento</th><th>Ações</th></tr></thead>
+      <tbody id="tbody-comp"></tbody>
+    </table>
+    <div id="empty-comp" class="empty" style="display:none">
+      <div class="empty-emoji">🛒</div>
+      <div class="empty-title">Nenhuma compra registrada</div>
+      <div class="empty-sub">Clique em "+ Registrar Compra" para começar.</div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- MODAL FORNECEDOR -->
+<div class="overlay" id="overlay-forn" onclick="if(event.target.id==='overlay-forn')closeModalForn()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="modal-forn-title">Novo Fornecedor</h2><button class="close-btn" onclick="closeModalForn()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">📋 Dados Principais</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Nome / Razão Social *</label><input type="text" id="f-nome" placeholder="Ex: Elásticos São Paulo Ltda"></div>
+        <div class="field"><label>CNPJ</label><input type="text" id="f-cnpj" placeholder="00.000.000/0001-00" oninput="maskCNPJ(this)"></div>
+        <div class="field"><label>Inscrição Estadual</label><input type="text" id="f-ie" placeholder="000.000.000.000"></div>
+        <div class="field"><label>Status</label><select id="f-status"><option value="ativo">✅ Ativo</option><option value="inativo">⏸️ Inativo</option></select></div>
+      </div>
+      <div class="section-label">📞 Contatos</div>
+      <div class="form-grid">
+        <div class="field"><label>Telefone</label><input type="text" id="f-telefone" placeholder="(11) 0000-0000" oninput="maskPhone(this)"></div>
+        <div class="field"><label>WhatsApp</label><input type="text" id="f-whatsapp" placeholder="(11) 00000-0000" oninput="maskPhone(this)"></div>
+        <div class="field form-full"><label>Email</label><input type="email" id="f-email" placeholder="contato@fornecedor.com"></div>
+        <div class="field form-full"><label>Nome do Contato</label><input type="text" id="f-contato" placeholder="Ex: Carlos — Comercial"></div>
+      </div>
+      <div class="section-label">📍 Endereço</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Endereço completo</label><input type="text" id="f-end" placeholder="Rua, número, complemento"></div>
+        <div class="field"><label>Cidade</label><input type="text" id="f-cidade" placeholder="São Paulo"></div>
+        <div class="field"><label>Estado</label><input type="text" id="f-estado" placeholder="SP"></div>
+        <div class="field"><label>CEP</label><input type="text" id="f-cep" placeholder="00000-000"></div>
+      </div>
+      <div class="section-label">📦 O que Fornece</div>
+      <div class="form-grid">
+        <div class="field form-full"><label>Produtos / Matérias-primas</label><input type="text" id="f-fornece" placeholder="Ex: Elástico 3mm, fio de nylon, embalagens..."></div>
+        <div class="field"><label>Prazo de entrega médio</label><input type="text" id="f-prazo-entrega" placeholder="Ex: 5 dias úteis"></div>
+      </div>
+      <div class="section-label">💰 Financeiro</div>
+      <div class="form-grid">
+        <div class="field"><label>Prazo de pagamento</label><input type="text" id="f-prazo-pgto" placeholder="Ex: 30 dias, à vista, 28 DDL"></div>
+        <div class="field"><label>Forma de pagamento</label><input type="text" id="f-forma-pgto" placeholder="Ex: Boleto, PIX, transferência"></div>
+      </div>
+      <div class="section-label">💬 Observações</div>
+      <div class="field"><textarea id="f-obs" placeholder="Informações adicionais..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModalForn()">Cancelar</button>
+      <button class="btn-primary" onclick="saveForn()">Salvar Fornecedor</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALHE FORNECEDOR -->
+<div class="overlay" id="overlay-detail" onclick="if(event.target.id==='overlay-detail')closeDetail()">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div><h2 id="detail-nome">—</h2><div class="modal-sub" id="detail-fornece"></div></div>
+      <button class="close-btn" onclick="closeDetail()">×</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeDetail()">Fechar</button>
+      <button class="btn-primary" id="btn-edit-detail">✏️ Editar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REGISTRAR COMPRA -->
+<div class="overlay" id="overlay-compra" onclick="if(event.target.id==='overlay-compra')closeModalCompra()">
+  <div class="modal">
+    <div class="modal-header"><h2 id="modal-comp-title">Registrar Compra</h2><button class="close-btn" onclick="closeModalCompra()">×</button></div>
+    <div class="modal-body">
+      <div class="section-label">📦 Material</div>
+      <div class="form-grid">
+        <div class="field form-full">
+          <label>Material comprado *</label>
+          <input type="text" id="c-material" placeholder="Ex: Elástico 3mm, Fio de nylon, Sacola kraft..." oninput="sugerirUnidade()">
+        </div>
+        <div class="field">
+          <label>Quantidade *</label>
+          <input type="number" id="c-qtd" placeholder="0" min="0" step="0.001" oninput="calcPrecoUnit()">
+        </div>
+        <div class="field">
+          <label>Unidade de medida *</label>
+          <select id="c-unidade">
+            <option value="">— Selecionar —</option>
+            <option value="kg">kg — Quilograma</option>
+            <option value="g">g — Grama</option>
+            <option value="m">m — Metro</option>
+            <option value="cm">cm — Centímetro</option>
+            <option value="un">un — Unidade</option>
+            <option value="cx">cx — Caixa</option>
+            <option value="pc">pc — Pacote</option>
+            <option value="rolo">rolo — Rolo</option>
+            <option value="L">L — Litro</option>
+          </select>
+          <div class="unidade-hint" id="unidade-hint"></div>
+        </div>
+        <div class="field">
+          <label>Valor total (R$) *</label>
+          <input type="number" id="c-valor" placeholder="0,00" min="0" step="0.01" oninput="calcPrecoUnit()">
+        </div>
+        <div class="field">
+          <label>Preço por unidade</label>
+          <input type="number" id="c-preco-unit" placeholder="0,00" min="0" step="0.0001" oninput="calcValorTotal()" style="background:var(--purple-light);border-color:var(--purple)">
+          <div class="unidade-hint" id="preco-unit-hint" style="color:var(--purple)"></div>
+        </div>
+      </div>
+
+      <div class="section-label">🏭 Fornecedor</div>
+      <div class="form-grid">
+        <div class="field form-full">
+          <label>Fornecedor *</label>
+          <select id="c-fornecedor"><option value="">— Selecionar fornecedor —</option></select>
+        </div>
+        <div class="field">
+          <label>Data da compra *</label>
+          <input type="date" id="c-data">
+        </div>
+        <div class="field">
+          <label>Nota fiscal / NF</label>
+          <input type="text" id="c-nf" placeholder="Ex: NF 00123">
+        </div>
+      </div>
+
+      <div class="section-label">💰 Pagamento</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Status do pagamento</label>
+          <select id="c-status-pgto">
+            <option value="pendente">⏳ Pendente</option>
+            <option value="pago">✅ Pago</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Data de vencimento</label>
+          <input type="date" id="c-vencimento">
+        </div>
+        <div class="field form-full">
+          <label>Observações</label>
+          <input type="text" id="c-obs" placeholder="Ex: Pago via PIX, aguardando boleto...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModalCompra()">Cancelar</button>
+      <button class="btn-primary" onclick="saveCompra()">Registrar Compra</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let fornecedores = JSON.parse(localStorage.getItem('allhair_fornecedores2') || '[]');
+  let compras = JSON.parse(localStorage.getItem('allhair_compras') || '[]');
+
+  function save() {
+    localStorage.setItem('allhair_fornecedores2', JSON.stringify(fornecedores));
+    localStorage.setItem('allhair_compras', JSON.stringify(compras));
+  }
+
+  function fmt(v) { return 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+  function getPendenteForn(fornId) {
+    return compras.filter(c=>c.fornecedor===fornId&&c.statusPgto==='pendente').reduce((s,c)=>s+Number(c.valor||0),0);
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.querySelector('.tab[onclick="switchTab(\''+tab+'\')"]').classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    if(tab==='compras') renderCompras();
+  }
+
+  /* ===== FORNECEDORES ===== */
+  function renderFornecedores() {
+    const q = (document.getElementById('search-forn').value||'').toLowerCase();
+    const filtered = fornecedores.filter(f=>f.nome.toLowerCase().includes(q)||(f.fornece||'').toLowerCase().includes(q));
+    const totalPend = fornecedores.reduce((s,f)=>s+getPendenteForn(f.id),0);
+    document.getElementById('st-total').textContent = fornecedores.length;
+    document.getElementById('st-ativos').textContent = fornecedores.filter(f=>f.status==='ativo').length;
+    document.getElementById('st-compras').textContent = compras.length;
+    document.getElementById('st-pendente').textContent = fmt(totalPend);
+    document.getElementById('tc-forn').textContent = fornecedores.length;
+    document.getElementById('tc-comp').textContent = compras.length;
+    const tbody = document.getElementById('tbody-forn');
+    const empty = document.getElementById('empty-forn');
+    if(!filtered.length){tbody.innerHTML='';empty.style.display='block';return;}
+    empty.style.display='none';
+    tbody.innerHTML = filtered.map(f=>{
+      const pend = getPendenteForn(f.id);
+      return `<tr>
+        <td><div class="name-cell">${f.nome}</div>${f.contato?`<div class="sub-cell">${f.contato}</div>`:''}</td>
+        <td style="color:var(--text2);font-size:13px">${f.fornece||'—'}</td>
+        <td style="color:var(--text2);font-size:13px">${f.whatsapp||'—'}</td>
+        <td style="color:var(--text2);font-size:13px">${f['prazo-pgto']||'—'}</td>
+        <td><span class="pendente-tag ${pend>0?'has':'none'}">${pend>0?fmt(pend):'Em dia ✓'}</span></td>
+        <td><span class="badge badge-${f.status}">${f.status==='ativo'?'Ativo':'Inativo'}</span></td>
+        <td><div class="action-btns">
+          <button class="btn-icon" onclick="openDetail('${f.id}')">👁️ Ver</button>
+          <button class="btn-icon" onclick="openModalForn('${f.id}')">✏️ Editar</button>
+          <button class="btn-icon danger" onclick="deleteForn('${f.id}')">🗑️</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  let editingFornId = null;
+  function openModalForn(id=null) {
+    editingFornId = id;
+    ['nome','cnpj','ie','telefone','whatsapp','email','contato','end','cidade','estado','cep','fornece','prazo-entrega','prazo-pgto','forma-pgto','obs'].forEach(k=>{
+      const el=document.getElementById('f-'+k);if(el)el.value='';
+    });
+    document.getElementById('f-status').value='ativo';
+    if(id) {
+      const f=fornecedores.find(x=>x.id===id);
+      if(f){
+        document.getElementById('modal-forn-title').textContent='Editar Fornecedor';
+        ['nome','cnpj','ie','telefone','whatsapp','email','contato','end','cidade','estado','cep','fornece','prazo-entrega','prazo-pgto','forma-pgto','obs'].forEach(k=>{
+          const el=document.getElementById('f-'+k);if(el)el.value=f[k]||'';
+        });
+        document.getElementById('f-status').value=f.status||'ativo';
+      }
+    } else { document.getElementById('modal-forn-title').textContent='Novo Fornecedor'; }
+    document.getElementById('overlay-forn').classList.add('open');
+  }
+  function closeModalForn(){document.getElementById('overlay-forn').classList.remove('open');editingFornId=null;}
+
+  function saveForn(){
+    const nome=document.getElementById('f-nome').value.trim();
+    if(!nome){alert('O nome é obrigatório!');return;}
+    const keys=['nome','cnpj','ie','telefone','whatsapp','email','contato','end','cidade','estado','cep','fornece','prazo-entrega','prazo-pgto','forma-pgto','obs'];
+    const data={status:document.getElementById('f-status').value};
+    keys.forEach(k=>{data[k]=document.getElementById('f-'+k).value;});
+    if(editingFornId){
+      const idx=fornecedores.findIndex(x=>x.id===editingFornId);
+      data.id=editingFornId;data.criadoEm=fornecedores[idx].criadoEm;
+      fornecedores[idx]=data;
+    } else {
+      data.id='forn_'+Date.now();data.criadoEm=new Date().toLocaleDateString('pt-BR');
+      fornecedores.push(data);
+    }
+    save();renderFornecedores();populateFornSelect();closeModalForn();
+  }
+
+  function deleteForn(id){
+    if(!confirm('Excluir este fornecedor?'))return;
+    fornecedores=fornecedores.filter(x=>x.id!==id);
+    save();renderFornecedores();populateFornSelect();
+  }
+
+  function openDetail(id){
+    const f=fornecedores.find(x=>x.id===id);if(!f)return;
+    document.getElementById('detail-nome').textContent=f.nome;
+    document.getElementById('detail-fornece').textContent=f.fornece||'';
+    document.getElementById('btn-edit-detail').onclick=()=>{closeDetail();openModalForn(id);};
+    const row=(label,val)=>`<div class="detail-item"><div class="detail-key">${label}</div><div class="detail-val ${!val?'ev':''}">${val||'Não informado'}</div></div>`;
+    const pend=getPendenteForn(id);
+    const comprasForn=compras.filter(c=>c.fornecedor===id).sort((a,b)=>new Date(b.data)-new Date(a.data));
+    const comprasHtml=comprasForn.length===0
+      ?'<p style="color:var(--text3);font-size:13px">Nenhuma compra registrada para este fornecedor.</p>'
+      :comprasForn.map(c=>`
+        <div style="display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:8px;">
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:13px">${c.material} <span style="color:var(--text2);font-weight:500">${c.qtd} ${c.unidade}</span>${c.precoUnit?` <span style="color:var(--purple);font-size:11px;font-weight:600">(${fmt(c.precoUnit)}/${c.unidade})</span>`:''}</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">${c.data?new Date(c.data+'T00:00').toLocaleDateString('pt-BR'):'—'}${c.nf?' · '+c.nf:''}</div>
+          </div>
+          <div style="font-weight:800;font-size:14px">${fmt(c.valor)}</div>
+          <span class="badge badge-${c.statusPgto}">${c.statusPgto==='pago'?'✅ Pago':'⏳ Pendente'}</span>
+          ${c.statusPgto==='pendente'?`<button class="btn-icon ok" onclick="marcarPago('${c.id}','${id}')">✅ Pago</button>`:''}
+        </div>`).join('');
+
+    document.getElementById('detail-body').innerHTML=`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+        <div class="detail-item" style="border-left:3px solid ${pend>0?'var(--orange)':'var(--green)'}">
+          <div class="detail-key">Total Pendente</div>
+          <div class="detail-val" style="font-size:20px;color:${pend>0?'var(--orange)':'var(--green)'}">${pend>0?fmt(pend):'Em dia ✓'}</div>
+        </div>
+        <div class="detail-item"><div class="detail-key">Prazo de Pagamento</div><div class="detail-val">${f['prazo-pgto']||'—'}</div></div>
+      </div>
+      <div class="section-label">📋 Dados</div>
+      <div class="detail-grid">${row('CNPJ',f.cnpj)}${row('IE',f.ie)}${row('Forma Pgto',f['forma-pgto'])}${row('Prazo Entrega',f['prazo-entrega'])}</div>
+      <div class="section-label" style="margin-top:20px">📞 Contatos</div>
+      <div class="detail-grid">${row('Telefone',f.telefone)}${row('WhatsApp',f.whatsapp)}${row('Email',f.email)}${row('Contato',f.contato)}</div>
+      ${f.obs?`<div class="section-label" style="margin-top:20px">💬 Observações</div><p style="font-size:13.5px;color:var(--text2);background:var(--bg);padding:12px;border-radius:8px">${f.obs}</p>`:''}
+      <div class="section-label" style="margin-top:20px">🛒 Compras deste fornecedor (${comprasForn.length})</div>
+      ${comprasHtml}
+      <button class="btn-primary" style="margin-top:12px;width:100%;justify-content:center" onclick="closeDetail();openModalCompra('${id}')">+ Registrar nova compra deste fornecedor</button>
+    `;
+    document.getElementById('overlay-detail').classList.add('open');
+  }
+  function closeDetail(){document.getElementById('overlay-detail').classList.remove('open');}
+
+  /* ===== COMPRAS ===== */
+  function populateFornSelect(selectedId=''){
+    const sel=document.getElementById('c-fornecedor');
+    sel.innerHTML='<option value="">— Selecionar fornecedor —</option>';
+    fornecedores.forEach(f=>{
+      const opt=document.createElement('option');
+      opt.value=f.id;opt.textContent=f.nome;
+      if(f.id===selectedId)opt.selected=true;
+      sel.appendChild(opt);
+    });
+  }
+
+  const unidadeHints = {
+    'elastico':'kg','elástico':'kg','fio':'kg','nylon':'kg','borracha':'kg',
+    'sacola':'un','embalagem':'un','etiqueta':'un','tag':'un','caixa':'cx',
+    'fita':'m','rolo':'rolo','tecido':'m','ribbon':'m',
+  };
+
+  function calcPrecoUnit(){
+    const qtd=parseFloat(document.getElementById('c-qtd').value||0);
+    const valor=parseFloat(document.getElementById('c-valor').value||0);
+    const unit=document.getElementById('c-unidade').value||'un';
+    if(qtd>0&&valor>0){
+      const pu=(valor/qtd);
+      document.getElementById('c-preco-unit').value=pu.toFixed(4);
+      document.getElementById('preco-unit-hint').textContent='= '+fmt(pu)+'/'+unit+' (calculado automaticamente)';
+    } else {
+      document.getElementById('preco-unit-hint').textContent='';
+    }
+  }
+
+  function calcValorTotal(){
+    const qtd=parseFloat(document.getElementById('c-qtd').value||0);
+    const pu=parseFloat(document.getElementById('c-preco-unit').value||0);
+    const unit=document.getElementById('c-unidade').value||'un';
+    if(qtd>0&&pu>0){
+      const total=qtd*pu;
+      document.getElementById('c-valor').value=total.toFixed(2);
+      document.getElementById('preco-unit-hint').textContent=fmt(pu)+'/'+unit+' × '+qtd+' = '+fmt(total);
+    }
+  }
+
+  function sugerirUnidade(){
+    const mat=(document.getElementById('c-material').value||'').toLowerCase();
+    const hint=document.getElementById('unidade-hint');
+    const sel=document.getElementById('c-unidade');
+    for(const [key,unit] of Object.entries(unidadeHints)){
+      if(mat.includes(key)){
+        sel.value=unit;
+        hint.textContent='💡 Sugestão automática: '+unit;
+        return;
+      }
+    }
+    hint.textContent='';
+  }
+
+  let editingCompraId=null;
+  function openModalCompra(fornId=''){
+    editingCompraId=null;
+    populateFornSelect(fornId);
+    ['material','qtd','valor','preco-unit','nf','obs'].forEach(k=>{const el=document.getElementById('c-'+k);if(el)el.value='';});
+    document.getElementById('preco-unit-hint').textContent='';
+    document.getElementById('c-unidade').value='';
+    document.getElementById('c-status-pgto').value='pendente';
+    document.getElementById('c-data').value=new Date().toISOString().split('T')[0];
+    document.getElementById('c-vencimento').value='';
+    document.getElementById('unidade-hint').textContent='';
+    document.getElementById('modal-comp-title').textContent='Registrar Compra';
+    if(fornId)document.getElementById('c-fornecedor').value=fornId;
+    document.getElementById('overlay-compra').classList.add('open');
+  }
+  function closeModalCompra(){document.getElementById('overlay-compra').classList.remove('open');}
+
+  function saveCompra(){
+    const material=document.getElementById('c-material').value.trim();
+    const fornId=document.getElementById('c-fornecedor').value;
+    const qtd=document.getElementById('c-qtd').value;
+    const unidade=document.getElementById('c-unidade').value;
+    const valor=parseFloat(document.getElementById('c-valor').value||0);
+    const data=document.getElementById('c-data').value;
+    if(!material){alert('Informe o material!');return;}
+    if(!fornId){alert('Selecione o fornecedor!');return;}
+    if(!unidade){alert('Selecione a unidade de medida!');return;}
+    if(!valor){alert('Informe o valor!');return;}
+    const precoUnit=parseFloat(document.getElementById('c-preco-unit').value||0);
+    const compra={
+      id:'c_'+Date.now(),
+      material,qtd,unidade,valor,precoUnit,fornecedor:fornId,data,
+      nf:document.getElementById('c-nf').value,
+      statusPgto:document.getElementById('c-status-pgto').value,
+      vencimento:document.getElementById('c-vencimento').value,
+      obs:document.getElementById('c-obs').value,
+      criadoEm:new Date().toLocaleDateString('pt-BR')
+    };
+    compras.push(compra);
+    save();renderFornecedores();renderCompras();closeModalCompra();
+  }
+
+  function marcarPago(compraId, fornId=''){
+    const c=compras.find(x=>x.id===compraId);if(!c)return;
+    c.statusPgto='pago';
+    save();renderFornecedores();
+    if(document.getElementById('tab-compras').classList.contains('active'))renderCompras();
+    if(fornId&&document.getElementById('overlay-detail').classList.contains('open'))openDetail(fornId);
+  }
+
+  function deleteCompraGlobal(id){
+    if(!confirm('Excluir esta compra?'))return;
+    compras=compras.filter(x=>x.id!==id);
+    save();renderFornecedores();renderCompras();
+  }
+
+  function renderCompras(){
+    const q=(document.getElementById('search-comp').value||'').toLowerCase();
+    const filtered=compras.filter(c=>{
+      const f=fornecedores.find(x=>x.id===c.fornecedor);
+      return c.material.toLowerCase().includes(q)||(f?f.nome.toLowerCase().includes(q):false);
+    }).sort((a,b)=>new Date(b.data)-new Date(a.data));
+
+    const totalVal=compras.reduce((s,c)=>s+Number(c.valor||0),0);
+    const totalPend=compras.filter(c=>c.statusPgto==='pendente').reduce((s,c)=>s+Number(c.valor||0),0);
+    document.getElementById('sc-total').textContent=compras.length;
+    document.getElementById('sc-valor').textContent=fmt(totalVal);
+    document.getElementById('sc-pendente').textContent=fmt(totalPend);
+
+    const tbody=document.getElementById('tbody-comp');
+    const empty=document.getElementById('empty-comp');
+    if(!filtered.length){tbody.innerHTML='';empty.style.display='block';return;}
+    empty.style.display='none';
+    tbody.innerHTML=filtered.map(c=>{
+      const f=fornecedores.find(x=>x.id===c.fornecedor);
+      return `<tr>
+        <td><div class="name-cell">${c.material}</div>${c.nf?`<div class="sub-cell">${c.nf}</div>`:''}</td>
+        <td style="font-size:13px;color:var(--text2)">${f?f.nome:'—'}</td>
+        <td style="font-size:13px">${c.qtd||'—'} ${c.unidade||''}${c.precoUnit?`<div class="sub-cell">${fmt(c.precoUnit)}/${c.unidade||'un'}</div>`:''}</td>
+        <td style="font-size:13px;color:var(--text2)">${c.data?new Date(c.data+'T00:00').toLocaleDateString('pt-BR'):'—'}</td>
+        <td style="font-weight:700">${fmt(c.valor)}</td>
+        <td><span class="badge badge-${c.statusPgto}">${c.statusPgto==='pago'?'✅ Pago':'⏳ Pendente'}</span>${c.vencimento&&c.statusPgto==='pendente'?`<div class="sub-cell">Vence: ${new Date(c.vencimento+'T00:00').toLocaleDateString('pt-BR')}</div>`:''}</td>
+        <td><div class="action-btns">
+          ${c.statusPgto==='pendente'?`<button class="btn-icon ok" onclick="marcarPago('${c.id}')">✅ Pago</button>`:''}
+          <button class="btn-icon danger" onclick="deleteCompraGlobal('${c.id}')">🗑️</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function maskCNPJ(el){let v=el.value.replace(/\D/g,'').substring(0,14);v=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');el.value=v;}
+  function maskPhone(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length<=10)v=v.replace(/^(\d{2})(\d{4})(\d)/,'($1) $2-$3');else v=v.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3');el.value=v;}
+
+  renderFornecedores();
+</script>
+</body>
+</html>

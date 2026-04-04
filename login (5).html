@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Acesso</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:linear-gradient(135deg,#1a0a2e 0%,#2d1055 50%,#1a0a2e 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;padding:20px;}
+  .box{background:#fff;border-radius:20px;padding:36px;width:100%;max-width:400px;box-shadow:0 32px 80px rgba(0,0,0,0.4);}
+  .logo{text-align:center;margin-bottom:24px;}
+  .logo img{height:56px;}
+  h2{font-size:20px;font-weight:800;text-align:center;margin-bottom:4px;color:#1a1020;}
+  .sub{font-size:13px;color:#6b5f78;text-align:center;margin-bottom:24px;}
+  .users{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .user{padding:14px 10px;border:2px solid #ede0f5;border-radius:12px;cursor:pointer;text-align:center;transition:all .2s;background:#fdf5ff;}
+  .user:hover{border-color:#e8197a;}
+  .user.sel{border-color:#e8197a;background:linear-gradient(135deg,rgba(232,25,122,0.08),rgba(124,58,237,0.08));}
+  .av{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;}
+  .un{font-size:13px;font-weight:800;color:#1a1020;}
+  label{font-size:12px;font-weight:700;color:#6b5f78;display:block;margin-bottom:6px;}
+  input{width:100%;padding:12px;border:2px solid #ede0f5;border-radius:10px;font-family:inherit;font-size:20px;font-weight:800;text-align:center;letter-spacing:8px;outline:none;margin-bottom:14px;background:#fdf5ff;}
+  input:focus{border-color:#e8197a;}
+  button{width:100%;padding:13px;background:linear-gradient(135deg,#e8197a,#7c3aed);color:#fff;border:none;border-radius:10px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(232,25,122,0.4);}
+  .erro{background:#fdecea;color:#dc4a3d;border-radius:8px;padding:10px;font-size:13px;font-weight:700;text-align:center;margin-bottom:12px;display:none;}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo"><img src="./logo.png" alt="ALL HAIR"></div>
+  <h2>Bem-vindo!</h2>
+  <div class="sub">Selecione seu usuário</div>
+  <div class="users" id="users"></div>
+  <label>PIN de acesso</label>
+  <input type="password" id="pin" maxlength="6" placeholder="• • • •" onkeydown="if(event.key==='Enter')entrar()">
+  <div class="erro" id="erro"></div>
+  <button onclick="entrar()">Entrar</button>
+</div>
+<script>
+  const USERS = [
+    {id:'gabriel', nome:'Gabriel', cor:'#e8197a', role:'admin'},
+    {id:'caio',    nome:'Caio',    cor:'#7c3aed', role:'admin'},
+    {id:'andre',   nome:'André',   cor:'#2563eb', role:'viewer'},
+    {id:'felipe',  nome:'Felipe',  cor:'#16a34a', role:'viewer'},
+  ];
+
+  let sel = null;
+
+  function renderUsers(){
+    document.getElementById('users').innerHTML = USERS.map(u => `
+      <div class="user ${sel&&sel.id===u.id?'sel':''}" onclick="selUser('${u.id}')">
+        <div class="av" style="background:${u.cor}">${u.nome.charAt(0)}</div>
+        <div class="un">${u.nome}</div>
+      </div>`).join('');
+  }
+
+  function selUser(id){
+    sel = USERS.find(u=>u.id===id);
+    renderUsers();
+    document.getElementById('pin').focus();
+  }
+
+  function erro(msg){
+    const el=document.getElementById('erro');
+    el.textContent=msg;el.style.display='block';
+    setTimeout(()=>el.style.display='none',3000);
+    document.getElementById('pin').value='';
+  }
+
+  function entrar(){
+    if(!sel){erro('Selecione seu usuário!');return;}
+    const pin = document.getElementById('pin').value;
+    const pins = JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+
+    // Sem PIN cadastrado
+    if(!pins[sel.id]){
+      if(sel.role==='admin'){
+        // Admin pode criar o próprio PIN
+        if(!pin||pin.length<4){erro('Digite um PIN de 4 a 6 dígitos para criar.');return;}
+        const confirma = prompt('Criar PIN para '+sel.nome+'.\n\nConfirme o PIN digitado:');
+        if(confirma===null)return;
+        if(confirma!==pin){erro('PINs não coincidem. Tente novamente.');return;}
+        pins[sel.id]=pin;
+        localStorage.setItem('allhair_pins',JSON.stringify(pins));
+      } else {
+        erro('PIN não configurado. Solicite ao administrador.');return;
+      }
+    } else {
+      // Verifica PIN
+      if(pins[sel.id]!==pin){erro('PIN incorreto.');return;}
+    }
+
+    // Login ok
+    localStorage.setItem('allhair_sessao',JSON.stringify({
+      userId:sel.id, nome:sel.nome, role:sel.role, cor:sel.cor,
+      loginEm:new Date().toLocaleString('pt-BR')
+    }));
+    window.location.href='dashboard.html';
+  }
+
+  renderUsers();
+</script>
+</body>
+</html>

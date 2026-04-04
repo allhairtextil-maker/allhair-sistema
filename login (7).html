@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:linear-gradient(135deg,#1a0a2e,#2d1055,#1a0a2e);min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;padding:20px;}
+.box{background:#fff;border-radius:20px;padding:36px;width:100%;max-width:400px;box-shadow:0 32px 80px rgba(0,0,0,0.5);}
+.logo{text-align:center;margin-bottom:28px;}
+.logo img{height:54px;}
+h2{font-size:21px;font-weight:800;text-align:center;margin-bottom:20px;color:#1a1020;}
+.users{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.u{padding:14px 8px;border:2px solid #ede0f5;border-radius:12px;cursor:pointer;text-align:center;background:#fdf5ff;transition:all .15s;}
+.u:hover,.u.s{border-color:#e8197a;background:#fde8f3;}
+.av{width:42px;height:42px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;}
+.un{font-size:13px;font-weight:800;color:#1a1020;}
+.info{font-size:12px;font-weight:600;color:#7c3aed;background:#f0ebff;border-radius:8px;padding:10px 14px;margin-bottom:14px;text-align:center;}
+.pin-label{font-size:12px;font-weight:700;color:#6b5f78;margin-bottom:6px;}
+input{width:100%;padding:12px;border:2px solid #ede0f5;border-radius:10px;font-family:inherit;font-size:22px;font-weight:800;text-align:center;letter-spacing:10px;outline:none;background:#fdf5ff;margin-bottom:14px;}
+input:focus{border-color:#e8197a;}
+button{width:100%;padding:13px;background:linear-gradient(135deg,#e8197a,#7c3aed);color:#fff;border:none;border-radius:10px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;}
+.erro{background:#fdecea;color:#dc4a3d;border-radius:8px;padding:10px;font-size:13px;font-weight:700;text-align:center;margin-bottom:12px;display:none;}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo"><img src="./logo.png" alt="ALL HAIR"></div>
+  <h2>Quem é você?</h2>
+  <div class="users" id="users"></div>
+  <div id="area"></div>
+  <div class="erro" id="erro"></div>
+  <button onclick="entrar()">Entrar</button>
+</div>
+<script>
+const US=[
+  {id:'gabriel',nome:'Gabriel',cor:'#e8197a',role:'admin'},
+  {id:'caio',   nome:'Caio',   cor:'#7c3aed',role:'admin'},
+  {id:'andre',  nome:'André',  cor:'#2563eb',role:'viewer'},
+  {id:'felipe', nome:'Felipe', cor:'#16a34a',role:'viewer'},
+];
+let sel=null;
+let pins=JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+
+function draw(){
+  document.getElementById('users').innerHTML=US.map(u=>
+    `<div class="u${sel&&sel.id===u.id?' s':''}" onclick="pick('${u.id}')">
+      <div class="av" style="background:${u.cor}">${u.nome[0]}</div>
+      <div class="un">${u.nome}</div>
+    </div>`).join('');
+}
+
+function pick(id){
+  sel=US.find(u=>u.id===id);
+  draw();
+  const area=document.getElementById('area');
+  if(pins[sel.id]){
+    area.innerHTML=`<div class="pin-label">PIN de acesso</div>
+      <input type="password" id="pin" maxlength="6" placeholder="• • • •"
+        onkeydown="if(event.key==='Enter')entrar()">`;
+    document.getElementById('pin').focus();
+  } else {
+    area.innerHTML=`<div class="info">Primeiro acesso — clique em Entrar</div>`;
+  }
+}
+
+function erro(m){
+  const e=document.getElementById('erro');
+  e.textContent=m;e.style.display='block';
+  setTimeout(()=>e.style.display='none',3000);
+  const p=document.getElementById('pin');if(p)p.value='';
+}
+
+function entrar(){
+  if(!sel){erro('Selecione seu usuário!');return;}
+  const p=document.getElementById('pin');
+  const pin=p?p.value:'';
+  if(pins[sel.id]&&pins[sel.id]!==pin){erro('PIN incorreto.');return;}
+  localStorage.setItem('allhair_sessao',JSON.stringify({
+    userId:sel.id,nome:sel.nome,role:sel.role,cor:sel.cor,
+    loginEm:new Date().toLocaleString('pt-BR'),
+    semPin:!pins[sel.id]
+  }));
+  location.href='dashboard.html';
+}
+
+draw();
+</script>
+</body>
+</html>

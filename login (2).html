@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL HAIR — Acesso</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#e8197a;--purple:#7c3aed;--text:#1a1020;--text2:#6b5f78;--border:#ede0f5;--bg:#fdf5ff;--white:#fff;--green:#16a34a;--red:#dc4a3d;--red-light:#fdecea;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:linear-gradient(135deg,#1a0a2e 0%,#2d1055 50%,#1a0a2e 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;padding:20px;}
+  .login-box{background:var(--white);border-radius:20px;padding:40px 36px;width:100%;max-width:420px;box-shadow:0 32px 80px rgba(0,0,0,0.4);}
+  .logo-wrap{text-align:center;margin-bottom:28px;}
+  .logo-img{height:60px;width:auto;}
+  .title{font-size:22px;font-weight:800;text-align:center;margin-bottom:4px;}
+  .sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:28px;}
+  .users-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+  .user-btn{padding:14px;border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s;text-align:center;background:var(--bg);}
+  .user-btn:hover{border-color:var(--pink);background:var(--white);}
+  .user-btn.selected{border-color:var(--pink);background:linear-gradient(135deg,rgba(232,25,122,0.08),rgba(124,58,237,0.08));}
+  .user-avatar{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;}
+  .user-nome{font-size:13px;font-weight:800;}
+  .user-role{font-size:11px;color:var(--text2);}
+  .pin-wrap{margin-bottom:20px;}
+  .pin-label{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;}
+  .pin-input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:20px;font-weight:800;text-align:center;letter-spacing:8px;outline:none;transition:all .2s;background:var(--bg);}
+  .pin-input:focus{border-color:var(--pink);background:var(--white);}
+  .btn-entrar{width:100%;padding:14px;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:10px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(232,25,122,0.4);}
+  .btn-entrar:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,25,122,0.5);}
+  .erro{background:var(--red-light);color:var(--red);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;margin-bottom:14px;display:none;}
+  .primeiro-acesso{margin-top:20px;padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border);font-size:12px;color:var(--text2);text-align:center;}
+  .primeiro-acesso a{color:var(--pink);font-weight:700;cursor:pointer;text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="login-box">
+  <div class="logo-wrap">
+    <img src="./logo.png" alt="ALL HAIR" class="logo-img">
+  </div>
+  <div class="title">Bem-vindo de volta!</div>
+  <div class="sub">Selecione seu usuário e entre com o PIN</div>
+
+  <div class="users-grid" id="users-grid"></div>
+
+  <div class="pin-wrap">
+    <div class="pin-label">🔒 PIN de acesso</div>
+    <input type="password" id="pin-input" class="pin-input" maxlength="6" placeholder="• • • •" onkeydown="if(event.key==='Enter')entrar()">
+  </div>
+
+  <div class="erro" id="erro">PIN incorreto. Tente novamente.</div>
+  <button class="btn-entrar" onclick="entrar()">Entrar →</button>
+
+
+</div>
+
+<script>
+  // Usuários padrão — podem ser editados em Config
+  const USUARIOS_PADRAO = [
+    {id:'caio',    nome:'Caio',    role:'admin', cor:'#7c3aed'},
+    {id:'gabriel', nome:'Gabriel', role:'admin', cor:'#e8197a'},
+    {id:'andre',   nome:'André',   role:'viewer', cor:'#2563eb'},
+    {id:'felipe',  nome:'Felipe',  role:'viewer', cor:'#16a34a'},
+  ];
+
+  let usuarios = JSON.parse(localStorage.getItem('allhair_usuarios') || 'null') || USUARIOS_PADRAO;
+  let selectedUser = null;
+
+  function renderUsers(){
+    document.getElementById('users-grid').innerHTML = usuarios.map(u=>`
+      <div class="user-btn ${selectedUser?.id===u.id?'selected':''}" onclick="selectUser('${u.id}')">
+        <div class="user-avatar" style="background:${u.cor}">${u.nome.charAt(0).toUpperCase()}</div>
+        <div class="user-nome">${u.nome}</div>
+      </div>`).join('');
+  }
+
+  function selectUser(id){
+    selectedUser = usuarios.find(u=>u.id===id);
+    renderUsers();
+    document.getElementById('pin-input').focus();
+    // Verifica se tem PIN
+    const pins = JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+
+  }
+
+  function entrar(){
+    if(!selectedUser){alert('Selecione seu usuário!');return;}
+    const pin = document.getElementById('pin-input').value;
+    const pins = JSON.parse(localStorage.getItem('allhair_pins')||'{}');
+    if(!pins[selectedUser.id]){
+      // Admins podem criar o próprio PIN no primeiro acesso
+      if(selectedUser.role==='admin'){
+        if(pin.length<4){
+          document.getElementById('erro').textContent='Digite um PIN de 4 a 6 dígitos para criar o seu acesso.';
+          document.getElementById('erro').style.display='block';
+          setTimeout(()=>document.getElementById('erro').style.display='none',3000);
+          return;
+        }
+        const confirma=prompt('Primeiro acesso de ' + selectedUser.nome + '.\nConfirme o PIN para criar:');
+        if(confirma===pin){
+          pins[selectedUser.id]=pin;
+          localStorage.setItem('allhair_pins',JSON.stringify(pins));
+          const sessao={userId:selectedUser.id,nome:selectedUser.nome,role:selectedUser.role,cor:selectedUser.cor,loginEm:new Date().toLocaleString('pt-BR')};
+          localStorage.setItem('allhair_sessao',JSON.stringify(sessao));
+          window.location.href='dashboard.html';
+        } else {
+          document.getElementById('erro').textContent='PINs não coincidem. Tente novamente.';
+          document.getElementById('erro').style.display='block';
+          document.getElementById('pin-input').value='';
+          setTimeout(()=>document.getElementById('erro').style.display='none',3000);
+        }
+      } else {
+        document.getElementById('erro').textContent='PIN não configurado. Solicite ao administrador.';
+        document.getElementById('erro').style.display='block';
+        setTimeout(()=>document.getElementById('erro').style.display='none',3000);
+      }
+      return;
+    }
+    if(pins[selectedUser.id]!==pin){
+      document.getElementById('erro').style.display='block';
+      document.getElementById('pin-input').value='';
+      document.getElementById('pin-input').focus();
+      setTimeout(()=>document.getElementById('erro').style.display='none',2000);
+      return;
+    }
+    // Login ok
+    const sessao={userId:selectedUser.id,nome:selectedUser.nome,role:selectedUser.role,cor:selectedUser.cor,emoji:selectedUser.emoji,loginEm:new Date().toLocaleString('pt-BR')};
+    localStorage.setItem('allhair_sessao',JSON.stringify(sessao));
+    window.location.href='dashboard.html';
+  }
+
+
+
+  renderUsers();
+</script>
+</body>
+</html>
